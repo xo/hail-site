@@ -1,0 +1,27 @@
+# The page guides/interactive-shell. Ctrl-X Ctrl-E opens the line in
+# $EDITOR, here hail nano, and runs the line that the editor writes. The
+# setup makes a link named nano to the hail of the recording.
+title: Ctrl-X Ctrl-E in hail
+size: 90x20
+setup:
+  - mkdir -p bin && ln -s "$(command -v hail)" bin/nano
+steps:
+  - type: PATH=~/bin:$PATH EDITOR=nano
+  - wait: "$ "
+  - sleep: 600ms
+  - keys: echo one
+  - sleep: 900ms
+  - keys: "\x18\x05"
+  - wait: "Exit"
+  - sleep: 1s
+  - keys: "\x05"
+  - sleep: 300ms
+  - keys: " two three"
+  - sleep: 1s
+  - keys: "\x0f"
+  - sleep: 600ms
+  - keys: "\r"
+  - sleep: 1s
+  - keys: "\x18"
+  - wait: "$ "
+  - sleep: 2s

@@ -20,16 +20,18 @@ status is open.
 These numbers are separate from the `W` numbers of hail. A reference to an
 item of hail names the repository, as in "hail's W124".
 
-## W1. Publish the site at hail.xoxo.sh
+## W1. Publish the site at hail.xoxo.sh: Done
 
-GitHub Pages serves `xo/hail-site` at `hail.xoxo.sh`. On 2026-12-11 it built
-from the branch `main`, which serves the source files and not the site.
+GitHub Pages serves `xo/hail-site` at `hail.xoxo.sh`. On 2026-12-11 the
+maintainer set the source of GitHub Pages to "GitHub Actions" and set the
+variable `PAGES_ENABLED` of the repository to `true`. The workflow
 `.github/workflows/site.yml` builds `dist/`, after `bash scripts/web.sh`
-writes `public/try/`, and publishes it (D11). A maintainer must:
+writes `public/try/`, and publishes it (D11).
 
-1. Set the source of GitHub Pages to "GitHub Actions".
-2. Set the variable `PAGES_ENABLED` of the repository to `true`.
-3. Turn on "Enforce HTTPS" once the certificate of `hail.xoxo.sh` exists.
+GitHub did not request a certificate for `hail.xoxo.sh` in the first hour.
+When the custom domain was removed and set again, GitHub issued the
+certificate in seconds, and "Enforce HTTPS" is on. If the certificate stops
+renewing, do the same again.
 
 GitHub Pages serves `.wasm` as `application/wasm`, compresses with gzip, and
 returns the status 404 with `404.html`.
@@ -41,21 +43,25 @@ and the title "hail" in text. When the logo exists, add it to `src/assets/`,
 name it in `astro.config.mjs` and in the hero of `src/content/docs/index.md`,
 and give the accent of `src/styles/site.css` its color.
 
-## W3. A browser test of the live terminal
+## W3. A browser test of the live terminal: Done
 
-`test/` checks the recordings in Chrome. Add a test that opens `/start/try/`,
-presses the button, waits for `window.hailTerminal.state` to be `running`,
-types a pipeline of applets, and reads the screen from
-`window.hailTerminal.term`.
+`TestTerminal` in `test/terminal_test.go` opens `/start/try/`, presses the
+button, waits for `window.hailTerminal.state` to be `running`, types three
+pipelines of applets, and reads the screen from `window.hailTerminal.term`.
+It runs with `TestRecordings`, when `HAIL_SITE_BROWSER_TEST` is set.
 
 ## W4. chroot, cmp and diff in the browser build
 
 `applets/chroot`, `applets/cmp` and `applets/diff` of hail call `os.SameFile`,
 which the `os` package of TinyGo lacks for js/wasm. `scripts/web.sh` leaves
-them out. The fix is in hail: a file behind `//go:build tinygo` that compares
-the device and the inode, or the files of the browser, and a TinyGo build of
-`-target wasm -tags applets` in its CI. Then remove `skip` from
-`scripts/web.sh`.
+them out.
+
+On 2026-12-11 the fix went into hail as commit 5e99aac. It adds
+`vfs.SameFile`, which compares the device and the inode, and asks
+`os.SameFile` only outside the browser. The three applets call it. The job
+`wasm` of the CI of hail builds the browser build with every applet. When the
+pinned hail holds the fix, remove `skip` from `scripts/web.sh`, and add a
+command of `cmp` to `TestTerminal`.
 
 ## W5. jobs names the command of a DEBUG trap
 
@@ -64,8 +70,13 @@ command of the trap in `jobs` and in the line of Ctrl-Z, in place of the
 command of the job. bash names the command of the job. `commandText1` in
 `interp/command.go` of hail reads `s.curSimple`, which the trap changes and
 does not restore. The recording `jobs` leaves out the title script of the
-recorder until hail is fixed. The fix is in hail. Then remove the
-`config.yaml` of `recordings/jobs.yml`.
+recorder until hail is fixed.
+
+On 2026-12-11 the fix went into hail as commit b285600. `runTrap` keeps
+`s.curSimple` across the action of a trap, and a case of `TestJobsCompat`
+compares the text of a stopped job with bash. When the
+pinned hail holds the fix, remove the `config.yaml` of `recordings/jobs.yml`,
+record `jobs` again, and remove the note on W5 from `docs/RECORDING.md`.
 
 ## W6. Full-screen applets in the browser build
 
@@ -75,15 +86,39 @@ its output as one. The fix is in hail. Then `start/try` can say that `nano`
 and `less` run there, and `src/scripts/terminal.ts` can put a file to edit in
 the session.
 
-## W7. More recordings
+The cause: the shell gives each applet `applet.SystemHost()` in
+`interp/applet.go`. Its part `Terms` asks the system about the files of the
+applet. In the browser the system has no terminal, and
+`applet/session_other.go` fails `OpenSession` with `errors.ErrUnsupported`.
+The terminal of the browser is the console of hail, `console.Console`. hail
+needs a part `Terms` that answers for the console: `IsTerminal`, `Size` and
+`OpenSession`, with the keys, the resizes and a raw mode from the console.
+The hosted build then gives that part to its applets.
 
-Record completion with bash-completion, `bind -x`, Ctrl-X Ctrl-E, history
-expansion, a prompt with `PROMPT_COMMAND`, and hail on Windows in the VM of
-hail. Each needs a script in `recordings/` and a page that shows it.
+On 2026-12-11 the fix went into hail as commit 31bb3ff (hail's W130). A
+session claims the input of the console, Ctrl-C ends an applet of the
+foreground, and `hail` and `sh` start a nested shell in the page. hail nano
+opened, saved and closed a file in a page built from that commit. When the
+pinned hail holds the fix, add a command of `nano` to `TestTerminal`.
 
-## W8. Make the recordings and the reference again for each move of hail
+## W7. More recordings: Done
+
+On 2026-12-11 the recordings `completion`, `bindx`, `edit-line`, `expansion`
+and `prompt` were added to `guides/interactive-shell`. The recording of hail
+on Windows is W9.
+
+## W8. Make the recordings and the reference again for each move of hail: Done
 
 When `recordings/hail-version` moves, run `bash scripts/record.sh -all`,
-`go run ./cmd/gen` and `bash scripts/web.sh`, and read each recording. A test
-could fail when a recording was made with another version than the file
-names.
+`go run ./cmd/gen` and `bash scripts/web.sh`, and read each recording.
+`docs/RECORDING.md` holds these steps. The recorder writes the version of
+hail into the header of each recording, in `hail_version`, and
+`TestEveryRecordingHasTheVersion` in `internal/repo` fails when a recording
+names another version than `recordings/hail-version`.
+
+## W9. A recording of hail on Windows
+
+Record hail in the Windows VM of hail, as `docs/VMS.md` of hail describes. The
+recorder runs on Linux, in a pseudo-terminal, so the recording needs a way to
+record a console of Windows, or a recording made over SSH. Show it on
+`guides/windows`.

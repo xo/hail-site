@@ -1,0 +1,12 @@
+$ echo one two three
+one two three
+$ !!
+echo one two three
+one two three
+$ echo !$ again
+echo three again
+three again
+$ ^again^and again
+echo three and again
+three and again
+$

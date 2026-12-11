@@ -1,0 +1,9 @@
+$ . /usr/share/bash-completion/bash_completion
+$ cd demo
+$ git switch
+feature   main
+$ git switch feature
+Switched to branch 'feature'
+$ git branch --show-current
+feature
+$

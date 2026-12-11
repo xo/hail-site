@@ -1,0 +1,9 @@
+$ PROMPT_COMMAND+=('n=$((n+1))')
+$ PS1='[$n] \$ '
+[2] $ echo one
+one
+[3] $ echo two
+two
+[4] $ declare -p PROMPT_COMMAND
+declare -a PROMPT_COMMAND=([0]="printf \"\\033]0;hail\\007\"" [1]="n=\$((n+1))")
+[5] $

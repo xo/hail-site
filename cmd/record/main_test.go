@@ -98,10 +98,10 @@ func TestCompareVersion(t *testing.T) {
 				t.Fatalf("writing %s: %v", file, err)
 			}
 		}
-		err := compareVersion(t.Context(), hail, file)
+		got, err := compareVersion(t.Context(), hail, file)
 		switch {
-		case test.want == "" && err != nil:
-			t.Errorf("%s: got %v, want no error", test.name, err)
+		case test.want == "" && (err != nil || got != "v0.20.0"):
+			t.Errorf("%s: got %q, %v, want v0.20.0 and no error", test.name, got, err)
 		case test.want != "" && (err == nil || !strings.Contains(err.Error(), test.want)):
 			t.Errorf("%s: got %v, want an error with %q", test.name, err, test.want)
 		}

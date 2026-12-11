@@ -1,0 +1,31 @@
+# The page guides/interactive-shell. hail sources bash-completion of the
+# system, and Tab completes the subcommands and the branches of git with its
+# functions. The setup makes a repository with two branches.
+title: bash-completion in hail
+size: 100x18
+setup:
+  - git init -q -b main demo
+  - git -C demo -c user.name=hail -c user.email=hail@example.com commit -q --allow-empty -m first
+  - git -C demo branch feature
+steps:
+  - type: . /usr/share/bash-completion/bash_completion
+  - wait: "$ "
+  - type: cd demo
+  - wait: "$ "
+  - sleep: 600ms
+  - keys: git sw
+  - sleep: 600ms
+  - keys: "\t"
+  - sleep: 900ms
+  - keys: "\t\t"
+  - sleep: 1.5s
+  - keys: f
+  - sleep: 400ms
+  - keys: "\t"
+  - sleep: 1s
+  - keys: "\r"
+  - wait: "$ "
+  - sleep: 600ms
+  - type: git branch --show-current
+  - wait: "$ "
+  - sleep: 2s

@@ -1,0 +1,5 @@
+$ PATH=~/bin:$PATH EDITOR=nano
+$ echo one
+echo one two three
+one two three
+$

@@ -23,7 +23,9 @@ things before it runs the recorder:
 `recordings/hail-version` holds a Go pseudo-version of hail, as
 `hail --version` prints it after `hail, version `. The recorder runs
 `hail --version` before it records. If the version is not the one in the
-file, the recorder stops and names both versions.
+file, the recorder stops and names both versions. The recorder writes the
+version into the header of each recording, in `hail_version`. A test of
+`internal/repo` fails when a recording names another version than the file.
 
 Run the script, by its name, in the repository root:
 

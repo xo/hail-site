@@ -13,9 +13,15 @@ Up brings back the commands before. Ctrl-R finds a command by a part of it. `his
 
 ::cast[Up brings back the commands before, Ctrl-R finds a command by a part of it, and history lists the commands.]{name="history"}
 
+`!!` is the command before, `!$` is its last word, and `^old^new` runs the command before with a change. hail prints the line that it expands before it runs it, as bash does.
+
+::cast[!! runs the command before again, !$ takes its last word, and ^old^new changes it.]{name="expansion"}
+
 ## Completion
 
-Tab completes commands, files and variables, and the arguments of a command that `complete` names. So the functions of bash-completion work in hail.
+Tab completes commands, files and variables, and the arguments of a command that `complete` names. So the functions of bash-completion work in hail. Source its file, from your `config.yaml` or by hand, and Tab completes the subcommands and the branches of git.
+
+::cast[After hail sources bash-completion, Tab completes git switch and the name of a branch.]{name="completion"}
 
 ## vi mode
 
@@ -35,7 +41,21 @@ The keys of bash work, among them:
 | Ctrl-X Ctrl-E | Edit the line in `$VISUAL` or `$EDITOR`, and run it |
 | Esc Ctrl-F, Esc Ctrl-B | Move over a shell word, where a quoted string is one word |
 
-`bind` and `set -o vi` change the keys at once. `bind -x` binds a key to a shell command that can read and change `READLINE_LINE`. A few functions of readline are not in hail yet, such as `shell-expand-line` and `magic-space`.
+Ctrl-X Ctrl-E opens the line in the editor, and runs the line that the editor writes.
+
+::cast[Ctrl-X Ctrl-E opens the line in hail nano, and the shell runs the changed line.]{name="edit-line"}
+
+`bind` and `set -o vi` change the keys at once. `bind -x` binds a key to a shell command that can read and change `READLINE_LINE`.
+
+::cast[bind -x binds Ctrl-T to a command that adds a pipe to tr to the line.]{name="bindx"}
+
+A few functions of readline are not in hail yet, such as `shell-expand-line` and `magic-space`.
+
+## The prompt
+
+hail runs each command of `PROMPT_COMMAND` before it shows `PS1`. `PROMPT_COMMAND` can be a string or an array, as in bash 5.3.
+
+::cast[A second command in PROMPT_COMMAND counts the prompts, and PS1 shows the count.]{name="prompt"}
 
 ## Colors
 

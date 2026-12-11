@@ -64,14 +64,15 @@ func main() {
 		os.Exit(2)
 	}
 	ctx := context.Background()
-	if err := checkVersion(ctx, filepath.Join(*dir, versionFile)); err != nil {
+	version, err := checkVersion(ctx, filepath.Join(*dir, versionFile))
+	if err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}
 	failed := false
 	for _, name := range names {
 		err := record(ctx, filepath.Join(*dir, name+".yml"), filepath.Join(*out, name),
-			filepath.Join(*downloads, name))
+			filepath.Join(*downloads, name), version)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "error: %s: %v\n", name, err)
 			failed = true
@@ -103,11 +104,11 @@ func scripts(dir string) ([]string, error) {
 const versionFile = "hail-version"
 
 // checkVersion makes sure that the hail on the PATH prints the version in
-// file.
-func checkVersion(ctx context.Context, file string) error {
+// file, and returns that version.
+func checkVersion(ctx context.Context, file string) (string, error) {
 	hail, err := exec.LookPath("hail")
 	if err != nil {
-		return fmt.Errorf("finding hail on the PATH: %w", err)
+		return "", fmt.Errorf("finding hail on the PATH: %w", err)
 	}
 	return compareVersion(ctx, hail, file)
 }
@@ -117,31 +118,31 @@ func checkVersion(ctx context.Context, file string) error {
 const versionPrefix = "hail, version "
 
 // compareVersion runs hail --version, and compares the version that its
-// first line names with the version in file.
-func compareVersion(ctx context.Context, hail, file string) error {
+// first line names with the version in file. It returns the version.
+func compareVersion(ctx context.Context, hail, file string) (string, error) {
 	buf, err := os.ReadFile(file)
 	if err != nil {
-		return fmt.Errorf("reading the version of hail for the recordings: %w", err)
+		return "", fmt.Errorf("reading the version of hail for the recordings: %w", err)
 	}
 	want := strings.TrimSpace(string(buf))
 	if want == "" {
-		return fmt.Errorf("%s is empty, want a version of hail such as v0.1.0", file)
+		return "", fmt.Errorf("%s is empty, want a version of hail such as v0.1.0", file)
 	}
 	out, err := exec.CommandContext(ctx, hail, "--version").Output()
 	if err != nil {
-		return fmt.Errorf("running %s --version: %w", hail, err)
+		return "", fmt.Errorf("running %s --version: %w", hail, err)
 	}
 	first, _, _ := strings.Cut(strings.TrimSpace(string(out)), "\n")
 	got, ok := strings.CutPrefix(strings.TrimSpace(first), versionPrefix)
 	if !ok {
-		return fmt.Errorf("%s --version printed %q, want %sVERSION", hail, tail(string(out), 200), versionPrefix)
+		return "", fmt.Errorf("%s --version printed %q, want %sVERSION", hail, tail(string(out), 200), versionPrefix)
 	}
 	if got != want {
-		return fmt.Errorf("%s is version %s, and %s holds %s: "+
+		return "", fmt.Errorf("%s is version %s, and %s holds %s: "+
 			"run bash scripts/record.sh, which installs hail %s, or change %s and record every script again with -all",
 			hail, got, file, want, want, file)
 	}
-	return nil
+	return got, nil
 }
 
 // Script is one recording.
@@ -200,7 +201,7 @@ const (
 // record runs the script in file, writes the recording to out.cast and its
 // text to out.txt, and copies the files of Downloads to the directory
 // downloads.
-func record(ctx context.Context, file, out, downloads string) error {
+func record(ctx context.Context, file, out, downloads, version string) error {
 	buf, err := os.ReadFile(file)
 	if err != nil {
 		return fmt.Errorf("reading script: %w", err)
@@ -251,7 +252,7 @@ func record(ctx context.Context, file, out, downloads string) error {
 	if err != nil {
 		return err
 	}
-	if err := writeCast(out+".cast", s.Title, cols, rows, events); err != nil {
+	if err := writeCast(out+".cast", s.Title, version, cols, rows, events); err != nil {
 		return err
 	}
 	if err := writeText(out+".txt", text); err != nil {
@@ -627,8 +628,10 @@ func typeText(ctx context.Context, w io.Writer, s string) error {
 	return nil
 }
 
-// writeCast writes the events to out in the asciicast v2 format.
-func writeCast(out, title string, cols, rows int, events []event) error {
+// writeCast writes the events to out in the asciicast v2 format. The
+// header names the version of hail that made the recording, in
+// hail_version, which a test compares with recordings/hail-version.
+func writeCast(out, title, version string, cols, rows int, events []event) error {
 	var buf bytes.Buffer
 	header := map[string]any{
 		"version":         2,
@@ -637,7 +640,8 @@ func writeCast(out, title string, cols, rows int, events []event) error {
 		"idle_time_limit": idleLimit,
 		"env":             map[string]string{"TERM": "xterm-256color", "SHELL": "hail"},
 		// the size of a cell in pixels, at which the player draws an image
-		"cell": map[string]int{"width": cellWidth, "height": cellHeight},
+		"cell":         map[string]int{"width": cellWidth, "height": cellHeight},
+		"hail_version": version,
 	}
 	if title != "" {
 		header["title"] = title

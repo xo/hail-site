@@ -1,0 +1,16 @@
+# The page guides/interactive-shell. bind -x binds Ctrl-T to a shell command
+# that changes the line in READLINE_LINE before it runs. Here it adds a pipe
+# to tr, which turns the output to upper case.
+title: bind -x in hail
+size: 100x14
+steps:
+  - type: 'bind -x ''"\C-t": READLINE_LINE+=" | tr a-z A-Z"; READLINE_POINT=${#READLINE_LINE}'''
+  - wait: "$ "
+  - sleep: 600ms
+  - keys: echo make me loud
+  - sleep: 900ms
+  - keys: "\x14"
+  - sleep: 1.2s
+  - keys: "\r"
+  - wait: "$ "
+  - sleep: 2s

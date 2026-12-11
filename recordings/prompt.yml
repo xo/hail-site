@@ -1,0 +1,21 @@
+# The page guides/interactive-shell. PROMPT_COMMAND runs before each
+# prompt. The recorder already sets it to a command of title.sh, so the
+# script adds a second command to the array, which counts the prompts that
+# PS1 shows.
+title: PROMPT_COMMAND in hail
+size: 100x16
+steps:
+  - type: "PROMPT_COMMAND+=('n=$((n+1))')"
+  - wait: "$ "
+  - type: PS1='[$n] \$ '
+  - wait: "$ "
+  - sleep: 600ms
+  - type: echo one
+  - wait: "$ "
+  - sleep: 400ms
+  - type: echo two
+  - wait: "$ "
+  - sleep: 400ms
+  - type: declare -p PROMPT_COMMAND
+  - wait: "$ "
+  - sleep: 2s

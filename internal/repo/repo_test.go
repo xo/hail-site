@@ -244,6 +244,38 @@ func TestEveryRecordingHasAScript(t *testing.T) {
 	}
 }
 
+// TestEveryRecordingHasTheVersion checks that every recording of
+// public/casts was made with the hail that recordings/hail-version names.
+// cmd/record writes that version into the header of a recording, in
+// hail_version. See docs/RECORDING.md.
+func TestEveryRecordingHasTheVersion(t *testing.T) {
+	t.Parallel()
+	buf, err := os.ReadFile(filepath.Join(root, "recordings", "hail-version"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := strings.TrimSpace(string(buf))
+	for _, name := range names(t, filepath.Join("public", "casts"), ".cast") {
+		file := filepath.Join(root, "public", "casts", name+".cast")
+		b, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		first, _, _ := strings.Cut(string(b), "\n")
+		var header struct {
+			Version string `json:"hail_version"`
+		}
+		if err := json.Unmarshal([]byte(first), &header); err != nil {
+			t.Errorf("public/casts/%s.cast: reading the header: %v", name, err)
+			continue
+		}
+		if header.Version != want {
+			t.Errorf("public/casts/%s.cast was made with hail %q, and recordings/hail-version holds %s. Run bash scripts/record.sh %s",
+				name, header.Version, want, name)
+		}
+	}
+}
+
 // TestEveryPageIsMarkdown checks that no page is MDX, which the editor cannot
 // open. See D4.
 func TestEveryPageIsMarkdown(t *testing.T) {

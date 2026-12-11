@@ -1,0 +1,18 @@
+# The page guides/interactive-shell. !! runs the command before, !$ is its
+# last word, and ^old^new runs it again with a change. hail prints each
+# line that it expands before it runs it, as bash does.
+title: History expansion in hail
+size: 100x18
+steps:
+  - type: echo one two three
+  - wait: "$ "
+  - sleep: 600ms
+  - type: "!!"
+  - wait: "$ "
+  - sleep: 600ms
+  - type: echo !$ again
+  - wait: "$ "
+  - sleep: 600ms
+  - type: ^again^and again
+  - wait: "$ "
+  - sleep: 2s

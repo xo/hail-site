@@ -1,0 +1,4 @@
+$ bind -x '"\C-t": READLINE_LINE+=" | tr a-z A-Z"; READLINE_POINT=${#READLINE_LINE}'
+$ echo make me loud | tr a-z A-Z
+MAKE ME LOUD
+$
