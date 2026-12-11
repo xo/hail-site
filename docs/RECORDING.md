@@ -113,9 +113,6 @@ single quotes, with each `'` written as `''`.
    writes `public/casts/<name>.cast` and `public/casts/<name>.txt` when it
    does not.
 
-At the pinned hail, a DEBUG trap makes `jobs` name the command of the trap,
-so the recording `jobs` gives a `config.yaml` without `title.sh` (W5).
-
 ## Images
 
 No terminal of a browser draws Kitty images, ghostty-web included. So the

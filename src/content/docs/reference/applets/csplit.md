@@ -15,7 +15,7 @@ hail --applet=csplit --help
 
 ## Help
 
-This is what `csplit --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `csplit --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 csplit write the pieces of FILE between the lines that each PATTERN names to xx00, xx01 and so on

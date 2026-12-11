@@ -15,7 +15,7 @@ hail --applet=pidof --help
 
 ## Help
 
-This is what `pidof --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `pidof --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 pidof write the IDs of the processes that run each program

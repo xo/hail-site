@@ -1,13 +1,8 @@
 # The page guides/job-control. Ctrl-Z stops less, sleep runs in the
 # background, jobs lists both, fg brings less back, and kill ends sleep.
-# The config.yaml of this recording leaves out title.sh of the recorder.
-# At the pinned hail, a DEBUG trap makes jobs name the command of the trap,
-# in place of the command of the job (W5).
 title: Job control in hail
 size: 100x20
 files:
-  .config/hail/config.yaml: |
-    prompt: '$ '
   notes.txt: |
     hail has job control, as bash has.
     Ctrl-Z stops the command that runs.

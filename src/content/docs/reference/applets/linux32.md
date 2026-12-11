@@ -15,7 +15,7 @@ hail --applet=linux32 --help
 
 ## Help
 
-This is what `linux32 --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `linux32 --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 linux32 run a program with another architecture and flags of personality

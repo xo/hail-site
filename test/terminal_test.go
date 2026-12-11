@@ -3,6 +3,7 @@ package test
 import (
 	"context"
 	"os"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -59,12 +60,30 @@ func TestTerminal(t *testing.T) {
 		{`seq 5 | sort -rn | head -3 | paste -sd, -`, "5,4,3"},
 		{`test -f welcome.txt && test -f fruits.txt && echo files: $(ls | wc -l)`, "files: 2"},
 		{`printf 'b\na\n' | sort | tr a-z A-Z | paste -sd' ' -`, "A B"},
+		{`printf 'a\n' >a.txt; printf 'b\n' >b.txt; cmp -s a.txt b.txt; echo cmp: $?`, "cmp: 1"},
 	} {
 		if err := chromedp.Do(p.ctx, chromedp.KeyEvent(c.line+"\r")); err != nil {
 			t.Fatalf("typing %q: %v", c.line, err)
 		}
 		p.waitForScreen(c.line, c.want)
 	}
+
+	// hail nano takes the terminal, draws its keys on the last two rows,
+	// and gives the terminal back on Ctrl-X (hail's W130).
+	if err := chromedp.Do(p.ctx, chromedp.KeyEvent("nano fruits.txt\r")); err != nil {
+		t.Fatalf("typing nano: %v", err)
+	}
+	p.waitForLine("the keys of nano", func(line string) bool { return strings.HasPrefix(line, "^X Exit") })
+	_, err = chromedp.Run(p.ctx, chromedp.Evaluate[bool](`(window.hailTerminal.term.input("\x18", true), true)`))
+	if err != nil {
+		t.Fatalf("typing Ctrl-X: %v", err)
+	}
+	line := `echo after nano: $((6 * 7))`
+	if err := chromedp.Do(p.ctx, chromedp.KeyEvent(line+"\r")); err != nil {
+		t.Fatalf("typing %q: %v", line, err)
+	}
+	p.waitForScreen(line, "after nano: 42")
+
 	if s := p.terminalState(); s != "running" {
 		t.Errorf("the state after the commands is %q, want running", s)
 	}
@@ -100,14 +119,22 @@ func (p *tab) terminalText() string {
 // the prompt "$", ends with it.
 func (p *tab) waitForScreen(what, want string) {
 	p.t.Helper()
+	p.waitForLine(what+": the line "+strconv.Quote(want), func(line string) bool {
+		return line == want || want == "$" && strings.HasSuffix(line, "$")
+	})
+}
+
+// waitForLine waits until a line of the live terminal matches.
+func (p *tab) waitForLine(what string, match func(string) bool) {
+	p.t.Helper()
 	var text string
 	for end := time.Now().Add(30 * time.Second); time.Now().Before(end); time.Sleep(100 * time.Millisecond) {
 		text = p.terminalText()
 		for line := range strings.SplitSeq(text, "\n") {
-			if line == want || want == "$" && strings.HasSuffix(line, "$") {
+			if match(line) {
 				return
 			}
 		}
 	}
-	p.t.Fatalf("%s: no line %q in 30s. The terminal shows:\n%s", what, want, text)
+	p.t.Fatalf("%s: not found in 30s. The terminal shows:\n%s", what, text)
 }

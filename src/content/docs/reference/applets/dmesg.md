@@ -15,7 +15,7 @@ hail --applet=dmesg --help
 
 ## Help
 
-This is what `dmesg --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `dmesg --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 dmesg write or control the ring buffer of the kernel

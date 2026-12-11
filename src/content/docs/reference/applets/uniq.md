@@ -15,7 +15,7 @@ hail --applet=uniq --help
 
 ## Help
 
-This is what `uniq --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `uniq --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 uniq write the lines of the input without the lines that repeat the line before

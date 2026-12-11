@@ -15,7 +15,7 @@ hail --applet=fgrep --help
 
 ## Help
 
-This is what `fgrep --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `fgrep --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 grep print the lines of files that match patterns

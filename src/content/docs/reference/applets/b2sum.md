@@ -15,7 +15,7 @@ hail --applet=b2sum --help
 
 ## Help
 
-This is what `b2sum --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `b2sum --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 b2sum print or check BLAKE2b checksums

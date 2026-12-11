@@ -10,16 +10,10 @@
 # wasm_exec.js of that TinyGo, and web/static/worker.js of that hail. The
 # build goes to $XDG_CACHE_HOME/hail-site/web/<version>/ once, and then to
 # public/try/, which git ignores.
-#
-# Three applets do not build with TinyGo for js/wasm at the pinned version,
-# because they call os.SameFile, which the os package of TinyGo lacks there:
-# chroot, cmp and diff. They are left out until hail builds them (W4).
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export GOWORK=off
-
-skip='chroot|cmp|diff'
 
 version=$(tr -d '[:space:]' < recordings/hail-version)
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/hail-site/web/$version
@@ -28,7 +22,7 @@ out=public/try
 if [ ! -f "$cache/main.wasm" ]; then
   src=$(go mod download -json "github.com/xo/hail@$version" | sed -n 's/^\t"Dir": "\(.*\)",$/\1/p')
   tags=$(sed -n 's#^//go:build \(applet_[a-z0-9_]*\).*#\1#p' "$src"/applets/all/*.go \
-    | grep -Ev "^applet_($skip)\$" | sort -u | paste -sd, -)
+    | sort -u | paste -sd, -)
   mkdir -p "$cache"
   echo "building hail $version for the browser in $cache"
   (cd "$src" && tinygo build -no-debug -stack-size=8MB -target wasm -tags "$tags" -o "$cache/main.wasm.new" .)

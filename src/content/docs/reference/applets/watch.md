@@ -15,7 +15,7 @@ hail --applet=watch --help
 
 ## Help
 
-This is what `watch --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `watch --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 watch run a command again and again, and show its output

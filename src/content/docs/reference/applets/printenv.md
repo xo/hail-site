@@ -15,7 +15,7 @@ hail --applet=printenv --help
 
 ## Help
 
-This is what `printenv --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `printenv --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 printenv print the values of environment variables, or every variable

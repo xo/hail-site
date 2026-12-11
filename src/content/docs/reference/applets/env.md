@@ -15,7 +15,7 @@ hail --applet=env --help
 
 ## Help
 
-This is what `env --help` prints in hail `v0.0.0-20261210233830-0cac5d2ddfcf`.
+This is what `env --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
 
 ```text
 env run a program in a changed environment, or print the environment

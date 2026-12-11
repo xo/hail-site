@@ -50,7 +50,7 @@ button, waits for `window.hailTerminal.state` to be `running`, types three
 pipelines of applets, and reads the screen from `window.hailTerminal.term`.
 It runs with `TestRecordings`, when `HAIL_SITE_BROWSER_TEST` is set.
 
-## W4. chroot, cmp and diff in the browser build
+## W4. chroot, cmp and diff in the browser build: Done
 
 `applets/chroot`, `applets/cmp` and `applets/diff` of hail call `os.SameFile`,
 which the `os` package of TinyGo lacks for js/wasm. `scripts/web.sh` leaves
@@ -59,11 +59,11 @@ them out.
 On 2026-12-11 the fix went into hail as commit 5e99aac. It adds
 `vfs.SameFile`, which compares the device and the inode, and asks
 `os.SameFile` only outside the browser. The three applets call it. The job
-`wasm` of the CI of hail builds the browser build with every applet. When the
-pinned hail holds the fix, remove `skip` from `scripts/web.sh`, and add a
-command of `cmp` to `TestTerminal`.
+`wasm` of the CI of hail builds the browser build with every applet. The pin
+moved to hail 5495fb5 on 2026-12-11. `scripts/web.sh` builds every applet,
+and `TestTerminal` runs `cmp`.
 
-## W5. jobs names the command of a DEBUG trap
+## W5. jobs names the command of a DEBUG trap: Done
 
 At the hail of 0cac5d2, an interactive shell with a DEBUG trap names the last
 command of the trap in `jobs` and in the line of Ctrl-Z, in place of the
@@ -74,11 +74,11 @@ recorder until hail is fixed.
 
 On 2026-12-11 the fix went into hail as commit b285600. `runTrap` keeps
 `s.curSimple` across the action of a trap, and a case of `TestJobsCompat`
-compares the text of a stopped job with bash. When the
-pinned hail holds the fix, remove the `config.yaml` of `recordings/jobs.yml`,
-record `jobs` again, and remove the note on W5 from `docs/RECORDING.md`.
+compares the text of a stopped job with bash. The pin moved to hail 5495fb5
+on 2026-12-11, and the recording `jobs` uses `title.sh` of the recorder
+again.
 
-## W6. Full-screen applets in the browser build
+## W6. Full-screen applets in the browser build: Done
 
 In the browser build of hail, `nano` stops with "the standard output is not a
 terminal". The page gives the shell a terminal, but an applet does not see
@@ -98,8 +98,9 @@ The hosted build then gives that part to its applets.
 On 2026-12-11 the fix went into hail as commit 31bb3ff (hail's W130). A
 session claims the input of the console, Ctrl-C ends an applet of the
 foreground, and `hail` and `sh` start a nested shell in the page. hail nano
-opened, saved and closed a file in a page built from that commit. When the
-pinned hail holds the fix, add a command of `nano` to `TestTerminal`.
+opened, saved and closed a file in a page built from that commit. The pin
+moved to hail 5495fb5 on 2026-12-11, and `TestTerminal` opens nano and
+leaves it with Ctrl-X.
 
 ## W7. More recordings: Done
 
