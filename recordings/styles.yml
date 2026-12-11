@@ -1,0 +1,13 @@
+# The page guides/styles. hail --list-styles lists the 168 styles, and
+# hail --preview-style shows a sample of bash in one of them.
+title: The styles of hail
+size: 100x30
+steps:
+  - type: hail --list-styles | wc -l
+  - wait: "$ "
+  - type: hail --list-styles | column -c 100 | head -4
+  - wait: "$ "
+  - sleep: 1.5s
+  - type: hail --preview-style dracula
+  - wait: "$ "
+  - sleep: 3s

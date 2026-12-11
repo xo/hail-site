@@ -1,0 +1,49 @@
+# The tour on the home page. hail colors each line as it is typed, runs a
+# loop and a pipeline, and completes a command, a variable and a file name
+# with Tab.
+title: A first look at hail
+size: 100x24
+files:
+  notes.txt: |
+    buy figs
+    call the plumber
+    water the plants
+  todo.txt: |
+    write the release notes
+    fix the flaky test
+  ideas.txt: |
+    a shell in Go
+steps:
+  - type: "# hail colors the line as you type it"
+  - wait: "$ "
+  - sleep: 500ms
+  - type: 'for f in *.txt; do echo "$f: $(wc -l < "$f") lines"; done | sort'
+  - wait: "$ "
+  - sleep: 1.5s
+  - type: 'printf ''%s\n'' pear apple fig | sort | tr a-z A-Z'
+  - wait: "$ "
+  - sleep: 1s
+  - type: 'declare -A size=([fig]=small [pear]=large); echo "a pear is ${size[pear]}"'
+  - wait: "$ "
+  - sleep: 1s
+  - type: "# Tab completes commands, variables and files"
+  - wait: "$ "
+  - type: greeting=hello
+  - wait: "$ "
+  - keys: "ech"
+  - sleep: 400ms
+  - keys: "\t"
+  - sleep: 500ms
+  - keys: "$gre"
+  - sleep: 400ms
+  - keys: "\t"
+  - sleep: 700ms
+  - keys: "\r"
+  - wait: "$ "
+  - keys: "cat no"
+  - sleep: 400ms
+  - keys: "\t"
+  - sleep: 700ms
+  - keys: "\r"
+  - wait: "$ "
+  - sleep: 2s

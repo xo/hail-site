@@ -1,0 +1,16 @@
+~ $ cat ~/.config/hail/config.yaml
+prompt: '\[\e[35m\]\W\[\e[0m\] \$ '
+aliases:
+  hi: echo hello from config.yaml
+shopt: [globstar]
+editor:
+  style: dracula
+  styles:
+    comment: 'italic #6272a4'
+source: [title.sh]
+~ $ hi
+hello from config.yaml
+~ $ for s in one two; do echo "$s"; done # a comment
+one
+two
+~ $

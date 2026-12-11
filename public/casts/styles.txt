@@ -1,0 +1,19 @@
+$ hail --list-styles | wc -l
+168
+$ hail --list-styles | column -c 100 | head -4
+abap                            kanagawa-dragon                 poimandres
+alabaster-dark                  kanagawa-lotus                  poimandres-storm
+alabaster-light                 kanagawa-wave                   poimandres-white
+algol                           light-owl                       pygments
+$ hail --preview-style dracula
+dracula: chroma v2.27.0 styles/dracula.xml (MIT)
+# greet each user, and count them
+greet() {
+  for user in "$@"; do
+    if [ -n "$user" ]; then
+      printf 'hello, %s\n' "${user}" | tee -a greetings.txt >/dev/null
+    fi
+  done
+}
+export COUNT=$(greet alice bob 2>&1 | wc -l) && echo "$COUNT" <&0
+$

@@ -1,0 +1,91 @@
+---
+// Starlight's head, with:
+//
+// - the link to the Markdown twin of the page, for agents (D12)
+// - the structured data of the page, as JSON-LD (D13): on the home page, the
+//   site, the program and its source code, and on every other page, the
+//   path to it from the home page
+// - the scripts that play the recordings of a page, start the live terminal,
+//   switch its tabs, and copy the code blocks that transit colors
+import Default from "@astrojs/starlight/components/Head.astro";
+import { groups } from "../lib/groups.mjs";
+
+const route = Astro.locals.starlightRoute;
+const id = route.id;
+const site = Astro.site ?? new URL("https://hail.xoxo.sh");
+const home = new URL("/", site).href;
+const repo = "https://github.com/xo/hail";
+const twin = (id === "" || id === "index" ? "/index" : `/${id}`) + ".md";
+const title = route.entry.data.title;
+
+// The facts of these objects are on the home page too, as the structured
+// data of Google must match what the page shows. hail has no release yet, so
+// there is no softwareVersion and no download URL.
+const program = {
+  "@type": "SoftwareApplication",
+  "@id": `${home}#hail`,
+  name: "hail",
+  alternateName: ["hail shell", "the hail shell"],
+  description:
+    "A bash 5.3 shell written in pure Go. It runs bash scripts, and it is an interactive shell with colors as you type, completion, history and job control.",
+  url: home,
+  applicationCategory: "DeveloperApplication",
+  applicationSubCategory: "Command-line shell",
+  operatingSystem: "Linux, macOS, Windows, FreeBSD, NetBSD, WebAssembly",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  license: "https://opensource.org/licenses/MIT",
+  isAccessibleForFree: true,
+  sameAs: [repo, "https://pkg.go.dev/github.com/xo/hail"],
+};
+const source = {
+  "@type": "SoftwareSourceCode",
+  "@id": `${home}#source`,
+  name: "hail",
+  codeRepository: repo,
+  programmingLanguage: "Go",
+  license: "https://opensource.org/licenses/MIT",
+  targetProduct: { "@id": `${home}#hail` },
+};
+const website = {
+  "@type": "WebSite",
+  "@id": `${home}#site`,
+  name: "hail",
+  url: home,
+  about: { "@id": `${home}#hail` },
+};
+
+let data: object;
+if (id === "" || id === "index") {
+  data = { "@context": "https://schema.org", "@graph": [website, program, source] };
+} else {
+  const group = groups.find(([, dir]) => id.startsWith(dir + "/"));
+  const items = [{ name: "hail", item: home }];
+  if (group) items.push({ name: group[0], item: "" });
+  items.push({ name: title, item: new URL(`/${id}/`, site).href });
+  data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      ...(it.item ? { item: it.item } : {}),
+    })),
+  };
+}
+// The JSON goes into a script element, so a "<" is escaped, so that no text
+// of a page can end the element.
+const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+---
+
+<Default>
+  <slot />
+</Default>
+<link rel="alternate" type="text/markdown" href={twin} title="This page as Markdown" />
+<script type="application/ld+json" is:inline set:html={json} />
+<script>
+  import "../scripts/cast.ts";
+  import "../scripts/terminal.ts";
+  import "../scripts/tabs.ts";
+  import "../scripts/code.ts";
+</script>

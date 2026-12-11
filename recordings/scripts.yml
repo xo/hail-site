@@ -1,0 +1,42 @@
+# The page guides/scripts. hail runs a bash script, and its output is the
+# output of bash 5.3. hail -n checks a script without running it. The
+# recorder runs on a machine with bash 5.3 on the PATH.
+title: hail runs bash scripts
+size: 100x24
+files:
+  report.sh: |
+    #!/usr/bin/env hail
+    # Counts the words of each file, with the features of bash 5.
+    declare -A count
+    mapfile -t files < <(printf '%s\n' a.txt b.txt)
+    for f in "${files[@]}"; do
+      read -r n _ < <(wc -w "$f")
+      count[$f]=$n
+    done
+    for f in "${!count[@]}"; do printf '%-6s %3d\n' "$f" "${count[$f]}"; done | sort
+    printf -v total '%d' "$(( count[a.txt] + count[b.txt] ))"
+    echo "total: ${total} words, ${#files[@]} files"
+  a.txt: |
+    the quick brown fox
+  b.txt: |
+    jumps over the lazy dog today
+  broken.sh: |
+    if true; then
+      echo missing fi
+setup:
+  - chmod +x report.sh
+steps:
+  - type: ./report.sh
+  - wait: "$ "
+  - sleep: 1.2s
+  - type: diff <(hail report.sh) <(bash report.sh) && echo "the same as bash"
+  - wait: "$ "
+  - sleep: 1.2s
+  - type: hail -n broken.sh; echo "status $?"
+  - wait: "$ "
+  - sleep: 1.2s
+  - type: echo "$BASH_VERSION"
+  - wait: "$ "
+  - sleep: 2s
+downloads:
+  - report.sh

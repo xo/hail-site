@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A placeholder until hail has a logo: a prompt in the colors of onedark. -->
+  <rect width="32" height="32" rx="6" fill="#282c34"/>
+  <path d="M7 10l7 6-7 6" fill="none" stroke="#61afef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 23h9" stroke="#98c379" stroke-width="3" stroke-linecap="round"/>
+</svg>

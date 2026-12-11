@@ -1,0 +1,11 @@
+# The pages of the group "Project" of the sidebar. The pages of the group
+# "Reference" are generated from hail by cmd/gen (D7), and are not in the
+# editor.
+name: project
+label: Project
+folder: src/content/docs/project
+extension: md
+format: frontmatter
+create: true
+slug: "{{slug}}"
+sortable_fields: [title]

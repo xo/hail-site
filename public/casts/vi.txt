@@ -1,0 +1,4 @@
+$ set -o vi
+$ printf '%s\n' "hello, world"
+hello, world
+$

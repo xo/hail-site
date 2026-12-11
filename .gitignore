@@ -1,0 +1,41 @@
+# build output
+/dist/
+
+# made by scripts/prepare.mjs, from cms/ and the Sveltia CMS package
+/public/admin/
+
+# made by scripts/prepare.mjs from the code blocks of the pages (D9)
+/src/data/generated/highlight.json
+
+# the browser build of hail, which scripts/web.sh writes for the live
+# terminal (D14). It is several megabytes, and each build makes it again.
+/public/try/
+
+# generated types
+/.astro/
+
+# dependencies. The site uses pnpm only, so a lock file of npm or yarn is a
+# mistake.
+/node_modules/
+/package-lock.json
+/yarn.lock
+
+# the recorder and the generator, when they are built with go build
+/record
+/gen
+
+# logs and environment
+pnpm-debug.log*
+.env
+.env.*
+
+.DS_Store
+.idea/
+.vscode/
+
+# the agent skills are committed (D1), but the rest of .claude is one
+# person's settings and worktrees
+!/.agents/
+!/.claude/
+/.claude/settings.local.json
+/.claude/worktrees/

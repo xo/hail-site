@@ -1,0 +1,22 @@
+# The page guides/applets. A link named ls to hail runs the applet ls in the
+# process of hail. hail --applet=NAME runs an applet with no link. The
+# setup makes the links in ~/bin, to the hail of the recording.
+title: The applets of hail
+size: 100x24
+setup:
+  - mkdir -p bin && for a in ls wc sort seq; do ln -s "$(command -v hail)" "bin/$a"; done
+steps:
+  - type: ls bin
+  - wait: "$ "
+  - sleep: 1.2s
+  - type: PATH=~/bin:$PATH
+  - wait: "$ "
+  - type: ls --version | head -2
+  - wait: "$ "
+  - sleep: 1.2s
+  - type: seq 1 100 | sort -rn | head -3
+  - wait: "$ "
+  - sleep: 1s
+  - type: hail --applet=wc --help | head -9
+  - wait: "$ "
+  - sleep: 2.5s

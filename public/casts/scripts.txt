@@ -1,0 +1,12 @@
+$ ./report.sh
+a.txt    4
+b.txt    6
+total: 10 words, 2 files
+$ diff <(hail report.sh) <(bash report.sh) && echo "the same as bash"
+the same as bash
+$ hail -n broken.sh; echo "status $?"
+broken.sh: line 3: syntax error: unexpected end of file from `if' command on line 1
+status 2
+$ echo "$BASH_VERSION"
+5.3.0(1)-release
+$

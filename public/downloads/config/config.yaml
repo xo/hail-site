@@ -1,0 +1,9 @@
+prompt: '\[\e[35m\]\W\[\e[0m\] \$ '
+aliases:
+  hi: echo hello from config.yaml
+shopt: [globstar]
+editor:
+  style: dracula
+  styles:
+    comment: 'italic #6272a4'
+source: [title.sh]

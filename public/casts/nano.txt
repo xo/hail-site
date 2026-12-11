@@ -1,0 +1,7 @@
+$ PATH=~/bin:$PATH
+$ nano list.txt
+$ cat list.txt
+figs
+pears
+apples
+$

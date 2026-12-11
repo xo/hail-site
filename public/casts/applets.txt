@@ -1,0 +1,21 @@
+$ ls bin
+ls  seq  sort  wc
+$ PATH=~/bin:$PATH
+$ ls --version | head -2
+ls (GNU coreutils) 9.12
+This ls is an applet of hail v0.0.0-20261210233830-0cac5d2ddfcf, under the MIT license.
+$ seq 1 100 | sort -rn | head -3
+100
+99
+98
+$ hail --applet=wc --help | head -9
+wc count the lines, words and bytes of each file
+
+Usage:
+  wc [OPTION]... [FILE]...
+
+Flags:
+  -c, --bytes            count the bytes
+  -m, --chars            count the characters
+  -l, --lines            count the newlines
+$

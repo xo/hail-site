@@ -1,0 +1,30 @@
+# The page guides/interactive-shell. Up brings back the commands before,
+# Ctrl-R finds a command by a part of it, and history lists the commands.
+# The recorder types each key alone, so it types Ctrl-P and not Up, which is
+# an escape sequence of three keys.
+title: History in hail
+size: 100x20
+steps:
+  - type: echo "one fish"
+  - wait: "$ "
+  - type: printf '%s\n' "two fish"
+  - wait: "$ "
+  - type: echo "red fish" | tr a-z A-Z
+  - wait: "$ "
+  - sleep: 600ms
+  - keys: "\x10"
+  - sleep: 600ms
+  - keys: "\x10"
+  - sleep: 900ms
+  - keys: "\x15"
+  - sleep: 400ms
+  - keys: "\x12"
+  - sleep: 400ms
+  - keys: "one"
+  - sleep: 1.2s
+  - keys: "\r"
+  - wait: "$ "
+  - sleep: 600ms
+  - type: history
+  - wait: "$ "
+  - sleep: 2s

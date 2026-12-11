@@ -1,0 +1,29 @@
+# The page guides/interactive-shell. After set -o vi, Esc and the keys of vi
+# change words of the line before it runs.
+title: The vi mode of hail
+size: 100x16
+steps:
+  - type: set -o vi
+  - wait: "$ "
+  - sleep: 400ms
+  - keys: 'echo "hello, wrold"'
+  - sleep: 700ms
+  - keys: "\x1b"
+  - sleep: 400ms
+  - keys: "b"
+  - sleep: 500ms
+  - keys: "cw"
+  - sleep: 300ms
+  - keys: "world"
+  - sleep: 500ms
+  - keys: "\x1b"
+  - sleep: 300ms
+  - keys: "0"
+  - sleep: 400ms
+  - keys: "cw"
+  - sleep: 300ms
+  - keys: 'printf ''%s\\n'''
+  - sleep: 900ms
+  - keys: "\r"
+  - wait: "$ "
+  - sleep: 2s

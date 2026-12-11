@@ -1,0 +1,17 @@
+---
+// Starlight's footer, with a link to the Markdown twin of the page, which
+// an agent or a person can read in place of the HTML (D12). An agent that
+// does not read the <link> in the head finds the twin here.
+import Default from "@astrojs/starlight/components/Footer.astro";
+
+const id = Astro.locals.starlightRoute.id;
+const twin = (id === "" || id === "index" ? "/index" : `/${id}`) + ".md";
+---
+
+<Default>
+  <slot />
+</Default>
+<p class="hail-twin">
+  This page is also <a href={twin}>Markdown</a>. The site has an index for agents at
+  <a href="/llms.txt">/llms.txt</a>.
+</p>

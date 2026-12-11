@@ -1,0 +1,15 @@
+$ echo "one fish"
+one fish
+$ printf '%s\n' "two fish"
+two fish
+$ echo "red fish" | tr a-z A-Z
+RED FISH
+$ echo "one fish"
+one fish
+$ history
+    1  echo "one fish"
+    2  printf '%s\n' "two fish"
+    3  echo "red fish" | tr a-z A-Z
+    4  echo "one fish"
+    5  history
+$

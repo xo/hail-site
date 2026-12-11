@@ -1,0 +1,30 @@
+# The page guides/nano. hail nano opens a file, takes a line, writes the
+# file with Ctrl-O and leaves with Ctrl-X. The setup makes a link named nano
+# to the hail of the recording.
+title: hail nano
+size: 90x22
+files:
+  list.txt: |
+    figs
+    pears
+setup:
+  - mkdir -p bin && ln -s "$(command -v hail)" bin/nano
+steps:
+  - type: PATH=~/bin:$PATH
+  - wait: "$ "
+  - type: nano list.txt
+  - wait: "Exit"
+  - sleep: 1s
+  - keys: "\x0e\x0e"
+  - sleep: 300ms
+  - keys: "apples\r"
+  - sleep: 1s
+  - keys: "\x0f"
+  - sleep: 600ms
+  - keys: "\r"
+  - sleep: 1.2s
+  - keys: "\x18"
+  - wait: "$ "
+  - type: cat list.txt
+  - wait: "$ "
+  - sleep: 2s

@@ -1,0 +1,28 @@
+# The page guides/configuration. hail reads config.yaml: the prompt, an
+# alias, and the style dracula. The file sources title.sh of the recorder,
+# which sets the title of the window (see docs/RECORDING.md).
+title: hail reads config.yaml
+size: 100x22
+files:
+  .config/hail/config.yaml: |
+    prompt: '\[\e[35m\]\W\[\e[0m\] \$ '
+    aliases:
+      hi: echo hello from config.yaml
+    shopt: [globstar]
+    editor:
+      style: dracula
+      styles:
+        comment: 'italic #6272a4'
+    source: [title.sh]
+steps:
+  - type: cat ~/.config/hail/config.yaml
+  - wait: "$ "
+  - sleep: 2s
+  - type: hi
+  - wait: "$ "
+  - sleep: 600ms
+  - type: 'for s in one two; do echo "$s"; done # a comment'
+  - wait: "$ "
+  - sleep: 2s
+downloads:
+  - .config/hail/config.yaml

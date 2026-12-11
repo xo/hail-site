@@ -1,0 +1,20 @@
+$ # hail colors the line as you type it
+$ for f in *.txt; do echo "$f: $(wc -l < "$f") lines"; done | sort
+ideas.txt: 1 lines
+notes.txt: 3 lines
+todo.txt: 2 lines
+$ printf '%s\n' pear apple fig | sort | tr a-z A-Z
+APPLE
+FIG
+PEAR
+$ declare -A size=([fig]=small [pear]=large); echo "a pear is ${size[pear]}"
+a pear is large
+$ # Tab completes commands, variables and files
+$ greeting=hello
+$ echo $greeting
+hello
+$ cat notes.txt
+buy figs
+call the plumber
+water the plants
+$
