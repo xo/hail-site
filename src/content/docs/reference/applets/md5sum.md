@@ -15,7 +15,7 @@ hail --applet=md5sum --help
 
 ## Help
 
-This is what `md5sum --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `md5sum --help` prints in hail `v0.1.0`.
 
 ```text
 md5sum print or check MD5 (128 bits) checksums

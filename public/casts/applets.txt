@@ -3,7 +3,7 @@ ls  seq  sort  wc
 $ PATH=~/bin:$PATH
 $ ls --version | head -2
 ls (GNU coreutils) 9.12
-This ls is an applet of hail v0.0.0-20261211051853-5495fb5f9d9b, under the MIT license.
+This ls is an applet of hail v0.1.0, under the MIT license.
 $ seq 1 100 | sort -rn | head -3
 100
 99

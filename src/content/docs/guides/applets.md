@@ -1,11 +1,11 @@
 ---
 title: Applets
-description: hail holds 181 applets, such as ls, sort, wc and nano, that run without a program of their own. Build them in, link them, and run them.
+description: hail holds 186 applets, such as ls, sort, wc and nano, that run without a program of their own. Build them in, link them, and run them.
 sidebar:
   order: 6
 ---
 
-An applet is a command that hail holds in its own code, such as `ls`, `cp`, `sort` or `wc`. One `hail` binary can then give the standard commands of a system, as BusyBox does in C. A build with the build tag `applets` holds all 181 applets. The [applets reference](/reference/applets/) lists each one, with its `--help`.
+An applet is a command that hail holds in its own code, such as `ls`, `cp`, `sort` or `wc`. One `hail` binary can then give the standard commands of a system, as BusyBox does in C. A build with the build tag `applets` holds all 186 applets. The [applets reference](/reference/applets/) lists each one, with its `--help`.
 
 ::cast[Links named ls, wc, sort and seq to hail run the applets. hail --applet=wc runs an applet with no link.]{name="applets"}
 
@@ -39,7 +39,7 @@ An applet takes the flags of the GNU command, and gives its output, its errors a
 
 In an interactive shell, each applet runs in a copy of hail by default, so that a fault in an applet does not end the shell. In a script, an applet runs in the process of the shell. `shopt applet_process` changes this.
 
-A command that interprets a language, such as `awk`, `sed`, `perl` or `python`, is not an applet. Install its own program.
+The applet `awk` runs GoAWK and follows GNU Awk, and the applet `sed` follows GNU sed. Another command that interprets a language, such as `perl` or `python`, is not an applet. Install its own program.
 
 ## nano
 

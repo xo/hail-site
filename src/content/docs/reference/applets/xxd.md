@@ -15,7 +15,7 @@ hail --applet=xxd --help
 
 ## Help
 
-This is what `xxd --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `xxd --help` prints in hail `v0.1.0`.
 
 ```text
 xxd dump a file in hexadecimal, or turn a dump back into bytes

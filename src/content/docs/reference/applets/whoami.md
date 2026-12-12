@@ -15,7 +15,7 @@ hail --applet=whoami --help
 
 ## Help
 
-This is what `whoami --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `whoami --help` prints in hail `v0.1.0`.
 
 ```text
 whoami print the name of the effective user

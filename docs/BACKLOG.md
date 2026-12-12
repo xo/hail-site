@@ -123,3 +123,30 @@ Record hail in the Windows VM of hail, as `docs/VMS.md` of hail describes. The
 recorder runs on Linux, in a pseudo-terminal, so the recording needs a way to
 record a console of Windows, or a recording made over SSH. Show it on
 `guides/windows`.
+
+## W10. Move the site to the release v0.1.0 of hail: Done
+
+hail made its first release, v0.1.0, on 2026-12-12. Before it, the pin was
+hail 5495fb5 of 2026-12-11, which W4, W5 and W6 name. On 2026-12-12
+`recordings/hail-version` moved to `v0.1.0`, and every recording, the
+reference and the browser build were made again (W8).
+
+The release adds the applets `awk`, `sed`, `icdiff`, `git-icdiff` and
+`sdiff`, for 186 applets, and the builtin `z`, which `z: true` of
+`config.yaml` turns on. The browser build runs the shell as the user `user`,
+with the UID 1000. It has a link in `/usr/bin` for each applet, and a
+terminfo entry, so that `clear`, `less` and `nano` draw the screen.
+`start/try`, `start/install`, `project/status`, `guides/applets`,
+`guides/configuration` and the pages that said that hail has no release
+follow it. `TestTerminal` runs `awk`, `sed`, `id` and `readlink -f /bin/ls`.
+
+## W11. A description for icdiff and git-icdiff in the reference
+
+`cmd/gen` takes the description of an applet from the first line of its
+`--help`, in the form `NAME what it does`. At hail v0.1.0, the `--help` of
+`icdiff` and `git-icdiff` follows the programs of icdiff 2.0.10, and starts
+with `Usage:` or `usage:`. So their rows in
+`src/content/docs/reference/applets/index.md` have no text under "What it
+does", and their pages have a short description. `git-icdiff --version`
+also names no program that it follows. A fix goes to hail, which a
+maintainer decides (AGENTS.md rule 13).

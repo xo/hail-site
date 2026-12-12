@@ -15,7 +15,7 @@ hail --applet=renice --help
 
 ## Help
 
-This is what `renice --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `renice --help` prints in hail `v0.1.0`.
 
 ```text
 renice change the nice values of processes: [-n|--relative] PRIORITY [-p|-g|-u] ID...

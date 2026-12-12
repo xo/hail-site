@@ -16,7 +16,7 @@ that are open for the maintainers. The work items are in
   ghostty-web (D8). Its text is in the page (D13).
 - The pages load nothing from another host (D6).
 - The reference pages are generated from hail (D7).
-- The site documents one commit of hail until hail makes a release (D11).
+- The site documents one version of hail, the release v0.1.0 (D11).
 - Each page has a Markdown twin, and the site has `llms.txt` and
   `llms-full.txt` (D12).
 - The page `start/try` runs the browser build of hail with its applets
@@ -60,9 +60,9 @@ them, because they change other repositories and accounts:
 1. The logo of hail. The site has a placeholder (W2).
 2. The deploy. GitHub Pages must take its source from "GitHub Actions",
    with the variable `PAGES_ENABLED` set (W1).
-3. The commit of hail that the site documents. It is 0cac5d2 today. Should
-   the site wait for a release?
-4. The live terminal uses the TinyGo build, at 4.9 MB of gzip. Is that size
+3. The commit of hail that the site documents. Answered: the maintainer
+   moved the site to the release v0.1.0 on 2026-12-12.
+4. The live terminal uses the TinyGo build, at 5.3 MB of gzip. Is that size
    right for the page, and should the home page hold the terminal too?
 5. Does the repository of the site take issues and pull requests, or only
    discussions in `xo/hail` (D10)?

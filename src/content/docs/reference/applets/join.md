@@ -15,7 +15,7 @@ hail --applet=join --help
 
 ## Help
 
-This is what `join --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `join --help` prints in hail `v0.1.0`.
 
 ```text
 join join the lines of FILE1 and FILE2 that have the same join field

@@ -15,7 +15,7 @@ hail --applet=cp --help
 
 ## Help
 
-This is what `cp --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `cp --help` prints in hail `v0.1.0`.
 
 ```text
 cp copy SOURCE to DEST, or each SOURCE into DIRECTORY

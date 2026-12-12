@@ -47,6 +47,7 @@ editor:
   bindings:               # key bindings, as lines of an inputrc file
     - '"\C-o": "> output"'
     - 'set completion-ignore-case on'
+z: true                   # turn on z, which jumps to a directory that you use often
 source:                   # scripts to run, relative to the directory of the file
   - functions.sh
 ```
@@ -55,9 +56,21 @@ Put functions in a bash script, and name the script under `source`.
 
 ## The order of the settings
 
-hail applies the settings in this order: `env`, the prompts and the history, `set`, `shopt`, `aliases`, `editor.vi`, `editor.style`, `editor.bindings`, and then the scripts of `source`. A script can change what the keys set.
+hail applies the settings in this order: `env`, the prompts and the history, `set`, `shopt`, `aliases`, `editor.vi`, `editor.style`, `editor.bindings`, `z`, and then the scripts of `source`. A script can change what the keys set.
 
 hail reads your inputrc file first, and then the lines of `editor.bindings`, as one more inputrc file. So a binding in `config.yaml` replaces a binding of the same keys in your inputrc. Each line is a line that you can give to `bind`. Write each line in single quotes, so that YAML keeps each backslash.
+
+## Jump to a directory with z
+
+`z: true` turns on the builtin `z`, which works as [z.sh](https://github.com/rupa/z) does in bash. At each prompt, hail records the working directory in the file `~/.z`. `z foo` then changes to the directory that matches `foo` and that you used most often and most recently:
+
+```bash
+z foo        # go to the best directory that matches foo
+z -l foo     # list the directories that match foo, with their ranks
+z -x         # remove the working directory from ~/.z
+```
+
+`z` is off by default. It is written in Go, and hail runs no script for it. `z -l` writes the list to the standard error, as z.sh does. hail and bash with z.sh can share the same `~/.z`.
 
 ## The startup files of bash
 

@@ -61,6 +61,11 @@ func TestTerminal(t *testing.T) {
 		{`test -f welcome.txt && test -f fruits.txt && echo files: $(ls | wc -l)`, "files: 2"},
 		{`printf 'b\na\n' | sort | tr a-z A-Z | paste -sd' ' -`, "A B"},
 		{`printf 'a\n' >a.txt; printf 'b\n' >b.txt; cmp -s a.txt b.txt; echo cmp: $?`, "cmp: 1"},
+		// The applets awk and sed, which came with hail v0.1.0.
+		{`awk 'length > 5' fruits.txt | sed 's/an/AN/g' | sort -u | paste -sd, -`, "bANANa,cherry"},
+		// The page runs the shell as the user "user", and links each
+		// applet in /usr/bin (hail's W135 and W136).
+		{`echo who: $(id -un) $(id -u) $(command -v ls) $(readlink -f /bin/ls)`, "who: user 1000 /bin/ls /usr/bin/hail"},
 	} {
 		if err := chromedp.Do(p.ctx, chromedp.KeyEvent(c.line+"\r")); err != nil {
 			t.Fatalf("typing %q: %v", c.line, err)

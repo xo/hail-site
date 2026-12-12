@@ -1,11 +1,11 @@
 ---
 title: Install hail
-description: Build hail from source with Go or TinyGo. There is no release yet.
+description: Download a build of a release of hail, or build hail from source with Go or TinyGo.
 sidebar:
   order: 1
 ---
 
-hail is one program, `hail` (`hail.exe` on Windows). There is no release yet, so you build it from source. You need [Go](https://go.dev/dl/) 1.27.4 or later, the version that the `go.mod` of hail names.
+hail is one program, `hail` (`hail.exe` on Windows). Download a build of a release, or build it from source. To build it, you need [Go](https://go.dev/dl/) 1.27.4 or later, the version that the `go.mod` of hail names.
 
 :::tabs{sync="install"}
 ::::tab[go install]
@@ -52,7 +52,13 @@ hail -c 'echo "$BASH_VERSION"'
 
 ## Releases
 
-Each release will hold builds for Linux, macOS and Windows on amd64 and arm64, for FreeBSD and NetBSD on amd64, and the builds of TinyGo for WASI and for the browser. The [Releases page](https://github.com/xo/hail/releases) of the repository will list them.
+The first release of hail is v0.1.0. The [Releases page](https://github.com/xo/hail/releases) of the repository lists each release with its builds:
+
+- Linux, macOS and Windows on amd64 and arm64.
+- FreeBSD and NetBSD on amd64.
+- The builds of TinyGo for WASI, `wasip1` and `wasip2`, and for the browser.
+
+Each build is an archive, a `.zip` for Windows and a `.tar.bz2` for the others. It holds the program, `hail`, `hail.exe` or `hail.wasm`, and the file `LICENSE`. The archive for the browser also holds the `wasm_exec.js` of TinyGo. The builds of a release hold no applets. For the applets, build hail with the build tag `applets`. Read [Applets](/guides/applets/).
 
 ## The help texts of bash
 

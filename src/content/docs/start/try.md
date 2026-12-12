@@ -14,8 +14,9 @@ This page runs hail in your browser. It is the browser build of hail, made with 
 - The shell is the same code as the hail on your computer. Loops, functions, arrays, `[[ ]]`, here-documents and the other features of bash work.
 - A browser cannot start a process. So hail runs a command as an applet in its own process, such as `ls`, `cat`, `grep`, `sort`, `wc` and `seq`. A command that is not an applet, such as `git`, does not run.
 - The files live in memory, and they end when you leave the page. Nothing goes to a server.
-- Three applets, `chroot`, `cmp` and `diff`, are not in this build yet, because they do not build with TinyGo for WebAssembly.
-- A full-screen applet, such as `nano`, does not run here yet. It stops with the message that the standard output is not a terminal.
+- The shell runs as the user `user`, with the UID 1000, in the home directory `/home/user`. root owns the files of the system.
+- `/usr/bin` holds a link to `/usr/bin/hail` for each applet, as on a Linux system, and `/bin` leads to `/usr/bin`. So `command -v ls` prints `/bin/ls`, and `readlink -f /bin/ls` prints `/usr/bin/hail`.
+- The page has a terminfo entry for its terminal, so `clear`, `less` and `nano` draw the screen.
 
 Ctrl-C interrupts the command that runs. When the shell ends, press a key for a new one.
 
@@ -26,5 +27,7 @@ ls -l
 cat fruits.txt | sort | uniq -c | sort -rn
 for i in $(seq 3); do echo "line $i"; done | rev
 declare -A color=([apple]=red [banana]=yellow); echo "${color[banana]}"
+awk 'length > 5' fruits.txt | sed 's/an/AN/g'
+id
 help
 ```

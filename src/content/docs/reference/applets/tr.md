@@ -15,7 +15,7 @@ hail --applet=tr --help
 
 ## Help
 
-This is what `tr --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `tr --help` prints in hail `v0.1.0`.
 
 ```text
 tr translate, delete or squeeze the bytes of the standard input

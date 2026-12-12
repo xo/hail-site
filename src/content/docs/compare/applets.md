@@ -35,4 +35,4 @@ The median of 21 runs, in milliseconds:
 
 - An applet of hail takes the flags of the GNU command, and the project compares its answers with the GNU command. uutils also follows GNU.
 - BusyBox gives smaller programs with fewer flags than GNU. hail follows GNU, so a script written on a host with GNU works the same.
-- A command that interprets a language, such as `awk` or `sed`, is not an applet of hail. BusyBox has its own `awk` and `sed`.
+- hail and BusyBox both have `awk` and `sed`. The applet `awk` of hail runs GoAWK and follows GNU Awk, and the applet `sed` follows GNU sed.

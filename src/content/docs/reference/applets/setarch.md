@@ -15,7 +15,7 @@ hail --applet=setarch --help
 
 ## Help
 
-This is what `setarch --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `setarch --help` prints in hail `v0.1.0`.
 
 ```text
 setarch run a program with another architecture and flags of personality

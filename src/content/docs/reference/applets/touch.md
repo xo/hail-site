@@ -15,7 +15,7 @@ hail --applet=touch --help
 
 ## Help
 
-This is what `touch --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `touch --help` prints in hail `v0.1.0`.
 
 ```text
 touch set the times of each FILE to now, and create a FILE that is missing

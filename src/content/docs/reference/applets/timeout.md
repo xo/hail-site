@@ -15,7 +15,7 @@ hail --applet=timeout --help
 
 ## Help
 
-This is what `timeout --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `timeout --help` prints in hail `v0.1.0`.
 
 ```text
 timeout run a program, and end it when the time runs out

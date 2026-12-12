@@ -15,7 +15,7 @@ hail --applet=egrep --help
 
 ## Help
 
-This is what `egrep --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `egrep --help` prints in hail `v0.1.0`.
 
 ```text
 grep print the lines of files that match patterns

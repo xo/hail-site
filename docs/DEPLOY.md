@@ -33,7 +33,7 @@ the Go module `highlight/`, so the build needs Go. These variables change it:
 - Serve `.md` as `text/markdown; charset=utf-8` and `.txt` as
   `text/plain; charset=utf-8`, for the twins and `llms.txt` (D12).
 - Return the status 404 with `404.html` for an address that does not exist.
-- Compress `main.wasm`, with gzip or brotli. It is 15 MB, and 4.9 MB with
+- Compress `main.wasm`, with gzip or brotli. It is 16 MB, and 5.3 MB with
   gzip.
 
 The live terminal needs no cross-origin isolation, because the worker uses

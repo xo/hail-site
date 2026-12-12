@@ -15,7 +15,7 @@ hail --applet=install --help
 
 ## Help
 
-This is what `install --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `install --help` prints in hail `v0.1.0`.
 
 ```text
 install copy each SOURCE to DEST and set its mode and owner, or make each DIRECTORY with -d

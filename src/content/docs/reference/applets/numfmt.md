@@ -15,7 +15,7 @@ hail --applet=numfmt --help
 
 ## Help
 
-This is what `numfmt --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `numfmt --help` prints in hail `v0.1.0`.
 
 ```text
 numfmt write numbers again, scaled to or from units such as K and Mi

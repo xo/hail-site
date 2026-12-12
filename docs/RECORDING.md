@@ -20,8 +20,9 @@ things before it runs the recorder:
 3. It runs the recorder under a limit of 4 GB of memory and 512 tasks, when
    `systemd-run` is there.
 
-`recordings/hail-version` holds a Go pseudo-version of hail, as
-`hail --version` prints it after `hail, version `. The recorder runs
+`recordings/hail-version` holds a version of hail, as `hail --version`
+prints it after `hail, version `: a release, such as `v0.1.0`, or a Go
+pseudo-version of a commit. The recorder runs
 `hail --version` before it records. If the version is not the one in the
 file, the recorder stops and names both versions. The recorder writes the
 version into the header of each recording, in `hail_version`. A test of

@@ -15,7 +15,7 @@ hail --applet=du --help
 
 ## Help
 
-This is what `du --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `du --help` prints in hail `v0.1.0`.
 
 ```text
 du show the disk usage of each FILE, and of each directory under it

@@ -23,7 +23,7 @@ hail links no C library, so one static binary runs on each system, and the same 
 
 ## Can I use hail as my login shell?
 
-You can, on Unix, with `chsh`. hail has no release yet, so it is safer to start it from your current shell first.
+You can, on Unix, with `chsh`. hail v0.1.0 is the first release of hail, so it is safer to start it from your current shell first.
 
 ## What is hail built on?
 

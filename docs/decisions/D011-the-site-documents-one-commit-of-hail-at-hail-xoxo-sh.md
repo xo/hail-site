@@ -12,6 +12,9 @@ hail has no release yet. The site documents one commit of hail, which
 generator of the reference and the browser build all install that commit.
 When hail makes a release, the file names the release.
 
+hail made its first release, v0.1.0, on 2026-12-12. The maintainer moved
+the file to that release on the same day.
+
 ## Why
 
 Every recording, every reference page and the live terminal show the same

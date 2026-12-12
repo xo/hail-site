@@ -15,7 +15,7 @@ hail --applet=ls --help
 
 ## Help
 
-This is what `ls --help` prints in hail `v0.0.0-20261211051853-5495fb5f9d9b`.
+This is what `ls --help` prints in hail `v0.1.0`.
 
 ```text
 ls list information about each FILE, or the working directory
