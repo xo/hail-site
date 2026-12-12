@@ -69,7 +69,8 @@ func TestTerminal(t *testing.T) {
 		// The page has a system, the devices of /dev, and a message for a
 		// command that it cannot run (hail's W139 and W140).
 		{`echo sys: $(uname -sm) $(hostname) $(head -c 2 /dev/zero </dev/null | od -An -tx1)`, "sys: Linux wasm32 hail 00 00"},
-		{`ps aux 2>&1 | cut -d: -f1,2 | tr a-z A-Z`, "PS: NOT AVAILABLE IN THE JS/WASM BUILD OF HAIL"},
+		{`ps aux 2>&1 | tr a-z A-Z`, "HAIL: PS: COMMAND NOT AVAILABLE IN JS/WASM BUILD"},
+		{`shopt -q hailz && echo "z is a $(type -t z)" | tr a-z A-Z`, "Z IS A BUILTIN"},
 	} {
 		if err := chromedp.Do(p.ctx, chromedp.KeyEvent(c.line+"\r")); err != nil {
 			t.Fatalf("typing %q: %v", c.line, err)

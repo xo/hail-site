@@ -15,7 +15,7 @@ hail --applet=cat --help
 
 ## Help
 
-This is what `cat --help` prints in hail `v0.1.2`.
+This is what `cat --help` prints in hail `v0.1.3`.
 
 ```text
 cat concatenate files to the standard output

@@ -15,7 +15,7 @@ hail --applet=xargs --help
 
 ## Help
 
-This is what `xargs --help` prints in hail `v0.1.2`.
+This is what `xargs --help` prints in hail `v0.1.3`.
 
 ```text
 xargs run a program with arguments read from the standard input

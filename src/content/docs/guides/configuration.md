@@ -17,6 +17,8 @@ An interactive hail reads `config.yaml` from its configuration directory. A scri
 | macOS | `~/Library/Application Support/hail` |
 | Windows | `%AppData%\hail` |
 
+When the directory does not exist, the first interactive hail makes it, with a `config.yaml` in which every key is commented out and shows its default. To change a key, remove the `#` in front of it. hail does not write the file again, even after you delete it.
+
 `--norc` turns the file off.
 
 ## What the file holds
@@ -62,7 +64,7 @@ hail reads your inputrc file first, and then the lines of `editor.bindings`, as 
 
 ## Jump to a directory with z
 
-`z: true` turns on the builtin `z`, which works as [z.sh](https://github.com/rupa/z) does in bash. At each prompt, hail records the working directory in the file `~/.z`. `z foo` then changes to the directory that matches `foo` and that you used most often and most recently:
+`z: true` turns on the builtin `z`, which works as [z.sh](https://github.com/rupa/z) does in bash. `shopt -s hailz` turns it on in a shell, and `shopt -u hailz` turns it off. At each prompt, hail records the working directory in the file `~/.z`. `z foo` then changes to the directory that matches `foo` and that you used most often and most recently:
 
 ```bash
 z foo        # go to the best directory that matches foo

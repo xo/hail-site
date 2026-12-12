@@ -173,3 +173,18 @@ a program that embeds it (hail's W141). On the same day
 `recordings/hail-version` moved to `v0.1.2`, and every recording, the
 reference and the browser build were made again (W8). `start/install` and
 `project/status` name it.
+
+## W14. Move the site to the release v0.1.3 of hail: Done
+
+hail made the release v0.1.3 on 2026-12-13. On the same day
+`recordings/hail-version` moved to `v0.1.3`, and every recording, the
+reference and the browser build were made again (W8). `start/install` and
+`project/status` name it.
+
+The release writes a `config.yaml` with every key commented out at the
+first start, and the option `hailz` of `shopt` turns on `z` (hail's W143).
+In the live terminal, the page writes `~/.config/hail/config.yaml` with
+`z: true`, so `z` is on. A command that the page cannot run now prints
+`hail: ps: command not available in js/wasm build` (hail's W142).
+`guides/configuration` and `start/try` say so. `TestTerminal` checks the new
+message of `ps`, and that `z` is on.

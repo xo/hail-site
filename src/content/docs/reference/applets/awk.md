@@ -15,7 +15,7 @@ hail --applet=awk --help
 
 ## Help
 
-This is what `awk --help` prints in hail `v0.1.2`.
+This is what `awk --help` prints in hail `v0.1.3`.
 
 ```text
 awk scan files for patterns and run the actions of an AWK program on them

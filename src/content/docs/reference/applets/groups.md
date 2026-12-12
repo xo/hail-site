@@ -15,7 +15,7 @@ hail --applet=groups --help
 
 ## Help
 
-This is what `groups --help` prints in hail `v0.1.2`.
+This is what `groups --help` prints in hail `v0.1.3`.
 
 ```text
 groups print the groups of each USERNAME, or of the process

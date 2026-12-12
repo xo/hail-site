@@ -15,7 +15,7 @@ hail --applet=uname --help
 
 ## Help
 
-This is what `uname --help` prints in hail `v0.1.2`.
+This is what `uname --help` prints in hail `v0.1.3`.
 
 ```text
 uname print information about the system, the kernel name by default

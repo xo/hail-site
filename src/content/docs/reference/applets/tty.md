@@ -15,7 +15,7 @@ hail --applet=tty --help
 
 ## Help
 
-This is what `tty --help` prints in hail `v0.1.2`.
+This is what `tty --help` prints in hail `v0.1.3`.
 
 ```text
 tty print the name of the terminal on the standard input

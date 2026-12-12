@@ -15,7 +15,7 @@ hail --applet=arch --help
 
 ## Help
 
-This is what `arch --help` prints in hail `v0.1.2`.
+This is what `arch --help` prints in hail `v0.1.3`.
 
 ```text
 arch print the name of the machine

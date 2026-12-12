@@ -20,6 +20,7 @@ This page runs hail in your browser. It is the browser build of hail, made with 
 - `/dev` holds `null`, `zero`, `full`, `random` and `urandom`, as on Linux.
 - The page has no kernel, so it makes up a system. `uname -a` prints `Linux`, the host `hail` and the machine `wasm32`, and `hostname` prints `hail`.
 - A command that needs the processes or the kernel of a real system, such as `ps`, `top`, `free` and `uptime`, is in `/usr/bin` too. It prints that it is not available in this build, and ends with the status 126. Install hail on your computer to run it.
+- The page writes `~/.config/hail/config.yaml` with `z: true`, so `z` jumps to a directory that you used before. Type `cd /tmp`, then `cd`, then `z tm`.
 
 Ctrl-C interrupts the command that runs. When the shell ends, press a key for a new one.
 

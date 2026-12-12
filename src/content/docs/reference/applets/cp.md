@@ -15,7 +15,7 @@ hail --applet=cp --help
 
 ## Help
 
-This is what `cp --help` prints in hail `v0.1.2`.
+This is what `cp --help` prints in hail `v0.1.3`.
 
 ```text
 cp copy SOURCE to DEST, or each SOURCE into DIRECTORY

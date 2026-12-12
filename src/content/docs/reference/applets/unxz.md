@@ -15,7 +15,7 @@ hail --applet=unxz --help
 
 ## Help
 
-This is what `unxz --help` prints in hail `v0.1.2`.
+This is what `unxz --help` prints in hail `v0.1.3`.
 
 ```text
 unxz decompress .xz, .lzma and .lz files

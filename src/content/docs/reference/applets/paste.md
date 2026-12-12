@@ -15,7 +15,7 @@ hail --applet=paste --help
 
 ## Help
 
-This is what `paste --help` prints in hail `v0.1.2`.
+This is what `paste --help` prints in hail `v0.1.3`.
 
 ```text
 paste join the lines of files side by side

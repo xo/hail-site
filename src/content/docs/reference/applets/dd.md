@@ -15,7 +15,7 @@ hail --applet=dd --help
 
 ## Help
 
-This is what `dd --help` prints in hail `v0.1.2`.
+This is what `dd --help` prints in hail `v0.1.3`.
 
 ```text
 dd copy a file in blocks, and convert it on the way

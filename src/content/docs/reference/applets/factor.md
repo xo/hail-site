@@ -15,7 +15,7 @@ hail --applet=factor --help
 
 ## Help
 
-This is what `factor --help` prints in hail `v0.1.2`.
+This is what `factor --help` prints in hail `v0.1.3`.
 
 ```text
 factor write the prime factors of each NUMBER, or of each word of the standard input

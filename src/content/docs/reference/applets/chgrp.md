@@ -15,7 +15,7 @@ hail --applet=chgrp --help
 
 ## Help
 
-This is what `chgrp --help` prints in hail `v0.1.2`.
+This is what `chgrp --help` prints in hail `v0.1.3`.
 
 ```text
 chgrp change the group of each FILE to GROUP

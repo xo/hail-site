@@ -15,7 +15,7 @@ hail --applet=mktemp --help
 
 ## Help
 
-This is what `mktemp --help` prints in hail `v0.1.2`.
+This is what `mktemp --help` prints in hail `v0.1.3`.
 
 ```text
 mktemp make a file or a directory with a name made from TEMPLATE, and show its name

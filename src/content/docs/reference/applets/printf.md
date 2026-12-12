@@ -15,7 +15,7 @@ hail --applet=printf --help
 
 ## Help
 
-This is what `printf --help` prints in hail `v0.1.2`.
+This is what `printf --help` prints in hail `v0.1.3`.
 
 ```text
 printf write the arguments under the control of the format
