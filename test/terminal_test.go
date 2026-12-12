@@ -147,3 +147,60 @@ func (p *tab) waitForLine(what string, match func(string) bool) {
 	}
 	p.t.Fatalf("%s: not found in 30s. The terminal shows:\n%s", what, text)
 }
+
+// TestPrefetch opens a page with no terminal, waits until it prefetches the
+// browser build (D15), and then starts the terminal on /start/try/. The
+// server must send each file of the build once: the page of the terminal
+// and the worker take them from the cache of the browser.
+func TestPrefetch(t *testing.T) {
+	if os.Getenv("HAIL_SITE_BROWSER_TEST") == "" {
+		t.Skip("HAIL_SITE_BROWSER_TEST is not set")
+	}
+	chrome := findChrome()
+	if chrome == "" {
+		t.Skip("no Chrome is on the path, and HAIL_SITE_CHROME is not set")
+	}
+	base, count := serveCounted(t, buildSite(t))
+
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Minute)
+	defer cancel()
+	opts := append(chromedp.DefaultExecAllocatorOptions[:],
+		chromedp.ExecPath(chrome),
+		chromedp.WindowSize(1280, 900),
+	)
+	ctx, cancel = chromedp.NewExecAllocator(ctx, opts...)
+	defer cancel()
+	browser, cancel := chromedp.NewContext(ctx)
+	defer cancel()
+	if err := chromedp.Do(browser); err != nil {
+		t.Fatal(err)
+	}
+
+	files := []string{"/try/main.wasm", "/try/wasm_exec.js", "/try/worker.js"}
+	p := openTab(t, browser, base)
+	p.load("dark", "/project/status/")
+	p.waitFor("the page prefetches the build", time.Minute, `(() => {
+		const done = performance.getEntriesByType("resource")
+			.filter((e) => e.name.includes("/try/") && e.responseEnd > 0);
+		return done.length === 3;
+	})()`)
+	for _, f := range files {
+		if n := count(f); n != 1 {
+			t.Errorf("the page with no terminal requested %s %d times, want 1", f, n)
+		}
+	}
+
+	p.load("dark", "/start/try/")
+	err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector(".hail-terminal__start")`)))
+	if err != nil {
+		t.Fatalf("pressing the button: %v", err)
+	}
+	p.waitFor("hail starts", 2*time.Minute, `window.hailTerminal.state === "running"`)
+	p.waitForScreen("the prompt", "$")
+	for _, f := range files {
+		if n := count(f); n != 1 {
+			t.Errorf("after the start of the terminal, the server sent %s %d times, want 1", f, n)
+		}
+	}
+	p.checkClean()
+}

@@ -1,6 +1,6 @@
 # D14. A page runs the browser build of hail, with its applets
 
-Status: Proposed.
+Status: Proposed. Amended by D15.
 
 Proposed on 2026-12-11. The maintainer asked on 2026-12-11 for a live,
 interactive hail on the site: the full WebAssembly build with the applets,
@@ -16,7 +16,8 @@ in ghostty-web. The page `start/try` holds it, through the directive
   which git ignores, from a cache under `$XDG_CACHE_HOME/hail-site/web/`.
 - `src/scripts/terminal.ts` does what `web/static/page.js` of hail does,
   with the ghostty-web of the site (D6, D8). It loads nothing until the
-  reader presses the button.
+  reader presses the button. D15 changes this: each page prefetches the
+  build when it is idle.
 - The build of the site stops when `public/try/` lacks a file.
 
 ## Measures

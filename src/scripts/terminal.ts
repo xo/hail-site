@@ -4,8 +4,8 @@
 // ghostty-web, the same terminal that plays the recordings, and runs the
 // browser build of hail in a Web Worker. scripts/web.sh writes that build to
 // public/try/: main.wasm, the wasm_exec.js of TinyGo that built it, and
-// worker.js of hail. The page loads nothing until the reader asks, because
-// main.wasm is several megabytes.
+// worker.js of hail. Each page of the site prefetches those files when it is
+// idle, so that the terminal starts at once when the reader asks (D15).
 //
 // This script does what web/static/page.js of hail does, with the
 // ghostty-web of the site in place of the copy that page.js loads from a
@@ -26,6 +26,46 @@ declare global {
 
 // The files of the browser build, which scripts/web.sh writes.
 const base = "/try/";
+const buildFiles = ["main.wasm", "wasm_exec.js", "worker.js"];
+
+/**
+ * prefetchBuild puts the files of the browser build in the cache of the
+ * browser, after the page loads and when the browser is idle (D15). The
+ * worker then finds them there when the reader starts the terminal. A
+ * browser that supports rel=prefetch fetches them at the lowest priority,
+ * and keeps the fetch when the reader goes to another page. Safari does not
+ * support it, so there a fetch with a low priority takes its place. Nothing
+ * is fetched when the reader asks to save data.
+ */
+function prefetchBuild() {
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+  if (nav.connection?.saveData) return;
+  const link = document.createElement("link");
+  const prefetch = link.relList?.supports?.("prefetch") ?? false;
+  for (const f of buildFiles) {
+    const href = base + f;
+    if (prefetch) {
+      const l = document.createElement("link");
+      l.rel = "prefetch";
+      l.href = href;
+      document.head.append(l);
+    } else {
+      fetch(href, { priority: "low" } as RequestInit)
+        .then((r) => r.body?.pipeTo(new WritableStream()))
+        .catch(() => {});
+    }
+  }
+}
+
+/** whenIdle runs f after the page loads, when the browser is idle. */
+function whenIdle(f: () => void) {
+  const idle = () =>
+    "requestIdleCallback" in window
+      ? requestIdleCallback(f, { timeout: 5000 })
+      : setTimeout(f, 1000);
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+}
 
 // The colors of onedark, the default style of hail, as theme.json of hail
 // gives them.
@@ -226,7 +266,12 @@ async function start(figure: HTMLElement, view: { state: string; term?: Terminal
   term.focus();
 }
 
+whenIdle(prefetchBuild);
+
 const figures = document.querySelectorAll<HTMLElement>("figure.hail-terminal");
+// A page with a terminal also loads the module of ghostty-web ahead, which
+// start imports again from the cache of modules.
+if (figures.length > 0) whenIdle(() => void import("ghostty-web").catch(() => {}));
 for (const figure of figures) {
   const view = { state: "ready" as string, term: undefined as Terminal | undefined };
   window.hailTerminal = view;

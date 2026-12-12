@@ -19,19 +19,20 @@ hail, usql's site and the other `xo` repositories keep their own decision
 logs with the same numbering. A reference to one of theirs names the
 repository, as in "hail's D31" or "usql's D6".
 
-| #                                                                          | Decision                                                     | Status                  |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------- |
-| [D1](D001-every-xo-repository-is-set-up-for-coding-agents-the-same-way.md) | Every xo repository is set up for coding agents the same way | Decided                 |
-| [D2](D002-the-site-is-static-and-its-pages-are-in-this-repository.md)      | The site is static, and its pages are in this repository     | Proposed                |
-| [D3](D003-astro-and-starlight-build-the-site.md)                           | Astro and Starlight build the site                           | Proposed                |
-| [D4](D004-a-page-is-markdown-and-a-recording-is-a-directive.md)            | A page is Markdown, and a recording is a directive           | Proposed                |
-| [D5](D005-a-program-makes-the-recordings-from-scripts.md)                  | A program makes the recordings from scripts                  | Proposed. Amended by D8 |
-| [D6](D006-the-pages-load-nothing-from-another-host.md)                     | The pages load nothing from another host                     | Proposed                |
-| [D7](D007-the-reference-is-generated-from-hail.md)                         | The reference is generated from hail                         | Proposed                |
-| [D8](D008-the-recordings-play-in-ghostty-web.md)                           | The recordings play in ghostty-web                           | Proposed. Amends D5     |
-| [D9](D009-the-code-has-the-colors-of-transit.md)                           | The code has the colors of transit                           | Proposed                |
-| [D10](D010-a-suggestion-goes-to-the-discussions-of-hail.md)                | A suggestion goes to the discussions of hail                 | Proposed                |
-| [D11](D011-the-site-documents-one-commit-of-hail-at-hail-xoxo-sh.md)       | The site documents one commit of hail, at hail.xoxo.sh       | Proposed                |
-| [D12](D012-each-page-has-a-markdown-twin-for-agents.md)                    | Each page has a Markdown twin for agents                     | Proposed                |
-| [D13](D013-the-site-is-found-by-its-text-and-its-structured-data.md)       | The site is found by its text and its structured data        | Proposed                |
-| [D14](D014-a-page-runs-the-browser-build-of-hail-with-its-applets.md)      | A page runs the browser build of hail, with its applets      | Proposed                |
+| #                                                                          | Decision                                                     | Status                   |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------ |
+| [D1](D001-every-xo-repository-is-set-up-for-coding-agents-the-same-way.md) | Every xo repository is set up for coding agents the same way | Decided                  |
+| [D2](D002-the-site-is-static-and-its-pages-are-in-this-repository.md)      | The site is static, and its pages are in this repository     | Proposed                 |
+| [D3](D003-astro-and-starlight-build-the-site.md)                           | Astro and Starlight build the site                           | Proposed                 |
+| [D4](D004-a-page-is-markdown-and-a-recording-is-a-directive.md)            | A page is Markdown, and a recording is a directive           | Proposed                 |
+| [D5](D005-a-program-makes-the-recordings-from-scripts.md)                  | A program makes the recordings from scripts                  | Proposed. Amended by D8  |
+| [D6](D006-the-pages-load-nothing-from-another-host.md)                     | The pages load nothing from another host                     | Proposed                 |
+| [D7](D007-the-reference-is-generated-from-hail.md)                         | The reference is generated from hail                         | Proposed                 |
+| [D8](D008-the-recordings-play-in-ghostty-web.md)                           | The recordings play in ghostty-web                           | Proposed. Amends D5      |
+| [D9](D009-the-code-has-the-colors-of-transit.md)                           | The code has the colors of transit                           | Proposed                 |
+| [D10](D010-a-suggestion-goes-to-the-discussions-of-hail.md)                | A suggestion goes to the discussions of hail                 | Proposed                 |
+| [D11](D011-the-site-documents-one-commit-of-hail-at-hail-xoxo-sh.md)       | The site documents one commit of hail, at hail.xoxo.sh       | Proposed                 |
+| [D12](D012-each-page-has-a-markdown-twin-for-agents.md)                    | Each page has a Markdown twin for agents                     | Proposed                 |
+| [D13](D013-the-site-is-found-by-its-text-and-its-structured-data.md)       | The site is found by its text and its structured data        | Proposed                 |
+| [D14](D014-a-page-runs-the-browser-build-of-hail-with-its-applets.md)      | A page runs the browser build of hail, with its applets      | Proposed. Amended by D15 |
+| [D15](D015-each-page-prefetches-the-browser-build-when-it-is-idle.md)      | Each page prefetches the browser build when it is idle       | Decided. Amends D14      |

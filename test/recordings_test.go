@@ -439,15 +439,35 @@ func buildSite(t *testing.T) string {
 // serve serves the folder dir, and returns its address.
 func serve(t *testing.T, dir string) string {
 	t.Helper()
+	base, _ := serveCounted(t, dir)
+	return base
+}
+
+// serveCounted serves the folder dir as GitHub Pages serves the site, with
+// a cache of ten minutes. It returns its address, and a function that
+// counts the requests for a path.
+func serveCounted(t *testing.T, dir string) (string, func(path string) int) {
+	t.Helper()
+	var mu sync.Mutex
+	counts := map[string]int{}
 	files := http.FileServer(http.Dir(dir))
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		counts[r.URL.Path]++
+		mu.Unlock()
 		if filepath.Ext(r.URL.Path) == ".wasm" {
 			w.Header().Set("Content-Type", "application/wasm")
 		}
+		w.Header().Set("Cache-Control", "max-age=600")
 		files.ServeHTTP(w, r)
 	}))
 	t.Cleanup(srv.Close)
-	return srv.URL
+	count := func(path string) int {
+		mu.Lock()
+		defer mu.Unlock()
+		return counts[path]
+	}
+	return srv.URL, count
 }
 
 // tab is a tab of Chrome, and what it saw.
