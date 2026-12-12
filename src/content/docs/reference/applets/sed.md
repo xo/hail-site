@@ -15,7 +15,7 @@ hail --applet=sed --help
 
 ## Help
 
-This is what `sed --help` prints in hail `v0.1.0`.
+This is what `sed --help` prints in hail `v0.1.1`.
 
 ```text
 sed edit each line of the input files with a script

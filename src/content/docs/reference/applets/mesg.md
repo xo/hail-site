@@ -15,7 +15,7 @@ hail --applet=mesg --help
 
 ## Help
 
-This is what `mesg --help` prints in hail `v0.1.0`.
+This is what `mesg --help` prints in hail `v0.1.1`.
 
 ```text
 mesg show or change whether other users can write to your terminal

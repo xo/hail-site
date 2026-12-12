@@ -15,7 +15,7 @@ hail --applet=run-parts --help
 
 ## Help
 
-This is what `run-parts --help` prints in hail `v0.1.0`.
+This is what `run-parts --help` prints in hail `v0.1.1`.
 
 ```text
 run-parts run the programs in each DIRECTORY, in the order of their names

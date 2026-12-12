@@ -15,7 +15,7 @@ hail --applet=unlink --help
 
 ## Help
 
-This is what `unlink --help` prints in hail `v0.1.0`.
+This is what `unlink --help` prints in hail `v0.1.1`.
 
 ```text
 unlink remove the name FILE with a call of unlink

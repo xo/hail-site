@@ -17,6 +17,9 @@ This page runs hail in your browser. It is the browser build of hail, made with 
 - The shell runs as the user `user`, with the UID 1000, in the home directory `/home/user`. root owns the files of the system.
 - `/usr/bin` holds a link to `/usr/bin/hail` for each applet, as on a Linux system, and `/bin` leads to `/usr/bin`. So `command -v ls` prints `/bin/ls`, and `readlink -f /bin/ls` prints `/usr/bin/hail`.
 - The page has a terminfo entry for its terminal, so `clear`, `less` and `nano` draw the screen.
+- `/dev` holds `null`, `zero`, `full`, `random` and `urandom`, as on Linux.
+- The page has no kernel, so it makes up a system. `uname -a` prints `Linux`, the host `hail` and the machine `wasm32`, and `hostname` prints `hail`.
+- A command that needs the processes or the kernel of a real system, such as `ps`, `top`, `free` and `uptime`, is in `/usr/bin` too. It prints that it is not available in this build, and ends with the status 126. Install hail on your computer to run it.
 
 Ctrl-C interrupts the command that runs. When the shell ends, press a key for a new one.
 
@@ -29,5 +32,6 @@ for i in $(seq 3); do echo "line $i"; done | rev
 declare -A color=([apple]=red [banana]=yellow); echo "${color[banana]}"
 awk 'length > 5' fruits.txt | sed 's/an/AN/g'
 id
+uname -a
 help
 ```

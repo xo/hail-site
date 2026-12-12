@@ -15,7 +15,7 @@ hail --applet=time --help
 
 ## Help
 
-This is what `time --help` prints in hail `v0.1.0`.
+This is what `time --help` prints in hail `v0.1.1`.
 
 ```text
 time run a program, and then show the time and the resources that it used

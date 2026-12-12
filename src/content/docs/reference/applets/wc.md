@@ -15,7 +15,7 @@ hail --applet=wc --help
 
 ## Help
 
-This is what `wc --help` prints in hail `v0.1.0`.
+This is what `wc --help` prints in hail `v0.1.1`.
 
 ```text
 wc count the lines, words and bytes of each file

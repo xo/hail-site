@@ -52,7 +52,7 @@ hail -c 'echo "$BASH_VERSION"'
 
 ## Releases
 
-The first release of hail is v0.1.0. The [Releases page](https://github.com/xo/hail/releases) of the repository lists each release with its builds:
+The first release of hail is v0.1.0, and the latest is v0.1.1. The [Releases page](https://github.com/xo/hail/releases) of the repository lists each release with its builds:
 
 - Linux, macOS and Windows on amd64 and arm64.
 - FreeBSD and NetBSD on amd64.

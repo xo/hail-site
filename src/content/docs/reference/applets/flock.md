@@ -15,7 +15,7 @@ hail --applet=flock --help
 
 ## Help
 
-This is what `flock --help` prints in hail `v0.1.0`.
+This is what `flock --help` prints in hail `v0.1.1`.
 
 ```text
 flock hold a lock on a file while a command runs

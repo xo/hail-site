@@ -15,7 +15,7 @@ hail --applet=zcat --help
 
 ## Help
 
-This is what `zcat --help` prints in hail `v0.1.0`.
+This is what `zcat --help` prints in hail `v0.1.1`.
 
 ```text
 zcat compress or decompress each FILE, or the standard input, in the format of gzip

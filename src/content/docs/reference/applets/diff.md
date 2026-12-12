@@ -15,7 +15,7 @@ hail --applet=diff --help
 
 ## Help
 
-This is what `diff --help` prints in hail `v0.1.0`.
+This is what `diff --help` prints in hail `v0.1.1`.
 
 ```text
 diff compare files line by line

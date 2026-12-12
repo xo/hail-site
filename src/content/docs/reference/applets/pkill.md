@@ -15,7 +15,7 @@ hail --applet=pkill --help
 
 ## Help
 
-This is what `pkill --help` prints in hail `v0.1.0`.
+This is what `pkill --help` prints in hail `v0.1.1`.
 
 ```text
 pkill find processes by name and other criteria

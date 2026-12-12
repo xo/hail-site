@@ -15,7 +15,7 @@ hail --applet=dircolors --help
 
 ## Help
 
-This is what `dircolors --help` prints in hail `v0.1.0`.
+This is what `dircolors --help` prints in hail `v0.1.1`.
 
 ```text
 dircolors write the shell code that sets LS_COLORS

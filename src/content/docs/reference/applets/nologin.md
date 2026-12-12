@@ -15,7 +15,7 @@ hail --applet=nologin --help
 
 ## Help
 
-This is what `nologin --help` prints in hail `v0.1.0`.
+This is what `nologin --help` prints in hail `v0.1.1`.
 
 ```text
 nologin refuse a login politely

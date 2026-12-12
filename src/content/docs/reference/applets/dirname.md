@@ -15,7 +15,7 @@ hail --applet=dirname --help
 
 ## Help
 
-This is what `dirname --help` prints in hail `v0.1.0`.
+This is what `dirname --help` prints in hail `v0.1.1`.
 
 ```text
 dirname print each NAME without its last element

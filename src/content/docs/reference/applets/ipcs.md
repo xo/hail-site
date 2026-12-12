@@ -15,7 +15,7 @@ hail --applet=ipcs --help
 
 ## Help
 
-This is what `ipcs --help` prints in hail `v0.1.0`.
+This is what `ipcs --help` prints in hail `v0.1.1`.
 
 ```text
 ipcs show the objects of System V IPC

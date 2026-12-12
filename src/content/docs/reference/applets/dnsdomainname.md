@@ -15,7 +15,7 @@ hail --applet=dnsdomainname --help
 
 ## Help
 
-This is what `dnsdomainname --help` prints in hail `v0.1.0`.
+This is what `dnsdomainname --help` prints in hail `v0.1.1`.
 
 ```text
 dnsdomainname print the DNS domain of the full name of the host

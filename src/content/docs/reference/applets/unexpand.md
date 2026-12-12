@@ -15,7 +15,7 @@ hail --applet=unexpand --help
 
 ## Help
 
-This is what `unexpand --help` prints in hail `v0.1.0`.
+This is what `unexpand --help` prints in hail `v0.1.1`.
 
 ```text
 unexpand turn the blanks of each file into tabs

@@ -15,7 +15,7 @@ hail --applet=pgrep --help
 
 ## Help
 
-This is what `pgrep --help` prints in hail `v0.1.0`.
+This is what `pgrep --help` prints in hail `v0.1.1`.
 
 ```text
 pgrep find processes by name and other criteria

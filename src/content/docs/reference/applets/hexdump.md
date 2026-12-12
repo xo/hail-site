@@ -15,7 +15,7 @@ hail --applet=hexdump --help
 
 ## Help
 
-This is what `hexdump --help` prints in hail `v0.1.0`.
+This is what `hexdump --help` prints in hail `v0.1.1`.
 
 ```text
 hexdump show the bytes of files in hexadecimal, decimal, octal or characters

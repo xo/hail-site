@@ -15,7 +15,7 @@ hail --applet=grep --help
 
 ## Help
 
-This is what `grep --help` prints in hail `v0.1.0`.
+This is what `grep --help` prints in hail `v0.1.1`.
 
 ```text
 grep print the lines of files that match patterns

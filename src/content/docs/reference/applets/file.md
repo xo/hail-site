@@ -15,7 +15,7 @@ hail --applet=file --help
 
 ## Help
 
-This is what `file --help` prints in hail `v0.1.0`.
+This is what `file --help` prints in hail `v0.1.1`.
 
 ```text
 file name the type of each file

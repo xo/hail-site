@@ -15,7 +15,7 @@ hail --applet=shuf --help
 
 ## Help
 
-This is what `shuf --help` prints in hail `v0.1.0`.
+This is what `shuf --help` prints in hail `v0.1.1`.
 
 ```text
 shuf write a random permutation of the lines of FILE, of each ARG, or of the numbers from LO to HI

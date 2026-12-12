@@ -15,7 +15,7 @@ hail --applet=dos2unix --help
 
 ## Help
 
-This is what `dos2unix --help` prints in hail `v0.1.0`.
+This is what `dos2unix --help` prints in hail `v0.1.1`.
 
 ```text
 Usage: dos2unix [OPTION]... [FILE]... [-n INFILE OUTFILE]...

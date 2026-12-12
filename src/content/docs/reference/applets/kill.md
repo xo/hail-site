@@ -15,7 +15,7 @@ hail --applet=kill --help
 
 ## Help
 
-This is what `kill --help` prints in hail `v0.1.0`.
+This is what `kill --help` prints in hail `v0.1.1`.
 
 ```text
 kill send a signal to processes

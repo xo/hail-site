@@ -15,7 +15,7 @@ hail --applet=find --help
 
 ## Help
 
-This is what `find --help` prints in hail `v0.1.0`.
+This is what `find --help` prints in hail `v0.1.1`.
 
 ```text
 find search for files in trees of directories

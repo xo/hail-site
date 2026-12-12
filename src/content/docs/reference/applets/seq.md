@@ -15,7 +15,7 @@ hail --applet=seq --help
 
 ## Help
 
-This is what `seq --help` prints in hail `v0.1.0`.
+This is what `seq --help` prints in hail `v0.1.1`.
 
 ```text
 seq write the numbers from FIRST to LAST, INCREMENT apart

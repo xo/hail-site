@@ -15,7 +15,7 @@ hail --applet=cmp --help
 
 ## Help
 
-This is what `cmp --help` prints in hail `v0.1.0`.
+This is what `cmp --help` prints in hail `v0.1.1`.
 
 ```text
 cmp compare two files byte by byte

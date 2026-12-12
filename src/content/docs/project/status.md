@@ -1,11 +1,11 @@
 ---
 title: Status
-description: hail v0.1.0 is the first release of hail. What works, what does not, and where the plan of hail is.
+description: hail v0.1.1 is the latest release of hail. What works, what does not, and where the plan of hail is.
 sidebar:
   order: 1
 ---
 
-hail v0.1.0 is the first release of hail. Read [Install hail](/start/install/) to download it or to build it from source. The site shows the hail that the file `recordings/hail-version` of the site names, which is v0.1.0.
+hail v0.1.0 is the first release of hail, and v0.1.1 is the latest. Read [Install hail](/start/install/) to download it or to build it from source. The site shows the hail that the file `recordings/hail-version` of the site names, which is v0.1.1.
 
 ## What works
 

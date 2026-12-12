@@ -15,7 +15,7 @@ hail --applet=sdiff --help
 
 ## Help
 
-This is what `sdiff --help` prints in hail `v0.1.0`.
+This is what `sdiff --help` prints in hail `v0.1.1`.
 
 ```text
 sdiff show two files side by side, or merge them with -o

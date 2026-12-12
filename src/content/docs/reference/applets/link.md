@@ -15,7 +15,7 @@ hail --applet=link --help
 
 ## Help
 
-This is what `link --help` prints in hail `v0.1.0`.
+This is what `link --help` prints in hail `v0.1.1`.
 
 ```text
 link make the hard link FILE2 to the file FILE1

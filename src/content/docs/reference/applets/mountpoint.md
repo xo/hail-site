@@ -15,7 +15,7 @@ hail --applet=mountpoint --help
 
 ## Help
 
-This is what `mountpoint --help` prints in hail `v0.1.0`.
+This is what `mountpoint --help` prints in hail `v0.1.1`.
 
 ```text
 mountpoint tell whether a directory is a mount point

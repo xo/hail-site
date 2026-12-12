@@ -15,7 +15,7 @@ hail --applet=hd --help
 
 ## Help
 
-This is what `hd --help` prints in hail `v0.1.0`.
+This is what `hd --help` prints in hail `v0.1.1`.
 
 ```text
 hd show the bytes of files in hexadecimal, decimal, octal or characters

@@ -15,7 +15,7 @@ hail --applet=ptx --help
 
 ## Help
 
-This is what `ptx --help` prints in hail `v0.1.0`.
+This is what `ptx --help` prints in hail `v0.1.1`.
 
 ```text
 ptx write a permuted index of the words of the input, each in its context

@@ -15,7 +15,7 @@ hail --applet=setsid --help
 
 ## Help
 
-This is what `setsid --help` prints in hail `v0.1.0`.
+This is what `setsid --help` prints in hail `v0.1.1`.
 
 ```text
 setsid run a program in a new session

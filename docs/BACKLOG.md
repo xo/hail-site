@@ -150,3 +150,18 @@ with `Usage:` or `usage:`. So their rows in
 does", and their pages have a short description. `git-icdiff --version`
 also names no program that it follows. A fix goes to hail, which a
 maintainer decides (AGENTS.md rule 13).
+
+## W12. Move the site to the release v0.1.1 of hail: Done
+
+hail made the release v0.1.1 on 2026-12-12. It changes the browser build
+only. On the same day `recordings/hail-version` moved to `v0.1.1`, and every
+recording, the reference and the browser build were made again (W8).
+
+In the live terminal, a command that needs the processes or the kernel of a
+real system, such as `ps`, `top` and `uptime`, stays in `/usr/bin`. It prints
+that it is not available in the js/wasm build, and ends with the status 126
+(hail's W139). `/dev` holds `null`, `zero`, `full`, `random` and `urandom`
+(hail's W139). The page makes up a system, so `uname -a` prints `Linux`, the
+host `hail` and the machine `wasm32` (hail's W140). `start/try`,
+`start/install` and `project/status` follow it. `TestTerminal` runs `uname`,
+`hostname`, `/dev/zero` and `ps`.

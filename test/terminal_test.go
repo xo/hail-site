@@ -66,6 +66,10 @@ func TestTerminal(t *testing.T) {
 		// The page runs the shell as the user "user", and links each
 		// applet in /usr/bin (hail's W135 and W136).
 		{`echo who: $(id -un) $(id -u) $(command -v ls) $(readlink -f /bin/ls)`, "who: user 1000 /bin/ls /usr/bin/hail"},
+		// The page has a system, the devices of /dev, and a message for a
+		// command that it cannot run (hail's W139 and W140).
+		{`echo sys: $(uname -sm) $(hostname) $(head -c 2 /dev/zero </dev/null | od -An -tx1)`, "sys: Linux wasm32 hail 00 00"},
+		{`ps aux 2>&1 | cut -d: -f1,2 | tr a-z A-Z`, "PS: NOT AVAILABLE IN THE JS/WASM BUILD OF HAIL"},
 	} {
 		if err := chromedp.Do(p.ctx, chromedp.KeyEvent(c.line+"\r")); err != nil {
 			t.Fatalf("typing %q: %v", c.line, err)
