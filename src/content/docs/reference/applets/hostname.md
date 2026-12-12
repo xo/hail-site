@@ -15,7 +15,7 @@ hail --applet=hostname --help
 
 ## Help
 
-This is what `hostname --help` prints in hail `v0.1.1`.
+This is what `hostname --help` prints in hail `v0.1.2`.
 
 ```text
 hostname print the name of the host

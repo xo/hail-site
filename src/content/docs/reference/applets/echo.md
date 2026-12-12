@@ -15,7 +15,7 @@ hail --applet=echo --help
 
 ## Help
 
-This is what `echo --help` prints in hail `v0.1.1`.
+This is what `echo --help` prints in hail `v0.1.2`.
 
 ```text
 echo write the arguments to the standard output, with a newline

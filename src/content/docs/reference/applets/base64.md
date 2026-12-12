@@ -15,7 +15,7 @@ hail --applet=base64 --help
 
 ## Help
 
-This is what `base64 --help` prints in hail `v0.1.1`.
+This is what `base64 --help` prints in hail `v0.1.2`.
 
 ```text
 base64 Base64 encode or decode FILE, or the standard input, to the standard output

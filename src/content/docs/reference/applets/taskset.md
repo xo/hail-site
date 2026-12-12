@@ -15,7 +15,7 @@ hail --applet=taskset --help
 
 ## Help
 
-This is what `taskset --help` prints in hail `v0.1.1`.
+This is what `taskset --help` prints in hail `v0.1.2`.
 
 ```text
 taskset run a program with a CPU affinity, or show and set the affinity of a process

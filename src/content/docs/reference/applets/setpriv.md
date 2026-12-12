@@ -15,7 +15,7 @@ hail --applet=setpriv --help
 
 ## Help
 
-This is what `setpriv --help` prints in hail `v0.1.1`.
+This is what `setpriv --help` prints in hail `v0.1.2`.
 
 ```text
 setpriv run a program with other privileges

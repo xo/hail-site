@@ -15,7 +15,7 @@ hail --applet=nice --help
 
 ## Help
 
-This is what `nice --help` prints in hail `v0.1.1`.
+This is what `nice --help` prints in hail `v0.1.2`.
 
 ```text
 nice run a program with another niceness, or print the niceness

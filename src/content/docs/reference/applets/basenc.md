@@ -15,7 +15,7 @@ hail --applet=basenc --help
 
 ## Help
 
-This is what `basenc --help` prints in hail `v0.1.1`.
+This is what `basenc --help` prints in hail `v0.1.2`.
 
 ```text
 basenc encode or decode FILE, or the standard input, in the encoding of a flag

@@ -15,7 +15,7 @@ hail --applet=shred --help
 
 ## Help
 
-This is what `shred --help` prints in hail `v0.1.1`.
+This is what `shred --help` prints in hail `v0.1.2`.
 
 ```text
 shred write over each FILE, to make its data hard to get back, and remove it with -u

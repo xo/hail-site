@@ -15,7 +15,7 @@ hail --applet=ionice --help
 
 ## Help
 
-This is what `ionice --help` prints in hail `v0.1.1`.
+This is what `ionice --help` prints in hail `v0.1.2`.
 
 ```text
 ionice run a program with an I/O scheduling class, or show and set the class of processes

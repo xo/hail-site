@@ -15,7 +15,7 @@ hail --applet=bunzip2 --help
 
 ## Help
 
-This is what `bunzip2 --help` prints in hail `v0.1.1`.
+This is what `bunzip2 --help` prints in hail `v0.1.2`.
 
 ```text
 bunzip2 decompress each FILE, or the standard input, from the format of bzip2

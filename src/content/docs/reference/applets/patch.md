@@ -15,7 +15,7 @@ hail --applet=patch --help
 
 ## Help
 
-This is what `patch --help` prints in hail `v0.1.1`.
+This is what `patch --help` prints in hail `v0.1.2`.
 
 ```text
 patch apply a unified diff to files

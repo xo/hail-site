@@ -15,7 +15,7 @@ hail --applet=which --help
 
 ## Help
 
-This is what `which --help` prints in hail `v0.1.1`.
+This is what `which --help` prints in hail `v0.1.2`.
 
 ```text
 which write the full path of each COMMAND

@@ -15,7 +15,7 @@ hail --applet=date --help
 
 ## Help
 
-This is what `date --help` prints in hail `v0.1.1`.
+This is what `date --help` prints in hail `v0.1.2`.
 
 ```text
 date print or set the date and time

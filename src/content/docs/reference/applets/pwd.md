@@ -15,7 +15,7 @@ hail --applet=pwd --help
 
 ## Help
 
-This is what `pwd --help` prints in hail `v0.1.1`.
+This is what `pwd --help` prints in hail `v0.1.2`.
 
 ```text
 pwd print the name of the working directory

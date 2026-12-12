@@ -15,7 +15,7 @@ hail --applet=killall --help
 
 ## Help
 
-This is what `killall --help` prints in hail `v0.1.1`.
+This is what `killall --help` prints in hail `v0.1.2`.
 
 ```text
 killall send a signal to the processes that run commands of a name

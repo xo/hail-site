@@ -15,7 +15,7 @@ hail --applet=nproc --help
 
 ## Help
 
-This is what `nproc --help` prints in hail `v0.1.1`.
+This is what `nproc --help` prints in hail `v0.1.2`.
 
 ```text
 nproc print the number of processors that the process can use

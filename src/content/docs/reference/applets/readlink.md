@@ -15,7 +15,7 @@ hail --applet=readlink --help
 
 ## Help
 
-This is what `readlink --help` prints in hail `v0.1.1`.
+This is what `readlink --help` prints in hail `v0.1.2`.
 
 ```text
 readlink print the text of each symbolic link, or the canonical name of each FILE

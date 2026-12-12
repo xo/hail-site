@@ -15,7 +15,7 @@ hail --applet=rmdir --help
 
 ## Help
 
-This is what `rmdir --help` prints in hail `v0.1.1`.
+This is what `rmdir --help` prints in hail `v0.1.2`.
 
 ```text
 rmdir remove each DIRECTORY that is empty

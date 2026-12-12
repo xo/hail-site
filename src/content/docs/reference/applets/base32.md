@@ -15,7 +15,7 @@ hail --applet=base32 --help
 
 ## Help
 
-This is what `base32 --help` prints in hail `v0.1.1`.
+This is what `base32 --help` prints in hail `v0.1.2`.
 
 ```text
 base32 Base32 encode or decode FILE, or the standard input, to the standard output

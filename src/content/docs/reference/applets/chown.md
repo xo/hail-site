@@ -15,7 +15,7 @@ hail --applet=chown --help
 
 ## Help
 
-This is what `chown --help` prints in hail `v0.1.1`.
+This is what `chown --help` prints in hail `v0.1.2`.
 
 ```text
 chown change the owner and the group of each FILE

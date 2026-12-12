@@ -15,7 +15,7 @@ hail --applet=sort --help
 
 ## Help
 
-This is what `sort --help` prints in hail `v0.1.1`.
+This is what `sort --help` prints in hail `v0.1.2`.
 
 ```text
 sort write the sorted lines of each FILE to the standard output

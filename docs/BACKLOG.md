@@ -165,3 +165,11 @@ that it is not available in the js/wasm build, and ends with the status 126
 host `hail` and the machine `wasm32` (hail's W140). `start/try`,
 `start/install` and `project/status` follow it. `TestTerminal` runs `uname`,
 `hostname`, `/dev/zero` and `ps`.
+
+## W13. Move the site to the release v0.1.2 of hail: Done
+
+hail made the release v0.1.2 on 2026-12-12. It gives the version of hail in
+a program that embeds it (hail's W141). On the same day
+`recordings/hail-version` moved to `v0.1.2`, and every recording, the
+reference and the browser build were made again (W8). `start/install` and
+`project/status` name it.

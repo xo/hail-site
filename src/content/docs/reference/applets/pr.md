@@ -15,7 +15,7 @@ hail --applet=pr --help
 
 ## Help
 
-This is what `pr --help` prints in hail `v0.1.1`.
+This is what `pr --help` prints in hail `v0.1.2`.
 
 ```text
 pr split files into pages, or set them in columns, for printing

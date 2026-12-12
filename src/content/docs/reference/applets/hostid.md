@@ -15,7 +15,7 @@ hail --applet=hostid --help
 
 ## Help
 
-This is what `hostid --help` prints in hail `v0.1.1`.
+This is what `hostid --help` prints in hail `v0.1.2`.
 
 ```text
 hostid print the identifier of the host in hexadecimal

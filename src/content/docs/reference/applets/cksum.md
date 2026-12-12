@@ -15,7 +15,7 @@ hail --applet=cksum --help
 
 ## Help
 
-This is what `cksum --help` prints in hail `v0.1.1`.
+This is what `cksum --help` prints in hail `v0.1.2`.
 
 ```text
 cksum print or check checksums, by default the 32 bit CRC

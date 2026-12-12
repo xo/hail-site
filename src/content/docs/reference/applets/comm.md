@@ -15,7 +15,7 @@ hail --applet=comm --help
 
 ## Help
 
-This is what `comm --help` prints in hail `v0.1.1`.
+This is what `comm --help` prints in hail `v0.1.2`.
 
 ```text
 comm compare the sorted files FILE1 and FILE2 line by line
