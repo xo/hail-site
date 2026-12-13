@@ -25,7 +25,17 @@ if [ ! -f "$cache/main.wasm" ]; then
     | sort -u | paste -sd, -)
   mkdir -p "$cache"
   echo "building hail $version for the browser in $cache"
-  (cd "$src" && tinygo build -no-debug -stack-size=8MB -target wasm -tags "$tags" -o "$cache/main.wasm.new" .)
+  # A build in the module cache has no version of hail, because the cache
+  # holds no git data, so uname -r and $HAIL_VERSION gave (devel). A small
+  # module that requires hail at $version builds its main package instead,
+  # as a program that embeds hail does. hail then takes its version from
+  # the dependencies of the build (hail's W141) (W15).
+  wrap=$(mktemp -d)
+  trap 'rm -rf "$wrap"' EXIT
+  goversion=$(sed -n 's/^go //p' "$src/go.mod")
+  printf 'module hail-site/web\n\ngo %s\n\nrequire github.com/xo/hail %s\n' "$goversion" "$version" > "$wrap/go.mod"
+  cp "$src/main.go" "$wrap/main.go"
+  (cd "$wrap" && go mod tidy && tinygo build -no-debug -stack-size=8MB -target wasm -tags "$tags" -o "$cache/main.wasm.new" .)
   mv "$cache/main.wasm.new" "$cache/main.wasm"
   cp "$(tinygo env TINYGOROOT)/targets/wasm_exec.js" "$cache/wasm_exec.js"
   cp "$src/web/static/worker.js" "$cache/worker.js"

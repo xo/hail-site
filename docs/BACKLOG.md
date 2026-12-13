@@ -188,3 +188,18 @@ In the live terminal, the page writes `~/.config/hail/config.yaml` with
 `hail: ps: command not available in js/wasm build` (hail's W142).
 `guides/configuration` and `start/try` say so. `TestTerminal` checks the new
 message of `ps`, and that `z` is on.
+
+## W15. The release of hail in the live terminal: Done
+
+In the live terminal, `uname -r` and `$HAIL_VERSION` printed `(devel)` on
+2026-12-13, and not the release of hail. `scripts/web.sh` built hail in its
+directory in the module cache. That directory holds no git data, so the
+build had no version of its main module. The builds of the release of hail
+come from a checkout of the tag, and give the release.
+
+`scripts/web.sh` now writes a small module that requires hail at the
+version of `recordings/hail-version`, with the main package of hail, and
+builds that module with TinyGo. hail is then a dependency of the build, and
+takes its version from there, as in a program that embeds it (hail's
+W141). `TestTerminal` checks that `uname -r` and `$HAIL_VERSION` give the
+release.

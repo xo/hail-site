@@ -25,6 +25,12 @@ func TestTerminal(t *testing.T) {
 		t.Skip("no Chrome is on the path, and HAIL_SITE_CHROME is not set")
 	}
 	base := serve(t, buildSite(t))
+	// The release of hail that the site builds.
+	data, err := os.ReadFile("../recordings/hail-version")
+	if err != nil {
+		t.Fatal(err)
+	}
+	version := strings.TrimSpace(string(data))
 
 	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Minute)
 	defer cancel()
@@ -45,7 +51,7 @@ func TestTerminal(t *testing.T) {
 	if s := p.terminalState(); s != "ready" {
 		t.Fatalf("the state before the button is %q, want ready", s)
 	}
-	err := chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector(".hail-terminal__start")`)))
+	err = chromedp.Do(p.ctx, chromedp.Click(chromedp.JSPath(`document.querySelector(".hail-terminal__start")`)))
 	if err != nil {
 		t.Fatalf("pressing the button: %v", err)
 	}
@@ -71,6 +77,9 @@ func TestTerminal(t *testing.T) {
 		{`echo sys: $(uname -sm) $(hostname) $(head -c 2 /dev/zero </dev/null | od -An -tx1)`, "sys: Linux wasm32 hail 00 00"},
 		{`ps aux 2>&1 | tr a-z A-Z`, "HAIL: PS: COMMAND NOT AVAILABLE IN JS/WASM BUILD"},
 		{`shopt -q hailz && echo "z is a $(type -t z)" | tr a-z A-Z`, "Z IS A BUILTIN"},
+		// The build knows the release of hail, as the kernel release of the
+		// page and as $HAIL_VERSION (W15).
+		{`echo "rel: $(uname -r) $HAIL_VERSION" | tr a-z A-Z`, "REL: " + strings.ToUpper(strings.TrimPrefix(version, "v")+" "+version)},
 	} {
 		if err := chromedp.Do(p.ctx, chromedp.KeyEvent(c.line+"\r")); err != nil {
 			t.Fatalf("typing %q: %v", c.line, err)
