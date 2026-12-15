@@ -15,7 +15,7 @@ hail --applet=clear --help
 
 ## Help
 
-This is what `clear --help` prints in hail `v0.1.3`.
+This is what `clear --help` prints in hail `v0.1.4`.
 
 ```text
 clear clear the screen of the terminal

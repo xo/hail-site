@@ -15,7 +15,7 @@ hail --applet=ps --help
 
 ## Help
 
-This is what `ps --help` prints in hail `v0.1.3`.
+This is what `ps --help` prints in hail `v0.1.4`.
 
 ```text
 ps list processes

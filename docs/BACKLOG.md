@@ -203,3 +203,11 @@ builds that module with TinyGo. hail is then a dependency of the build, and
 takes its version from there, as in a program that embeds it (hail's
 W141). `TestTerminal` checks that `uname -r` and `$HAIL_VERSION` give the
 release.
+
+## W16. Move the site to the release v0.1.4 of hail: Done
+
+hail made the release v0.1.4 on 2026-12-16. It updates the dependencies of
+hail, and the applet `file` now follows file at commit 10b79dc6 (hail's
+W144). On the same day `recordings/hail-version` moved to `v0.1.4`, and
+every recording, the reference and the browser build were made again (W8).
+`start/install` and `project/status` name it.

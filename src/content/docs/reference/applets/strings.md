@@ -15,7 +15,7 @@ hail --applet=strings --help
 
 ## Help
 
-This is what `strings --help` prints in hail `v0.1.3`.
+This is what `strings --help` prints in hail `v0.1.4`.
 
 ```text
 strings write the runs of printable characters in each FILE

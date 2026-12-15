@@ -15,7 +15,7 @@ hail --applet=bzcat --help
 
 ## Help
 
-This is what `bzcat --help` prints in hail `v0.1.3`.
+This is what `bzcat --help` prints in hail `v0.1.4`.
 
 ```text
 bzcat decompress each FILE, or the standard input, from the format of bzip2

@@ -15,7 +15,7 @@ hail --applet=tree --help
 
 ## Help
 
-This is what `tree --help` prints in hail `v0.1.3`.
+This is what `tree --help` prints in hail `v0.1.4`.
 
 ```text
 usage: tree [-acdfghilnpqrstuvxACDFJQNSUX] [-L level] [-P pattern] [-I pattern]

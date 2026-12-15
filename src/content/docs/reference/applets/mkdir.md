@@ -15,7 +15,7 @@ hail --applet=mkdir --help
 
 ## Help
 
-This is what `mkdir --help` prints in hail `v0.1.3`.
+This is what `mkdir --help` prints in hail `v0.1.4`.
 
 ```text
 mkdir make each DIRECTORY

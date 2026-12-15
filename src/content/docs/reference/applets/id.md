@@ -15,7 +15,7 @@ hail --applet=id --help
 
 ## Help
 
-This is what `id --help` prints in hail `v0.1.3`.
+This is what `id --help` prints in hail `v0.1.4`.
 
 ```text
 id print the user and group IDs of each USER, or of the process

@@ -15,7 +15,7 @@ hail --applet=realpath --help
 
 ## Help
 
-This is what `realpath --help` prints in hail `v0.1.3`.
+This is what `realpath --help` prints in hail `v0.1.4`.
 
 ```text
 realpath print the absolute name of each FILE, with no symbolic link

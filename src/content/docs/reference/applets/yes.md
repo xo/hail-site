@@ -15,7 +15,7 @@ hail --applet=yes --help
 
 ## Help
 
-This is what `yes --help` prints in hail `v0.1.3`.
+This is what `yes --help` prints in hail `v0.1.4`.
 
 ```text
 yes write a line with the strings, or y, again and again

@@ -15,7 +15,7 @@ hail --applet=nl --help
 
 ## Help
 
-This is what `nl --help` prints in hail `v0.1.3`.
+This is what `nl --help` prints in hail `v0.1.4`.
 
 ```text
 nl write each FILE with line numbers

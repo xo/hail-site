@@ -15,7 +15,7 @@ hail --applet=reset --help
 
 ## Help
 
-This is what `reset --help` prints in hail `v0.1.3`.
+This is what `reset --help` prints in hail `v0.1.4`.
 
 ```text
 reset reset the terminal

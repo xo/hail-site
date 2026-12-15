@@ -15,7 +15,7 @@ hail --applet='[' --help
 
 ## Help
 
-This is what `[ --help` prints in hail `v0.1.3`.
+This is what `[ --help` prints in hail `v0.1.4`.
 
 ```text
 [ check file types and compare values

@@ -15,7 +15,7 @@ hail --applet=pmap --help
 
 ## Help
 
-This is what `pmap --help` prints in hail `v0.1.3`.
+This is what `pmap --help` prints in hail `v0.1.4`.
 
 ```text
 pmap write the maps of the memory of processes

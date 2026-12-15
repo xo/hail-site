@@ -15,7 +15,7 @@ hail --applet=sha1sum --help
 
 ## Help
 
-This is what `sha1sum --help` prints in hail `v0.1.3`.
+This is what `sha1sum --help` prints in hail `v0.1.4`.
 
 ```text
 sha1sum print or check SHA1 (160 bits) checksums

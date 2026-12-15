@@ -15,7 +15,7 @@ hail --applet=tee --help
 
 ## Help
 
-This is what `tee --help` prints in hail `v0.1.3`.
+This is what `tee --help` prints in hail `v0.1.4`.
 
 ```text
 tee copy the standard input to the standard output and to each file

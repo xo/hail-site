@@ -15,7 +15,7 @@ hail --applet=unix2dos --help
 
 ## Help
 
-This is what `unix2dos --help` prints in hail `v0.1.3`.
+This is what `unix2dos --help` prints in hail `v0.1.4`.
 
 ```text
 Usage: unix2dos [OPTION]... [FILE]... [-n INFILE OUTFILE]...

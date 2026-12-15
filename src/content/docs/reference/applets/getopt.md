@@ -15,7 +15,7 @@ hail --applet=getopt --help
 
 ## Help
 
-This is what `getopt --help` prints in hail `v0.1.3`.
+This is what `getopt --help` prints in hail `v0.1.4`.
 
 ```text
 getopt read the options of a shell script and write them so that the shell can read them back

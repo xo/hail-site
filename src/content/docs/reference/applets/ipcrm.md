@@ -15,7 +15,7 @@ hail --applet=ipcrm --help
 
 ## Help
 
-This is what `ipcrm --help` prints in hail `v0.1.3`.
+This is what `ipcrm --help` prints in hail `v0.1.4`.
 
 ```text
 ipcrm remove objects of System V IPC and of POSIX

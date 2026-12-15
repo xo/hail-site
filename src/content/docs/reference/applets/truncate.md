@@ -15,7 +15,7 @@ hail --applet=truncate --help
 
 ## Help
 
-This is what `truncate --help` prints in hail `v0.1.3`.
+This is what `truncate --help` prints in hail `v0.1.4`.
 
 ```text
 truncate set the size of each FILE

@@ -15,7 +15,7 @@ hail --applet=nohup --help
 
 ## Help
 
-This is what `nohup --help` prints in hail `v0.1.3`.
+This is what `nohup --help` prints in hail `v0.1.4`.
 
 ```text
 nohup run a program that goes on when the terminal hangs up

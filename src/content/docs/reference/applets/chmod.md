@@ -15,7 +15,7 @@ hail --applet=chmod --help
 
 ## Help
 
-This is what `chmod --help` prints in hail `v0.1.3`.
+This is what `chmod --help` prints in hail `v0.1.4`.
 
 ```text
 chmod change the mode of each FILE to MODE

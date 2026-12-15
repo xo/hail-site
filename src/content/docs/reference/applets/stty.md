@@ -15,7 +15,7 @@ hail --applet=stty --help
 
 ## Help
 
-This is what `stty --help` prints in hail `v0.1.3`.
+This is what `stty --help` prints in hail `v0.1.4`.
 
 ```text
 stty print or change the settings of a terminal

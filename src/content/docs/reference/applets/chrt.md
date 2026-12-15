@@ -15,7 +15,7 @@ hail --applet=chrt --help
 
 ## Help
 
-This is what `chrt --help` prints in hail `v0.1.3`.
+This is what `chrt --help` prints in hail `v0.1.4`.
 
 ```text
 chrt run a program with a scheduling policy, or show and set the policy of a process

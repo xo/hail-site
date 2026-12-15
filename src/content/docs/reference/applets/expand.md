@@ -15,7 +15,7 @@ hail --applet=expand --help
 
 ## Help
 
-This is what `expand --help` prints in hail `v0.1.3`.
+This is what `expand --help` prints in hail `v0.1.4`.
 
 ```text
 expand turn the tabs of each file into spaces

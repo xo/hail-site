@@ -15,7 +15,7 @@ hail --applet=icdiff --help
 
 ## Help
 
-This is what `icdiff --help` prints in hail `v0.1.3`.
+This is what `icdiff --help` prints in hail `v0.1.4`.
 
 ```text
 Usage: icdiff [options] left_file right_file

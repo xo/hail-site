@@ -15,7 +15,7 @@ hail --applet=rev --help
 
 ## Help
 
-This is what `rev --help` prints in hail `v0.1.3`.
+This is what `rev --help` prints in hail `v0.1.4`.
 
 ```text
 rev reverse the characters of each line

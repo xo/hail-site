@@ -15,7 +15,7 @@ hail --applet=dir --help
 
 ## Help
 
-This is what `dir --help` prints in hail `v0.1.3`.
+This is what `dir --help` prints in hail `v0.1.4`.
 
 ```text
 dir list information about each FILE, or the working directory
