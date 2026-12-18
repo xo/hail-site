@@ -15,7 +15,7 @@ hail --applet=stat --help
 
 ## Help
 
-This is what `stat --help` prints in hail `v0.1.4`.
+This is what `stat --help` prints in hail `v0.1.5`.
 
 ```text
 stat show the status of each FILE, or of its file system

@@ -15,7 +15,7 @@ hail --applet=tar --help
 
 ## Help
 
-This is what `tar --help` prints in hail `v0.1.4`.
+This is what `tar --help` prints in hail `v0.1.5`.
 
 ```text
 tar store files in an archive, and list and extract them

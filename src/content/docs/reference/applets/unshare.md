@@ -15,7 +15,7 @@ hail --applet=unshare --help
 
 ## Help
 
-This is what `unshare --help` prints in hail `v0.1.4`.
+This is what `unshare --help` prints in hail `v0.1.5`.
 
 ```text
 unshare run a program in new namespaces

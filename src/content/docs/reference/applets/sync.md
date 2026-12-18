@@ -15,7 +15,7 @@ hail --applet=sync --help
 
 ## Help
 
-This is what `sync --help` prints in hail `v0.1.4`.
+This is what `sync --help` prints in hail `v0.1.5`.
 
 ```text
 sync write what waits in memory to the storage, for each FILE or for the whole system

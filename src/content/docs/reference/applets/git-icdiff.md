@@ -15,7 +15,7 @@ hail --applet=git-icdiff --help
 
 ## Help
 
-This is what `git-icdiff --help` prints in hail `v0.1.4`.
+This is what `git-icdiff --help` prints in hail `v0.1.5`.
 
 ```text
 usage: git difftool [<options>] [<commit> [<commit>]] [--] [<path>...]

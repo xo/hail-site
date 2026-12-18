@@ -15,7 +15,7 @@ hail --applet=mv --help
 
 ## Help
 
-This is what `mv --help` prints in hail `v0.1.4`.
+This is what `mv --help` prints in hail `v0.1.5`.
 
 ```text
 mv rename SOURCE to DEST, or move each SOURCE into DIRECTORY

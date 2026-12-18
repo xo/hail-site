@@ -15,7 +15,7 @@ hail --applet=lzcat --help
 
 ## Help
 
-This is what `lzcat --help` prints in hail `v0.1.4`.
+This is what `lzcat --help` prints in hail `v0.1.5`.
 
 ```text
 lzcat decompress .xz, .lzma and .lz files

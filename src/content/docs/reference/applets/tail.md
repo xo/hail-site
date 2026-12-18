@@ -15,7 +15,7 @@ hail --applet=tail --help
 
 ## Help
 
-This is what `tail --help` prints in hail `v0.1.4`.
+This is what `tail --help` prints in hail `v0.1.5`.
 
 ```text
 tail write the last part of each file to the standard output

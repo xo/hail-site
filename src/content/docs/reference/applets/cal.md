@@ -15,7 +15,7 @@ hail --applet=cal --help
 
 ## Help
 
-This is what `cal --help` prints in hail `v0.1.4`.
+This is what `cal --help` prints in hail `v0.1.5`.
 
 ```text
 cal print a calendar

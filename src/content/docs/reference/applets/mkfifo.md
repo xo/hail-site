@@ -15,7 +15,7 @@ hail --applet=mkfifo --help
 
 ## Help
 
-This is what `mkfifo --help` prints in hail `v0.1.4`.
+This is what `mkfifo --help` prints in hail `v0.1.5`.
 
 ```text
 mkfifo make a named pipe for each NAME

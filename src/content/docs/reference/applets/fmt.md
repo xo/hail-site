@@ -15,7 +15,7 @@ hail --applet=fmt --help
 
 ## Help
 
-This is what `fmt --help` prints in hail `v0.1.4`.
+This is what `fmt --help` prints in hail `v0.1.5`.
 
 ```text
 fmt fill the paragraphs of each FILE to a width

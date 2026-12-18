@@ -211,3 +211,16 @@ hail, and the applet `file` now follows file at commit 10b79dc6 (hail's
 W144). On the same day `recordings/hail-version` moved to `v0.1.4`, and
 every recording, the reference and the browser build were made again (W8).
 `start/install` and `project/status` name it.
+
+## W17. Move the site to the release v0.1.5 of hail: Done
+
+hail made the release v0.1.5 on 2026-12-19. It reads the routing socket for
+`ip` on macOS and the BSD systems, fixes the applets on macOS, the BSD
+systems and Windows (hail's W149 and W150), and keeps a copy of GoAWK for
+`awk` (hail's D60). It is the first release that is in the apt repository
+at `apt.xoxo.sh` and the RPM repository at `rpm.xoxo.sh` (hail's D61). On
+the same day `recordings/hail-version` moved to `v0.1.5`, and every
+recording, the reference and the browser build were made again (W8).
+`start/install` names the release, and shows how to install hail with
+Homebrew, apt and dnf. The commands of apt and dnf ran in a container of
+Debian 13 and of Fedora 43, and each one installed v0.1.5.

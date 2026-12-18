@@ -1,11 +1,49 @@
 ---
 title: Install hail
-description: Download a build of a release of hail, or build hail from source with Go or TinyGo.
+description: Install hail with Homebrew, apt or dnf, download a build of a release, or build hail from source with Go or TinyGo.
 sidebar:
   order: 1
 ---
 
-hail is one program, `hail` (`hail.exe` on Windows). Download a build of a release, or build it from source. To build it, you need [Go](https://go.dev/dl/) 1.27.4 or later, the version that the `go.mod` of hail names.
+hail is one program, `hail` (`hail.exe` on Windows). Install it with the package manager of your system, download a build of a release, or build it from source.
+
+## With a package manager
+
+:::tabs{sync="package"}
+::::tab[Homebrew]
+On macOS and Linux, install hail from the tap `xo/xo`:
+
+```sh
+brew install xo/xo/hail
+```
+::::
+::::tab[apt (Debian, Ubuntu)]
+On Debian and Ubuntu, install hail from the apt repository at `apt.xoxo.sh`, for amd64 and arm64. The package holds the static binary of a release, so it depends on nothing:
+
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/hail.gpg https://apt.xoxo.sh/hail.gpg
+echo 'deb [signed-by=/etc/apt/keyrings/hail.gpg] https://apt.xoxo.sh stable main' \
+  | sudo tee /etc/apt/sources.list.d/hail.list
+sudo apt update
+sudo apt install hail
+```
+::::
+::::tab[dnf (RHEL, Fedora)]
+On RHEL, Fedora and other systems that use dnf, install hail from the RPM repository at `rpm.xoxo.sh`, for x86_64 and aarch64:
+
+```sh
+sudo curl -fsSLo /etc/yum.repos.d/hail.repo https://rpm.xoxo.sh/hail.repo
+sudo dnf install hail
+```
+::::
+:::
+
+The apt and the RPM repositories sign with the key whose fingerprint is `676217B50889051349CA59A528421EF60123BBBF`. The packages hold the builds of a release, which hold no applets.
+
+## From source
+
+To build hail, you need [Go](https://go.dev/dl/) 1.27.4 or later, the version that the `go.mod` of hail names.
 
 :::tabs{sync="install"}
 ::::tab[go install]
@@ -52,7 +90,7 @@ hail -c 'echo "$BASH_VERSION"'
 
 ## Releases
 
-The first release of hail is v0.1.0, and the latest is v0.1.4. The [Releases page](https://github.com/xo/hail/releases) of the repository lists each release with its builds:
+The first release of hail is v0.1.0, and the latest is v0.1.5. The [Releases page](https://github.com/xo/hail/releases) of the repository lists each release with its builds:
 
 - Linux, macOS and Windows on amd64 and arm64.
 - FreeBSD and NetBSD on amd64.
