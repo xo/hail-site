@@ -120,6 +120,26 @@ const session = {
 };
 
 /**
+ * withZone returns env with the time zone of the browser in TZ, such as
+ * Asia/Tokyo, as web/static/page.js of hail does. The browser gives hail no
+ * /etc/localtime, and without TZ hail shows the time in UTC. hail has the
+ * database of time zones built in, so the name gives the rules of the zone.
+ * A TZ that env sets stays.
+ */
+const withZone = (env: string[]): string[] => {
+  let zone = "";
+  try {
+    zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  } catch (err) {
+    console.warn("time zone:", err);
+  }
+  if (zone === "" || env.some((v) => v.startsWith("TZ="))) {
+    return env;
+  }
+  return [...env, `TZ=${zone}`];
+};
+
+/**
  * catchInsertions sends to typed the text that reaches the screen with no
  * key that ghostty-web handled, as web/static/page.js of hail does.
  *
@@ -202,7 +222,12 @@ async function start(figure: HTMLElement, view: { state: string; term?: Terminal
       type: "start",
       runtime: base + "wasm_exec.js",
       module: base + "main.wasm",
-      options: { ...session.options, cols: term.cols, rows: term.rows },
+      options: {
+        ...session.options,
+        env: withZone(session.options.env),
+        cols: term.cols,
+        rows: term.rows,
+      },
     });
   };
   worker.onmessage = (e: MessageEvent) => {

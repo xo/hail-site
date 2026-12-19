@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/chromedp/cdproto/cdp"
+	"github.com/chromedp/cdproto/emulation"
 	"github.com/chromedp/chromedp"
 )
 
@@ -47,6 +49,15 @@ func TestTerminal(t *testing.T) {
 	}
 
 	p := openTab(t, browser, base)
+	// The page gives hail the time zone of the browser in TZ. Japan has no
+	// summer time, so its name is JST all year.
+	err = chromedp.Do(p.ctx, chromedp.Func(func(ctx context.Context, tg *chromedp.Target) error {
+		_, err := cdp.Call(ctx, tg, emulation.SetTimezoneOverride, emulation.SetTimezoneOverrideParams{TimezoneID: "Asia/Tokyo"})
+		return err
+	}))
+	if err != nil {
+		t.Fatalf("setting the time zone: %v", err)
+	}
 	p.load("dark", "/start/try/")
 	if s := p.terminalState(); s != "ready" {
 		t.Fatalf("the state before the button is %q, want ready", s)
@@ -77,6 +88,8 @@ func TestTerminal(t *testing.T) {
 		{`echo sys: $(uname -sm) $(hostname) $(head -c 2 /dev/zero </dev/null | od -An -tx1)`, "sys: Linux wasm32 hail 00 00"},
 		{`ps aux 2>&1 | tr a-z A-Z`, "HAIL: PS: COMMAND NOT AVAILABLE IN JS/WASM BUILD"},
 		{`shopt -q hailz && echo "z is a $(type -t z)" | tr a-z A-Z`, "Z IS A BUILTIN"},
+		// The shell and the applets have the time zone of the browser.
+		{`echo "zone: <$TZ> $(date +%Z) $(printf '%(%Z)T' -1)"`, "zone: <Asia/Tokyo> JST JST"},
 		// The build knows the release of hail, as the kernel release of the
 		// page and as $HAIL_VERSION (W15).
 		{`echo "rel: $(uname -r) $HAIL_VERSION" | tr a-z A-Z`, "REL: " + strings.ToUpper(strings.TrimPrefix(version, "v")+" "+version)},
