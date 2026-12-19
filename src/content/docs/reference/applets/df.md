@@ -15,7 +15,7 @@ hail --applet=df --help
 
 ## Help
 
-This is what `df --help` prints in hail `v0.1.5`.
+This is what `df --help` prints in hail `v0.2.0`.
 
 ```text
 df show the used and the free space of the file systems of each FILE, or of all

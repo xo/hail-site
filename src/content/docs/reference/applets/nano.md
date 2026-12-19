@@ -15,7 +15,7 @@ hail --applet=nano --help
 
 ## Help
 
-This is what `nano --help` prints in hail `v0.1.5`.
+This is what `nano --help` prints in hail `v0.2.0`.
 
 ```text
 nano edit a text file, with the keys of GNU nano

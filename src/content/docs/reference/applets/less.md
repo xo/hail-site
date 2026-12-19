@@ -15,7 +15,7 @@ hail --applet=less --help
 
 ## Help
 
-This is what `less --help` prints in hail `v0.1.5`.
+This is what `less --help` prints in hail `v0.2.0`.
 
 ```text
 less show files one screen at a time

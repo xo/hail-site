@@ -15,7 +15,7 @@ hail --applet=chroot --help
 
 ## Help
 
-This is what `chroot --help` prints in hail `v0.1.5`.
+This is what `chroot --help` prints in hail `v0.2.0`.
 
 ```text
 chroot run a program with another root directory

@@ -15,7 +15,7 @@ hail --applet=lsmod --help
 
 ## Help
 
-This is what `lsmod --help` prints in hail `v0.1.5`.
+This is what `lsmod --help` prints in hail `v0.2.0`.
 
 ```text
 lsmod write the modules of the kernel

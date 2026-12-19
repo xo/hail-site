@@ -15,7 +15,7 @@ hail --applet=head --help
 
 ## Help
 
-This is what `head --help` prints in hail `v0.1.5`.
+This is what `head --help` prints in hail `v0.2.0`.
 
 ```text
 head write the first part of each file to the standard output

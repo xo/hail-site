@@ -15,7 +15,7 @@ hail --applet=gunzip --help
 
 ## Help
 
-This is what `gunzip --help` prints in hail `v0.1.5`.
+This is what `gunzip --help` prints in hail `v0.2.0`.
 
 ```text
 gunzip compress or decompress each FILE, or the standard input, in the format of gzip

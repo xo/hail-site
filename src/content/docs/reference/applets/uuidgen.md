@@ -15,7 +15,7 @@ hail --applet=uuidgen --help
 
 ## Help
 
-This is what `uuidgen --help` prints in hail `v0.1.5`.
+This is what `uuidgen --help` prints in hail `v0.2.0`.
 
 ```text
 uuidgen write a new UUID

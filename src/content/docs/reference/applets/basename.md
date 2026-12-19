@@ -15,7 +15,7 @@ hail --applet=basename --help
 
 ## Help
 
-This is what `basename --help` prints in hail `v0.1.5`.
+This is what `basename --help` prints in hail `v0.2.0`.
 
 ```text
 basename print each NAME without its leading directories, and without SUFFIX

@@ -15,7 +15,7 @@ hail --applet=expr --help
 
 ## Help
 
-This is what `expr --help` prints in hail `v0.1.5`.
+This is what `expr --help` prints in hail `v0.2.0`.
 
 ```text
 expr write the value of an expression

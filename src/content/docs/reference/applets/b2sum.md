@@ -15,7 +15,7 @@ hail --applet=b2sum --help
 
 ## Help
 
-This is what `b2sum --help` prints in hail `v0.1.5`.
+This is what `b2sum --help` prints in hail `v0.2.0`.
 
 ```text
 b2sum print or check BLAKE2b checksums

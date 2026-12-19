@@ -90,13 +90,13 @@ hail -c 'echo "$BASH_VERSION"'
 
 ## Releases
 
-The first release of hail is v0.1.0, and the latest is v0.1.5. The [Releases page](https://github.com/xo/hail/releases) of the repository lists each release with its builds:
+The first release of hail is v0.1.0, and the latest is v0.2.0. The [Releases page](https://github.com/xo/hail/releases) of the repository lists each release with its builds:
 
 - Linux, macOS and Windows on amd64 and arm64.
 - FreeBSD and NetBSD on amd64.
 - The builds of TinyGo for WASI, `wasip1` and `wasip2`, and for the browser.
 
-Each build is an archive, a `.zip` for Windows and a `.tar.bz2` for the others. It holds the program, `hail`, `hail.exe` or `hail.wasm`, and the file `LICENSE`. The archive for the browser also holds the `wasm_exec.js` of TinyGo. The builds of a release hold no applets. For the applets, build hail with the build tag `applets`. Read [Applets](/guides/applets/).
+Each build is an archive, a `.zip` for Windows and a `.tar.bz2` for the others. It holds the program, `hail`, `hail.exe` or `hail.wasm`, and the file `LICENSE`. The archive for the browser also holds the `wasm_exec.js` of TinyGo. The builds of a release hold no applets. For the applets, build hail with the build tag `applets`. The full build of hail also holds `python3`, `python` and `perl`. Read [Applets](/guides/applets/).
 
 ## The help texts of bash
 

@@ -15,7 +15,7 @@ hail --applet=sysctl --help
 
 ## Help
 
-This is what `sysctl --help` prints in hail `v0.1.5`.
+This is what `sysctl --help` prints in hail `v0.2.0`.
 
 ```text
 sysctl read and change the parameters of the kernel

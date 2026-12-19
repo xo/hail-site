@@ -15,7 +15,7 @@ hail --applet=sha384sum --help
 
 ## Help
 
-This is what `sha384sum --help` prints in hail `v0.1.5`.
+This is what `sha384sum --help` prints in hail `v0.2.0`.
 
 ```text
 sha384sum print or check SHA384 (384 bits) checksums

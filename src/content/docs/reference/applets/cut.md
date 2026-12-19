@@ -15,7 +15,7 @@ hail --applet=cut --help
 
 ## Help
 
-This is what `cut --help` prints in hail `v0.1.5`.
+This is what `cut --help` prints in hail `v0.2.0`.
 
 ```text
 cut write the selected parts of each line of each file

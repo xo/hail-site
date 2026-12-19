@@ -15,7 +15,7 @@ hail --applet=pathchk --help
 
 ## Help
 
-This is what `pathchk --help` prints in hail `v0.1.5`.
+This is what `pathchk --help` prints in hail `v0.2.0`.
 
 ```text
 pathchk report names of files that are not valid or not portable

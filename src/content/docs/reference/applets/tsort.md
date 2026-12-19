@@ -15,7 +15,7 @@ hail --applet=tsort --help
 
 ## Help
 
-This is what `tsort --help` prints in hail `v0.1.5`.
+This is what `tsort --help` prints in hail `v0.2.0`.
 
 ```text
 tsort write the tokens of the pairs in FILE in an order that keeps each pair

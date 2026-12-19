@@ -15,7 +15,7 @@ hail --applet=tac --help
 
 ## Help
 
-This is what `tac --help` prints in hail `v0.1.5`.
+This is what `tac --help` prints in hail `v0.2.0`.
 
 ```text
 tac write each FILE with its last record first

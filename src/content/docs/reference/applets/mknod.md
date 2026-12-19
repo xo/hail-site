@@ -15,7 +15,7 @@ hail --applet=mknod --help
 
 ## Help
 
-This is what `mknod --help` prints in hail `v0.1.5`.
+This is what `mknod --help` prints in hail `v0.2.0`.
 
 ```text
 mknod make the special file NAME of the kind TYPE

@@ -15,7 +15,7 @@ hail --applet=split --help
 
 ## Help
 
-This is what `split --help` prints in hail `v0.1.5`.
+This is what `split --help` prints in hail `v0.2.0`.
 
 ```text
 split write pieces of a file to PREFIXaa, PREFIXab and so on

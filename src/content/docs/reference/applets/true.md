@@ -15,7 +15,7 @@ hail --applet=true --help
 
 ## Help
 
-This is what `true --help` prints in hail `v0.1.5`.
+This is what `true --help` prints in hail `v0.2.0`.
 
 ```text
 true do nothing, and end with the status 0

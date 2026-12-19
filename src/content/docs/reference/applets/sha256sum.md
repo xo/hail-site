@@ -15,7 +15,7 @@ hail --applet=sha256sum --help
 
 ## Help
 
-This is what `sha256sum --help` prints in hail `v0.1.5`.
+This is what `sha256sum --help` prints in hail `v0.2.0`.
 
 ```text
 sha256sum print or check SHA256 (256 bits) checksums

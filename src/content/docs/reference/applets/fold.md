@@ -15,7 +15,7 @@ hail --applet=fold --help
 
 ## Help
 
-This is what `fold --help` prints in hail `v0.1.5`.
+This is what `fold --help` prints in hail `v0.2.0`.
 
 ```text
 fold break the long lines of each file

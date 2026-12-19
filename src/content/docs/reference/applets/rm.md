@@ -15,7 +15,7 @@ hail --applet=rm --help
 
 ## Help
 
-This is what `rm --help` prints in hail `v0.1.5`.
+This is what `rm --help` prints in hail `v0.2.0`.
 
 ```text
 rm remove each FILE

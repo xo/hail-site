@@ -15,7 +15,7 @@ hail --applet=logname --help
 
 ## Help
 
-This is what `logname --help` prints in hail `v0.1.5`.
+This is what `logname --help` prints in hail `v0.2.0`.
 
 ```text
 logname print the name of the user who logged in

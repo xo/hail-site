@@ -15,7 +15,7 @@ hail --applet=ln --help
 
 ## Help
 
-This is what `ln --help` prints in hail `v0.1.5`.
+This is what `ln --help` prints in hail `v0.2.0`.
 
 ```text
 ln make links to files

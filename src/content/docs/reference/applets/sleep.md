@@ -15,7 +15,7 @@ hail --applet=sleep --help
 
 ## Help
 
-This is what `sleep --help` prints in hail `v0.1.5`.
+This is what `sleep --help` prints in hail `v0.2.0`.
 
 ```text
 sleep wait for the sum of the times NUMBER, in seconds, or with a suffix s, m, h or d

@@ -15,7 +15,7 @@ hail --applet=vmstat --help
 
 ## Help
 
-This is what `vmstat --help` prints in hail `v0.1.5`.
+This is what `vmstat --help` prints in hail `v0.2.0`.
 
 ```text
 vmstat show the use of memory, processors and disks

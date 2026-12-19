@@ -15,7 +15,7 @@ hail --applet=more --help
 
 ## Help
 
-This is what `more --help` prints in hail `v0.1.5`.
+This is what `more --help` prints in hail `v0.2.0`.
 
 ```text
 more show files one screen at a time on a terminal

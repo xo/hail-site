@@ -15,7 +15,7 @@ hail --applet=linux64 --help
 
 ## Help
 
-This is what `linux64 --help` prints in hail `v0.1.5`.
+This is what `linux64 --help` prints in hail `v0.2.0`.
 
 ```text
 linux64 run a program with another architecture and flags of personality

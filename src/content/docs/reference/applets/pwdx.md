@@ -15,7 +15,7 @@ hail --applet=pwdx --help
 
 ## Help
 
-This is what `pwdx --help` prints in hail `v0.1.5`.
+This is what `pwdx --help` prints in hail `v0.2.0`.
 
 ```text
 pwdx write the working folder of each process

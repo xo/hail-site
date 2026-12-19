@@ -15,7 +15,7 @@ hail --applet=top --help
 
 ## Help
 
-This is what `top --help` prints in hail `v0.1.5`.
+This is what `top --help` prints in hail `v0.2.0`.
 
 ```text
 top show the processes that use the system most

@@ -15,7 +15,7 @@ hail --applet=logger --help
 
 ## Help
 
-This is what `logger --help` prints in hail `v0.1.5`.
+This is what `logger --help` prints in hail `v0.2.0`.
 
 ```text
 logger send a message to the system log

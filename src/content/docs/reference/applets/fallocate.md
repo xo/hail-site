@@ -15,7 +15,7 @@ hail --applet=fallocate --help
 
 ## Help
 
-This is what `fallocate --help` prints in hail `v0.1.5`.
+This is what `fallocate --help` prints in hail `v0.2.0`.
 
 ```text
 fallocate allocate, free or zero a range of FILE

@@ -224,3 +224,19 @@ recording, the reference and the browser build were made again (W8).
 `start/install` names the release, and shows how to install hail with
 Homebrew, apt and dnf. The commands of apt and dnf ran in a container of
 Debian 13 and of Fedora 43, and each one installed v0.1.5.
+
+## W18. Move the site to the release v0.2.0 of hail: Done
+
+hail made the release v0.2.0 on 2026-12-19. It adds 26 applets: `column`,
+`colrm`, `look`, `rename`, `envsubst`, `sponge`, `ts`, `uuencode`,
+`uudecode`, `zip`, `unzip`, `who`, `users`, `pinky`, `uptime`, `w`,
+`pstree`, `lsblk`, `bzip2`, `xz`, `lzma`, `wget`, `nc`, `netcat`, `jq` and
+`curl` (hail's W151 to W159, D62, D63 and D64). It also adds the module
+`full` of hail, which builds hail with every applet and with `python3`,
+`python` and `perl` as guests (hail's D65). The builds of the release still
+hold no applets. On the same day `recordings/hail-version` moved to
+`v0.2.0`, and every recording, the reference and the browser build were
+made again (W8). The home page, `guides/applets` and `project/status` count
+212 applets. `guides/applets` shows how to make the full build, and
+`start/install` and `project/status` name the release. The command of the
+full build ran in a copy of v0.2.0, and its `python3`, `perl` and `jq` ran.

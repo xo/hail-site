@@ -15,7 +15,7 @@ hail --applet=sum --help
 
 ## Help
 
-This is what `sum --help` prints in hail `v0.1.5`.
+This is what `sum --help` prints in hail `v0.2.0`.
 
 ```text
 sum print the 16 bit checksum of BSD or of System V

@@ -1,6 +1,6 @@
 ---
 title: hail
-description: hail is a bash 5.3 shell written in pure Go. It runs bash scripts, it is an interactive shell with colors, completion and job control, and it holds 186 applets.
+description: hail is a bash 5.3 shell written in pure Go. It runs bash scripts, it is an interactive shell with colors, completion and job control, and it holds 212 applets.
 tableOfContents: false
 prev: false
 next:

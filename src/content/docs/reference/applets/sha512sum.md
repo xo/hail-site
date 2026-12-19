@@ -15,7 +15,7 @@ hail --applet=sha512sum --help
 
 ## Help
 
-This is what `sha512sum --help` prints in hail `v0.1.5`.
+This is what `sha512sum --help` prints in hail `v0.2.0`.
 
 ```text
 sha512sum print or check SHA512 (512 bits) checksums

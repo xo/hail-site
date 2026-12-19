@@ -15,7 +15,7 @@ hail --applet=od --help
 
 ## Help
 
-This is what `od --help` prints in hail `v0.1.5`.
+This is what `od --help` prints in hail `v0.2.0`.
 
 ```text
 od write the bytes of FILE in octal and other formats

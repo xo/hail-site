@@ -15,7 +15,7 @@ hail --applet=free --help
 
 ## Help
 
-This is what `free --help` prints in hail `v0.1.5`.
+This is what `free --help` prints in hail `v0.2.0`.
 
 ```text
 free write the use of memory and swap
