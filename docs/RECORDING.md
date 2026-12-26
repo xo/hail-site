@@ -40,9 +40,13 @@ libghostty-vt is only in a build with the build tag `ghostty`. For a new
 version of hail, do these steps:
 
 1. Write its version to `recordings/hail-version`.
-2. Run `bash scripts/record.sh -all`, `go run ./cmd/gen` and
-   `bash scripts/web.sh`.
-3. Read each file of `public/casts/*.txt`, and review the changes before you
+2. Run `bash scripts/record.sh -all`, `go run ./cmd/gen`,
+   `bash scripts/web.sh` and `bash scripts/measure.sh`.
+3. Read the sizes and the start times of
+   `src/content/docs/project/comparison.md`. If a project of
+   `src/data/projects.json` has a new version, change it there and in
+   `scripts/measure.sh` first.
+4. Read each file of `public/casts/*.txt`, and review the changes before you
    stage them.
 
 ## Write a script

@@ -6,7 +6,6 @@
 export const groups = [
   ["Get started", "start"],
   ["Guides", "guides"],
-  ["Compare", "compare"],
   ["Reference", "reference"],
   ["Project", "project"],
 ];

@@ -35,4 +35,4 @@ hail reads no bashrc for a script, and no `config.yaml`. A script sees only its 
 
 ## Where hail differs
 
-[Limits](/project/limits/) lists what hail does not do. [Compatibility with bash](/compare/bash/) says how the project measures what hail does.
+[Compatibility](/project/compatibility/) lists what hail does not do, and says how the project measures what it does.

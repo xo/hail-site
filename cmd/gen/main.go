@@ -382,8 +382,9 @@ type applet struct {
 	// Output what it writes when runs is true.
 	Category, Example, Output string
 	runs                      bool
-	// Note is a text in Markdown that follows the first line.
-	Note string
+	// Note is a text in Markdown that follows the first line, and More holds
+	// sections that stand before the help.
+	Note, More string
 }
 
 // applets returns the applets of the manifest that hail holds, in the order
@@ -505,6 +506,9 @@ func appletPage(data appletData, src string, a applet) string {
 	}
 	if a.NoBrowser {
 		b.WriteString("The build of hail for a browser does not have it.\n\n")
+	}
+	if a.More != "" {
+		fmt.Fprintf(&b, "%s\n\n", a.More)
 	}
 	b.WriteString("## Help\n\n")
 	if a.Help == "" {

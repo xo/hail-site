@@ -211,7 +211,7 @@ func TestPrefetch(t *testing.T) {
 
 	files := []string{"/try/main.wasm", "/try/wasm_exec.js", "/try/worker.js"}
 	p := openTab(t, browser, base)
-	p.load("dark", "/project/limits/")
+	p.load("dark", "/project/compatibility/")
 	p.waitFor("the page prefetches the build", time.Minute, `(() => {
 		const done = performance.getEntriesByType("resource")
 			.filter((e) => e.name.includes("/try/") && e.responseEnd > 0);

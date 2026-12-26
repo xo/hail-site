@@ -47,6 +47,10 @@ of `docs/PLAN.md`. Ask the maintainers.
      same name in `recordings/`, and so is a folder of `public/downloads/`.
    - The pages of `src/content/docs/reference/` are made by `cmd/gen` from
      the hail of `recordings/hail-version` (D7).
+   - The tables of the sizes and the start times in
+     `src/content/docs/project/comparison.md` are made by
+     `scripts/measure.sh`, between two comments. The rest of the page is
+     written by hand.
    - `public/try/` is made by `scripts/web.sh`, and is not committed (D14).
    - `src/data/generated/highlight.json` is made by each build from the code
      blocks of the pages (D9), and is not committed.

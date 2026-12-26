@@ -276,6 +276,22 @@ func TestEveryRecordingHasTheVersion(t *testing.T) {
 	}
 }
 
+// TestTheComparisonHasTheVersion checks that the sizes of project/comparison
+// were measured with the hail that recordings/hail-version names, so that a new
+// release of hail also gets new sizes and start times.
+func TestTheComparisonHasTheVersion(t *testing.T) {
+	t.Parallel()
+	want := strings.TrimSpace(readFile(t, filepath.Join("recordings", "hail-version")))
+	page := filepath.Join("src", "content", "docs", "project", "comparison.md")
+	m := regexp.MustCompile("with hail `([^`]*)`").FindStringSubmatch(readFile(t, page))
+	switch {
+	case m == nil:
+		t.Errorf("%s names no version of hail beside its sizes. Run bash scripts/measure.sh", page)
+	case m[1] != want:
+		t.Errorf("%s has the sizes of hail %s, and recordings/hail-version holds %s. Run bash scripts/measure.sh", page, m[1], want)
+	}
+}
+
 // TestEveryPageIsMarkdown checks that no page is MDX, which the editor cannot
 // open. See D4.
 func TestEveryPageIsMarkdown(t *testing.T) {

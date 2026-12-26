@@ -1,4 +1,4 @@
-# The page guides/nano. hail nano opens a file, takes a line, writes the
+# The page reference/applets/nano. hail nano opens a file, takes a line, writes the
 # file with Ctrl-O and leaves with Ctrl-X. The setup makes a link named nano
 # to the hail of the recording.
 title: hail nano

@@ -27,7 +27,7 @@ hero:
 
 ## Features
 
-- **bash 5.3.** hail runs bash scripts with the output, the errors and the exit status of GNU bash 5.3. On 84 of the 86 test files of GNU bash, it gives the answers of bash. Read [Compatibility with bash](/compare/bash/).
+- **bash 5.3.** hail runs bash scripts with the output, the errors and the exit status of GNU bash 5.3. On 84 of the 86 test files of GNU bash, it gives the answers of bash. Read [Compatibility](/project/compatibility/).
 - **A shell for the terminal.** Colors as you type in 168 [styles](/guides/styles/), Tab completion that works with bash-completion, history search, emacs and vi keys, your inputrc, and [job control](/guides/job-control/).
 - **One binary.** hail uses no cgo and no C library. It runs natively on [Windows](/guides/windows/), without MSYS or Cygwin.
 - **284 commands inside.** A script can use `ls`, `tar`, `curl` or `python3` on a machine that has none of them.

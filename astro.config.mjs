@@ -54,7 +54,13 @@ for (const [label, directory] of groups) {
 export default defineConfig({
   site,
   trailingSlash: "ignore",
-  redirects: { "/project/status": "/project/limits/" },
+  redirects: {
+    "/project/status": "/project/compatibility/",
+    "/project/limits": "/project/compatibility/",
+    "/guides/nano": "/reference/applets/nano/",
+    "/compare/bash": "/project/compatibility/",
+    "/compare/applets": "/project/comparison/",
+  },
   output: "static",
   build: { format: "directory" },
   markdown: {

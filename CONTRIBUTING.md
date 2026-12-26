@@ -50,6 +50,21 @@ The pages of `src/content/docs/reference/` come from hail (D7). When
 go run ./cmd/gen
 ```
 
+## The sizes and the start times
+
+`src/content/docs/project/comparison.md` holds the sizes and the start times of
+hail and of the projects beside it. When `recordings/hail-version` moves, or when
+a project of `src/data/projects.json` has a new version, measure them again:
+
+```bash
+bash scripts/measure.sh
+```
+
+The script runs on Linux on amd64, and builds each program once. A load of the
+host makes the start times longer, so run it on a quiet host.
+`TestTheComparisonHasTheVersion` fails while the page has the sizes of another
+hail. `docs/RECORDING.md` has all the steps for a new version of hail.
+
 ## The browser test
 
 The recordings play in a player that draws the terminal with ghostty-web

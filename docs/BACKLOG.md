@@ -111,7 +111,8 @@ on Windows is W9.
 ## W8. Make the recordings and the reference again for each move of hail: Done
 
 When `recordings/hail-version` moves, run `bash scripts/record.sh -all`,
-`go run ./cmd/gen` and `bash scripts/web.sh`, and read each recording.
+`go run ./cmd/gen`, `bash scripts/web.sh` and `bash scripts/measure.sh` (W22),
+and read each recording.
 `docs/RECORDING.md` holds these steps. The recorder writes the version of
 hail into the header of each recording, in `hail_version`, and
 `TestEveryRecordingHasTheVersion` in `internal/repo` fails when a recording
@@ -267,3 +268,16 @@ grid of applets. The menu has the applets in 12 categories. The page of each
 applet has an example that `cmd/gen` runs. `project/limits` takes the place of
 `project/status`. `project/comparison` shows the commands of hail beside those
 of seven other projects, through the directive `::compare`.
+
+## W22. One page for the comparison, and one for the compatibility: Done
+
+The maintainer asked for this on 2026-12-27. `project/comparison` also has the
+sizes and the start times, which were on `compare/applets`, and now has u-root
+and turtle in them. `project/compatibility` holds the pages `compare/bash` and
+`project/limits`. The group "Compare" is gone, and the old addresses lead to the
+new pages. The page of the applet `nano` holds the guide of hail nano.
+
+`scripts/measure.sh` builds every program and writes the two tables, so that they
+follow each new version of hail. `TestTheComparisonHasTheVersion` in
+`internal/repo` fails while the tables have another version than
+`recordings/hail-version`.

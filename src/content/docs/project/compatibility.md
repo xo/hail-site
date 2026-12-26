@@ -1,8 +1,8 @@
 ---
-title: Compatibility with bash
-description: How close hail is to GNU bash 5.3, measured on the tests of bash, the cases of brush, and the suites of Oils, yash, git and others.
+title: Compatibility
+description: How close hail is to GNU bash 5.3 in the test suites, and what hail, a system or a build of hail does not have.
 sidebar:
-  order: 1
+  order: 2
 ---
 
 hail follows GNU bash 5.3. The project measures this by running test suites under hail and comparing each answer with the answer of bash 5.3 on the same host. The numbers below come from the plan of hail, `docs/PLAN.md`, and change as the work goes on. Each number counts test files or cases, and not a share of every feature of bash.
@@ -32,6 +32,24 @@ These suites compare hail with the same bash. A test that passes only when a sub
 
 Most of the cases of yash that differ are signals.
 
+## What bash has and hail does not
+
+- The options `-D` and `--dump-po-strings`. hail ends with status 2 when it gets one of them.
+- A few functions of readline, such as `shell-expand-line` and `magic-space`.
+- The long texts of `help`. They are under the GPL, so hail has a short text of its own for each builtin.
+
+## What a system does not have
+
+- Windows cannot stop a process, so Ctrl-Z, `fg` and `bg` do not work there. Read [Windows](/guides/windows/).
+- Some applets read the kernel or the hardware, and each system gives them something else. An applet that a system cannot support says so.
+
+## What a build does not have
+
+- A build by TinyGo has no Perl, Python or tmux. Outside a browser it has no HTTPS, so it has no `curl` and no `wget`. It also has no `dig`, `drill` or `nslookup`.
+- The build for a browser has no Perl, Python or tmux, and leaves out other applets, such as those of SSH. The [applets guide](/guides/applets/#the-larger-applets) names them.
+- The builds for WebAssembly start no process. Builtins, functions and applets work there. Read [WebAssembly](/guides/webassembly/).
+- A build for a 32-bit processor has no Perl.
+
 ## Speed and memory
 
 hail is slower than bash, and it uses more memory. On one host, in the median of 5 runs of a suite of real scripts, a Go build of hail took from 0.16 to 6.8 times the time of bash. The slowest scripts parse or source large files. A subshell is faster than in bash, because it runs on a goroutine.
@@ -48,6 +66,8 @@ Over the YAML cases that need no terminal, the median peak memory is 3.6 MB for 
 ## When to use bash and not hail
 
 - You need the speed of bash on a script that parses or sources large files.
-- You need a feature that [Limits](/project/limits/) lists as missing.
+- You need a feature that this page lists as missing.
 - You need the exact text of `help` from bash. hail gives a short text of its own, unless it is built with the tag `gnubash`.
-- You need signed builds. The builds of hail v0.1.0 are not signed.
+- You need signed builds. The archives of a release of hail are not signed.
+
+Report a bug or ask for a feature in the [discussions of xo/hail](https://github.com/xo/hail/discussions).

@@ -11,7 +11,7 @@ No. hail is the hail shell at [github.com/xo/hail](https://github.com/xo/hail). 
 
 ## Does hail run my bash scripts?
 
-Yes. hail gives the output, the errors and the exit status of bash 5.3. [Compatibility with bash](/compare/bash/) has the results of the tests, and [Limits](/project/limits/) lists what is missing.
+Yes. hail gives the output, the errors and the exit status of bash 5.3. [Compatibility](/project/compatibility/) has the results of the tests, and lists what is missing.
 
 ## Does hail read my ~/.bashrc?
 

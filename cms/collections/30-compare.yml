@@ -1,9 +1,0 @@
-# The pages of the group "Compare" of the sidebar.
-name: compare
-label: Compare
-folder: src/content/docs/compare
-extension: md
-format: frontmatter
-create: true
-slug: "{{slug}}"
-sortable_fields: [title]

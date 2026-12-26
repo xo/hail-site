@@ -36,7 +36,7 @@ In each table below, the marks are these:
 | Syntax highlighting as you type | ✓ | – | – | – | ○ | – | – | – |
 | Suggestions from the history as you type | – | – | – | – | ✓ | – | – | – |
 
-BusyBox `ash` takes some of the syntax of bash, and has no arrays. The shell of toybox is unfinished, and a default build leaves it out. In brush, a setting turns on the syntax highlighting. [Compatibility with bash](/compare/bash/) has the results of the tests of GNU bash under hail and brush.
+BusyBox `ash` takes some of the syntax of bash, and has no arrays. The shell of toybox is unfinished, and a default build leaves it out. In brush, a setting turns on the syntax highlighting. [Compatibility](/project/compatibility/) has the results of the tests of GNU bash under hail and brush.
 
 ## Operating systems
 
@@ -67,6 +67,55 @@ brush holds the commands of uutils only in a build with the feature `experimenta
 ::compare{table="count"}
 
 The commands under "Optional" are in the source, and a default build leaves them out. The counts leave out the names of shells, and builtins such as `cd` that only a shell can have. For u-root, the optional commands are those outside its folder `cmds/core`, and most of them are experiments. A Linux system adds more packages to bash and coreutils, such as grep, sed and tar, and this table does not count them.
+
+## Size
+
+A build of hail with its applets gives a shell and the standard commands in one binary. This table compares it with the other ways to get them.
+
+<!-- measure:sizes. Made by scripts/measure.sh. Do not edit. -->
+
+Measured on 2026-12-27 with hail `v0.3.2-0.20261226115855-ca5ceff5eadf`, on Linux on amd64. Sizes are in MB of 10^6 bytes.
+
+| What | Commands | Files | Size | Without symbols |
+| --- | ---: | ---: | ---: | ---: |
+| bash, the programs of the system that the applets of hail follow, and their shared libraries | 256 | 330 | 111.9 | 111.9 |
+| BusyBox | 404 | 1 | 1.1 | 1.1 |
+| toybox | 237 | 1 | 0.5 | 0.5 |
+| brush with the commands of uutils | 85 | 1 | 17.4 | 17.4 |
+| uutils, one program for every command | 107 | 1 | 19.0 | 19.0 |
+| turtle, as `turtlebox` | 106 | 1 | 10.2 | 6.7 |
+| u-root, the commands of `cmds/core` in one program | 114 | 1 | 16.2 | 16.2 |
+| hail, every applet | 283 | 1 | 141.4 | 98.0 |
+| hail, without Perl and Python | 280 | 1 | 61.5 | 42.1 |
+| hail, no applets, the shell alone | 0 | 1 | 19.0 | 12.8 |
+| hail, built with TinyGo | 274 | 1 | 102.2 | 19.7 |
+
+<!-- /measure -->
+
+Every program is built with the default options of its project, and "Without symbols" is its size after `strip`. The first line counts only the commands that the system of the test has. BusyBox is built without `tc`, which does not build on a current Linux. BusyBox, toybox, brush and uutils also need the C library of the system, and only the first line counts it. Neither uutils nor turtle holds a shell.
+
+## Start time
+
+<!-- measure:starts. Made by scripts/measure.sh. Do not edit. -->
+
+The time to run the command `true`, the shortest of 1000 runs, in milliseconds. The processor is Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz. Other programs ran on the host at the same time, so the times are longer than on a quiet host.
+
+| What | Time |
+| --- | ---: |
+| GNU coreutils | 0.7 |
+| BusyBox | 1.0 |
+| toybox | 1.0 |
+| brush with the commands of uutils | 2.5 |
+| uutils, one program for every command | 2.7 |
+| turtle, as `turtlebox` | 2.9 |
+| u-root, the commands of `cmds/core` in one program | 5.2 |
+| hail, every applet | 7.4 |
+| hail, without Perl and Python | 7.2 |
+| hail, built with TinyGo | 2.8 |
+
+<!-- /measure -->
+
+A shell that runs hail does not pay this time, because hail runs most applets in its own process.
 
 ## Files and folders
 
@@ -122,4 +171,6 @@ This table has each command that hail lacks and that two or more of the other pr
 
 ::compare{table="missing"}
 
-A mark says that a project has a command of that name. It does not say that the command has every option. [Applets beside coreutils and BusyBox](/compare/applets/) compares the size and the start time.
+A mark says that a project has a command of that name. It does not say that the command has every option.
+
+BusyBox gives smaller programs, with fewer options than those of GNU. hail and uutils follow the GNU commands, so a script that was written for GNU works the same.

@@ -31,6 +31,9 @@ type category struct {
 	About map[string]string `yaml:"about"`
 	// Note holds what a user of an applet must know, in Markdown.
 	Note map[string]string `yaml:"note"`
+	// More holds sections in Markdown for an applet that needs a longer
+	// text, such as its keys. They stand between "Run it" and "Help".
+	More map[string]string `yaml:"more"`
 }
 
 // readCategories reads applets.yaml.
@@ -78,6 +81,14 @@ func place(applets []applet, list []category) error {
 				continue
 			}
 			applets[i].Note = strings.TrimSpace(text)
+		}
+		for name, text := range c.More {
+			i, ok := index[name]
+			if !ok || applets[i].Category != c.Slug {
+				errs = append(errs, fmt.Errorf("cmd/gen/applets.yaml: the sections of %s are not in its category", name))
+				continue
+			}
+			applets[i].More = strings.TrimSpace(text)
 		}
 	}
 	for _, a := range applets {

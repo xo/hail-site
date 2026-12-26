@@ -2,7 +2,7 @@
 title: hail as bash, sh and rbash
 description: Under the name bash, sh or rbash, hail reads the startup files of bash and acts as that shell.
 sidebar:
-  order: 8
+  order: 7
 ---
 
 hail reads the name that it starts under. Under its own name, it reads `config.yaml` and no bash startup file. Under the names below, it acts as that shell.

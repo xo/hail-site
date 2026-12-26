@@ -12,7 +12,6 @@ Its Markdown twin is `https://hail.xoxo.sh/guides/applets.md` (D12).
 | `src/content/docs/index.md` | the home page        | `cms/collections/00-home.yml`    |
 | `start/`                    | Get started          | `cms/collections/10-start.yml`   |
 | `guides/`                   | Guides               | `cms/collections/20-guides.yml`  |
-| `compare/`                  | Compare              | `cms/collections/30-compare.yml` |
 | `reference/`                | Reference            | none. `cmd/gen` writes it (D7)   |
 | `project/`                  | Project              | `cms/collections/90-project.yml` |
 
@@ -124,7 +123,9 @@ runs the example in hail, with no other program on `PATH`, and writes its output
 into the page. It stops when an applet has no category, so a new applet of hail
 needs a line there. An example under `show` does not run, because it needs the
 network, a terminal or root, or prints something else on each machine. `cmd/gen`
-also writes `src/data/applets.json`, which the menu and `::applets` read.
+also writes `src/data/applets.json`, which the menu and `::applets` read. An
+applet that needs a longer text, such as `nano` with its keys, has it in the same
+file, under `note` and `more`.
 
 `src/data/projects.json` holds the commands of the other projects, for
 `project/comparison`. `commands` are those of a default build, and `optional`

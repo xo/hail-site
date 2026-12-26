@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-hail follows GNU bash 5.3. A script that runs in bash 5.3 gives the same output, the same errors and the same exit status in hail, except where this page or [Limits](/project/limits/) says otherwise.
+hail follows GNU bash 5.3. A script that runs in bash 5.3 gives the same output, the same errors and the same exit status in hail, except where this page or [Compatibility](/project/compatibility/) says otherwise.
 
 ## What is the same
 

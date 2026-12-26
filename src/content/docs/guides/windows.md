@@ -2,7 +2,7 @@
 title: Windows
 description: "hail runs natively on Windows, without MSYS or Cygwin. It finds programs by PATHEXT and runs scripts with a #! line."
 sidebar:
-  order: 9
+  order: 8
 ---
 
 hail runs natively on Windows, without MSYS or Cygwin. Build it with Go, as on any other system. A build of TinyGo for Windows is not supported.

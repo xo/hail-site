@@ -5,7 +5,9 @@
 # a folder with the files of example.go. The page shows the script and its
 # output. show holds the examples that a page shows and nobody runs: they need
 # the network, a terminal, root, or print something else on each machine.
-# about says what an applet does, when its --help does not say it.
+# about says what an applet does, when its --help does not say it. note is a text
+# in Markdown for the top of the page, and more holds whole sections for an applet
+# that needs a longer text.
 - title: Files and folders
   slug: files
   run:
@@ -114,6 +116,31 @@
   note:
     awk: |
       It runs GoAWK and follows GNU Awk. A few answers differ from those of GNU Awk.
+    nano: |
+      It has the keys and the screen of GNU nano, so that a user of nano can work in it without learning new keys. It is a simple editor, and not a full replacement of GNU nano. It holds no code of GNU nano.
+
+      ::cast[nano opens a file, takes a new line, writes the file with Ctrl-O and leaves with Ctrl-X.]{name="nano"}
+
+      `+LINE,COLUMN` moves the cursor before the first screen. `-v` opens a file to read only.
+  more:
+    nano: |
+      ## Keys
+
+      | Keys | What they do |
+      | --- | --- |
+      | Ctrl-O | Write the file |
+      | Ctrl-X | Leave, and ask to save a changed buffer |
+      | Ctrl-K, Ctrl-U, Alt-6 | Cut the line or the marked region, paste, and copy |
+      | Ctrl-^ or Alt-A | Set the mark |
+      | Ctrl-W, Alt-W, Ctrl-\ | Search, search again, and replace |
+      | Alt-U, Alt-E | Undo and redo |
+      | Ctrl-_ | Go to a line and a column |
+      | Ctrl-R | Insert another file |
+      | Ctrl-G | Show the help |
+
+      ## What it keeps
+
+      `nano` reads and writes UTF-8, and keeps a byte that is not UTF-8 as it is. It keeps the line ends of the file, and a file without a newline at its end stays that way.
 - title: Compare and patch
   slug: compare
   run:

@@ -69,7 +69,7 @@ Some applets are large programs, or have a language of their own:
 - [`jq`](/reference/applets/jq/) runs gojq and follows jq 1.8.
 - [`bc`](/reference/applets/bc/) follows GNU bc 1.08.2, and calculates with numbers of any length.
 - [`grep`](/reference/applets/grep/) and [`find`](/reference/applets/find/) follow GNU grep 3.12 and GNU findutils 4.11.0.
-- [`nano`](/reference/applets/nano/) is a small full-screen editor with the keys of GNU nano. Read [hail nano](/guides/nano/).
+- [`nano`](/reference/applets/nano/) is a small full-screen editor with the keys of GNU nano.
 - [`less`](/reference/applets/less/) follows less 710. It never runs a program and never writes a file.
 - [`btop`](/reference/applets/btop/) follows btop 1.4.8, and reads its options and its themes.
 - [`ssh`](/reference/applets/ssh/), [`sshd`](/reference/applets/sshd/), [`scp`](/reference/applets/scp/), [`sftp`](/reference/applets/sftp/), [`ssh-agent`](/reference/applets/ssh-agent/) and [`ssh-keygen`](/reference/applets/ssh-keygen/) follow OpenSSH.
