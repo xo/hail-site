@@ -2,7 +2,7 @@
 title: Run bash scripts
 description: Run a bash script with hail, check it with hail -n, and print it with --pretty-print.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 hail runs a bash script with the output, the errors and the exit status of bash 5.3. To run a script with hail, put hail in its first line, or run it with `hail script.sh`:

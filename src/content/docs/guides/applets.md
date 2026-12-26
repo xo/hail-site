@@ -2,7 +2,7 @@
 title: Applets
 description: How to run, link, install and choose the 284 commands inside hail, such as ls, ssh, tmux and python3.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 An applet is a command that is inside the hail binary, such as `ls`, `tar`, `ssh`, `tmux` or `python3`. hail has 284 of them. [All applets](/reference/applets/) has a page for each one, with an example and its flags.
@@ -24,6 +24,30 @@ hail --applet=wc -l fruits.txt
 ```
 
 `shopt -u applet_fallback` turns off the applets that have no link. The option is off when hail starts as `bash`, `sh` or `rbash`. `config.yaml` can turn it off under `shopt`.
+
+### Use the applets in place of the programs of the system
+
+`shopt -s hailapplets` turns the order around: hail runs the applet, even when `PATH` has a program of the same name. `shopt -u hailapplets` turns it off, which is the default. `type` shows what runs:
+
+```bash
+shopt -s hailapplets
+type ls            # ls is an applet of hail
+/usr/bin/ls        # a path still runs the program of the system
+```
+
+For one script, give the option on the command line. For every interactive shell, put it in `config.yaml`:
+
+```bash
+hail -O hailapplets build.sh
+```
+
+```yaml
+shopt: [hailapplets]
+```
+
+Functions and builtins come before both, as in bash. The option counts for the commands of the shell. A program that starts other programs itself, such as `make`, still finds them on `PATH`. In an interactive shell, the same is true of `xargs`, `env` and `find -exec`. To give your applets to those too, link them in a folder, and put it first in `PATH`.
+
+hail v0.3.1 and older versions do not have this option.
 
 ## Link the applets
 

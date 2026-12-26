@@ -2,7 +2,7 @@
 title: Configuration
 description: An interactive hail reads config.yaml for the prompt, variables, options, aliases, history, colors and key bindings.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 An interactive hail reads `config.yaml` from its configuration directory. A script that hail runs does not read it, so a script behaves the same on every machine.
@@ -64,20 +64,7 @@ hail reads your inputrc file first, and then the lines of `editor.bindings`, as 
 
 ## Jump to a directory with z
 
-`z: true` turns on the builtin `z`, which works as [z.sh](https://github.com/rupa/z) does in bash. `shopt -s hailz` turns it on in a shell, and `shopt -u hailz` turns it off. At each prompt, hail records the working directory in the file `~/.z`. `z foo` then changes to the directory that matches `foo` and that you used most often and most recently:
-
-```bash
-z foo        # go to the best directory that matches foo
-z foo bar    # go to the best directory that matches foo, and then bar
-z -l foo     # list the directories that match foo, with their ranks
-z -e foo     # print the best match, and stay
-z -r foo     # rank by how often you used a directory
-z -t foo     # rank by how recently you used a directory
-z -c foo     # match only below the working directory
-z -x         # remove the working directory from ~/.z
-```
-
-`z` is off by default. It is a builtin, and hail runs no script for it. It reads the variables of z.sh: `_Z_DATA`, `_Z_MAX_SCORE`, `_Z_EXCLUDE_DIRS`, `_Z_OWNER`, `_Z_NO_RESOLVE_SYMLINKS` and `_Z_NO_PROMPT_COMMAND`. `_Z_EXCLUDE_DIRS` is an array, so set it in a script of `source`. `z -l` writes the list to the standard error, as z.sh does. hail and bash with z.sh can share the same `~/.z`.
+`z: true` turns on the builtin `z`, which goes to a directory that you use often. Read [Jump to a directory with z](/guides/z/).
 
 ## The startup files of bash
 

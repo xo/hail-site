@@ -281,3 +281,18 @@ new pages. The page of the applet `nano` holds the guide of hail nano.
 follow each new version of hail. `TestTheComparisonHasTheVersion` in
 `internal/repo` fails while the tables have another version than
 `recordings/hail-version`.
+
+## W23. A page for z: Done
+
+On 2026-12-27 the maintainer did not find `z` on the site. Only a section of
+`guides/configuration` described it. `guides/z` is its page now, with a
+recording. The home page, `guides/interactive-shell`, `guides/configuration` and
+`reference/builtins` lead to it.
+
+`guides/z` and `guides/interactive-shell` give the state directory of hail, which
+D116 of hail holds.
+
+## W24. git in the list of the home page
+
+On 2026-12-27 the maintainer asked to take `git-icdiff` out of the applets that the home
+page shows, and to put `git` there when hail has the applet. The first part is done.

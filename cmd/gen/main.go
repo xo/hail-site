@@ -290,6 +290,8 @@ func (h *hail) builtinsPage(ctx context.Context) (string, error) {
 	b.WriteString(header("Builtins", "Every builtin command of hail, with the text that help prints for it."))
 	fmt.Fprintf(&b, "hail has the %d builtins of bash 5.3. This page holds the text that `help NAME` prints for each, in hail `%s`. "+
 		"The texts of `help` in GNU bash are under the GPL, so hail gives a short text of its own for each builtin.\n\n", len(names), h.version)
+	b.WriteString("hail also has the builtin `z`, which bash does not have. It goes to a directory that you use often, and is off by default. " +
+		"Read [Jump to a directory with z](/guides/z/).\n\n")
 	b.WriteString("| Builtin | What it does |\n| --- | --- |\n")
 	texts := make(map[string]string, len(names))
 	for _, name := range names {

@@ -7,6 +7,8 @@ description: "Every builtin command of hail, with the text that help prints for 
 
 hail has the 61 builtins of bash 5.3. This page holds the text that `help NAME` prints for each, in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`. The texts of `help` in GNU bash are under the GPL, so hail gives a short text of its own for each builtin.
 
+hail also has the builtin `z`, which bash does not have. It goes to a directory that you use often, and is off by default. Read [Jump to a directory with z](/guides/z/).
+
 | Builtin | What it does |
 | --- | --- |
 | [`.`](#dot) | Run the commands of a file in this shell. |

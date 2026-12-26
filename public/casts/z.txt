@@ -1,0 +1,7 @@
+~ $ cd ~/work/website/content
+~/work/website/content $ cd ~/work/server/api
+~/work/server/api $ cd
+~ $ z con
+~/work/website/content $ z work api
+~/work/server/api $ z website
+~/work/website/content $

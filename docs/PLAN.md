@@ -34,12 +34,12 @@ plugins and its rules, and from chromedp's site its Markdown twins and
 
 ## The pages
 
-| Group       | Pages                                                                                                                                  |
-| ----------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Get started | Install, Try it in your browser, First steps, Coming from bash                                                                         |
-| Guides      | The interactive shell, Styles, Configuration, Job control, Run bash scripts, Applets, hail as bash, sh and rbash, Windows, WebAssembly |
-| Reference   | Options, Builtins, Styles, and all applets with a page for each, all generated                                                         |
-| Project     | Comparison, Compatibility, Questions, Edit this site                                                                                   |
+| Group       | Pages                                                                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Get started | Install, Try it in your browser, First steps, Coming from bash                                                                                                     |
+| Guides      | The interactive shell, Styles, Jump to a directory with z, Configuration, Job control, Run bash scripts, Applets, hail as bash, sh and rbash, Windows, WebAssembly |
+| Reference   | Options, Builtins, Styles, and all applets with a page for each, all generated                                                                                     |
+| Project     | Comparison, Compatibility, Questions, Edit this site                                                                                                               |
 
 ## Steps outside the site
 

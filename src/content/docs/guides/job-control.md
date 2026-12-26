@@ -2,7 +2,7 @@
 title: Job control
 description: Ctrl-Z, jobs, fg, bg, disown, wait and kill with job specs in hail, as in bash.
 sidebar:
-  order: 4
+  order: 5
 ---
 
 On Unix, hail has job control, as bash has. Ctrl-Z stops the command that runs. `jobs`, `fg`, `bg`, `disown`, `wait` and `kill` take job specs such as `%1` and `%+`. hail reports a job that ended or stopped before the next prompt.

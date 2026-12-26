@@ -2,7 +2,7 @@
 title: WebAssembly
 description: hail builds for WASI and for the browser, with Go and with TinyGo. Neither build starts a process.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 hail has two WebAssembly builds. The project builds both with Go and with TinyGo, and tests them on each change.

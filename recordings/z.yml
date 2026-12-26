@@ -1,0 +1,30 @@
+# The page guides/z. The setup makes folders, and the steps use some of them,
+# so that z records them. Then z jumps to a folder by a part of its name. The
+# file sources title.sh of the recorder, which sets the title of the window (see
+# docs/RECORDING.md).
+title: z jumps to a directory
+size: 100x18
+files:
+  .config/hail/config.yaml: |
+    prompt: '\w \$ '
+    z: true
+    source: [title.sh]
+setup:
+  - mkdir -p ~/work/website/content ~/work/server/api ~/notes
+steps:
+  - type: cd ~/work/website/content
+  - wait: "$ "
+  - type: cd ~/work/server/api
+  - wait: "$ "
+  - type: cd
+  - wait: "$ "
+  - sleep: 600ms
+  - type: z con
+  - wait: "$ "
+  - sleep: 900ms
+  - type: z work api
+  - wait: "$ "
+  - sleep: 900ms
+  - type: z website
+  - wait: "$ "
+  - sleep: 2s
