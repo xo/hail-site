@@ -57,14 +57,32 @@ An applet takes the flags of the command that it follows, such as GNU coreutils,
 
 In an interactive shell, each applet runs in a copy of hail by default, so a fault in an applet does not end the shell, and Ctrl-Z stops it as it stops a program. In a script, most applets run in the process of the shell. `shopt applet_process` changes this. Perl, Python and tmux always run in a copy of hail.
 
-## Perl, Python and tmux
+## The larger applets
 
-- `python3` and `python` run CPython 3.14.6, and `perl` runs Perl 5.44.0. Both are compiled to pure Go, with their standard libraries.
-- `tmux` is a port of tmux to pure Go. Its server is one more copy of hail, and goes on when the shell ends. After an update of hail, `tmux kill-server` ends the old one.
-- `awk` runs GoAWK and follows GNU Awk. `jq` runs gojq and follows jq 1.8.
-- `nano` is a small full-screen editor. Read [hail nano](/guides/nano/).
+Some applets are large programs, or have a language of their own:
 
-A build by TinyGo and the build for a browser do not have Perl, Python and tmux. A build for a 32-bit processor does not have Perl.
+- [`python3`](/reference/applets/python3/) runs CPython 3.14.6, compiled to pure Go, with its standard library. `python` is the same applet.
+- [`perl`](/reference/applets/perl/) runs Perl 5.44.0, compiled to pure Go, with its standard library.
+- [`tmux`](/reference/applets/tmux/) is a port of tmux to pure Go. Its server is one more copy of hail, and goes on when the shell ends. After an update of hail, `tmux kill-server` ends the old one.
+- [`sed`](/reference/applets/sed/) follows GNU sed 4.10. Its engine is a copy of Go.Sed that hail keeps and changes.
+- [`awk`](/reference/applets/awk/) runs GoAWK and follows GNU Awk.
+- [`jq`](/reference/applets/jq/) runs gojq and follows jq 1.8.
+- [`bc`](/reference/applets/bc/) follows GNU bc 1.08.2, and calculates with numbers of any length.
+- [`grep`](/reference/applets/grep/) and [`find`](/reference/applets/find/) follow GNU grep 3.12 and GNU findutils 4.11.0.
+- [`nano`](/reference/applets/nano/) is a small full-screen editor with the keys of GNU nano. Read [hail nano](/guides/nano/).
+- [`less`](/reference/applets/less/) follows less 710. It never runs a program and never writes a file.
+- [`btop`](/reference/applets/btop/) follows btop 1.4.8, and reads its options and its themes.
+- [`ssh`](/reference/applets/ssh/), [`sshd`](/reference/applets/sshd/), [`scp`](/reference/applets/scp/), [`sftp`](/reference/applets/sftp/), [`ssh-agent`](/reference/applets/ssh-agent/) and [`ssh-keygen`](/reference/applets/ssh-keygen/) follow OpenSSH.
+- [`curl`](/reference/applets/curl/) and [`wget`](/reference/applets/wget/) send requests over HTTP and HTTPS, with the flags that scripts use most.
+- [`tar`](/reference/applets/tar/), [`zip`](/reference/applets/zip/) with [`unzip`](/reference/applets/unzip/), [`7z`](/reference/applets/7z/) and [`rar`](/reference/applets/rar/) make and extract archives that GNU tar, Info-ZIP, 7-Zip and RAR read.
+- [`dig`](/reference/applets/dig/), [`drill`](/reference/applets/drill/) and [`nslookup`](/reference/applets/nslookup/) ask DNS servers, and [`mtr`](/reference/applets/mtr/) shows the way to a host.
+- [`nmap`](/reference/applets/nmap/) is a port scanner of hail with the option names of Nmap. It is not Nmap.
+
+Some builds leave applets out:
+
+- A build by TinyGo has no Perl, Python, `tmux`, `curl`, `wget`, `dig`, `drill` or `nslookup`.
+- The build for a browser has no Perl, Python, `tmux`, `btop`, `dig`, `drill`, `nslookup`, `mtr` or `nmap`, and none of the applets of SSH.
+- A build for a 32-bit processor has no Perl.
 
 ## Choose the applets of a build
 

@@ -75,7 +75,7 @@ On Linux, you can build hail with [TinyGo](https://tinygo.org). Give TinyGo the 
 tinygo build -tags noasm -stack-size=8MB .
 ```
 
-Such a build has no Perl, no Python and no tmux. TinyGo on the other systems is not supported. Use Go there.
+Such a build has no Perl, Python, tmux, `curl`, `wget`, `dig`, `drill` or `nslookup`. TinyGo on the other systems is not supported. Use Go there.
 ::::
 :::
 
