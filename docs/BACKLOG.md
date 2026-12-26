@@ -249,3 +249,11 @@ hides the cursor of the browser there, as hail does in its own page.
 `TestTerminal` checks it in Chrome. The player of the recordings already took the
 attribute away. The same style removed the cursor in Firefox on macOS on
 `usql.app`, on 2026-12-26.
+
+## W20. A click on Pause was lost while a recording played: Done
+
+The player made the icon of its button new for each frame. A browser sends no
+click when the icon under the mouse goes away between the press and the
+release, so Pause often did nothing while text was typed. The player now makes
+the icon new only when its state changes. `TestRecordings` makes sure that the
+icon stays.

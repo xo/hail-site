@@ -211,6 +211,14 @@ func (p *tab) checkPlay(i int, name, poster string) {
 	if p.screen(i) == poster {
 		p.t.Errorf("%s: the screen does not change when it plays:\n%s", name, poster)
 	}
+	// The icon of the button must stay while the recording plays, or a click
+	// whose press and release have a frame between them is lost.
+	icon := fmt.Sprintf(`document.querySelectorAll("figure.hail-cast")[%d].querySelector(".hail-cast__toggle svg")`, i)
+	if _, err := chromedp.Run(p.ctx, chromedp.Evaluate[string](icon+`.dataset.kept = "yes"`)); err != nil {
+		p.t.Fatal(err)
+	}
+	p.waitFor(name+" plays on with the same icon", 10*time.Second, fmt.Sprintf(
+		`hailCasts.players[%d].time > 1.5 && %s.dataset.kept === "yes"`, i, icon))
 	p.waitFor(name+" ends", time.Duration(duration+30)*time.Second,
 		fmt.Sprintf(`hailCasts.players[%d].state === "ended"`, i))
 	if got := p.screen(i); got != poster {

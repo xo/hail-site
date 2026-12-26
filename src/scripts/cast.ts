@@ -578,17 +578,20 @@ class Player {
   private setState(state: State): void {
     this.state = state;
     this.figure.dataset.state = state;
-    this.update();
-  }
-
-  // update shows the state, the position and the time in the controls.
-  private update(): void {
+    // Only a new state changes the button. update runs for each frame, and a
+    // browser sends no click when the icon under the mouse goes away between
+    // the press and the release.
     if (this.toggleButton !== undefined) {
-      const playing = this.state === "playing";
+      const playing = state === "playing";
       this.toggleButton.replaceChildren(icon(playing ? "pause" : "play"));
       this.toggleButton.setAttribute("aria-label", playing ? "Pause" : "Play");
       this.toggleButton.title = playing ? "Pause" : "Play";
     }
+    this.update();
+  }
+
+  // update shows the position and the time in the controls.
+  private update(): void {
     if (this.progress !== undefined) {
       this.progress.max = String(this.cast.duration);
       this.progress.value = String(this.time);
