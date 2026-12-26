@@ -240,3 +240,12 @@ made again (W8). The home page, `guides/applets` and `project/status` count
 212 applets. `guides/applets` shows how to make the full build, and
 `start/install` and `project/status` name the release. The command of the
 full build ran in a copy of v0.2.0, and its `python3`, `perl` and `jq` ran.
+
+## W19. Hide the cursor of the browser in the live terminal: Done
+
+ghostty-web 0.4.0 makes the element of the terminal editable, so Firefox drew a
+second cursor at the top left of the live terminal of `start/try`. The style now
+hides the cursor of the browser there, as hail does in its own page.
+`TestTerminal` checks it in Chrome. The player of the recordings already took the
+attribute away. The same style removed the cursor in Firefox on macOS on
+`usql.app`, on 2026-12-26.

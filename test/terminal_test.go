@@ -70,6 +70,13 @@ func TestTerminal(t *testing.T) {
 	// hail takes a few more.
 	p.waitFor("hail starts", 2*time.Minute, `window.hailTerminal.state === "running"`)
 	p.waitForScreen("the prompt", "$")
+	// ghostty-web makes the element editable, and a browser then draws a
+	// cursor of its own in it, unless the style hides that one (W19).
+	caret, err := chromedp.Run(p.ctx, chromedp.Evaluate[string](
+		`(e => e.contentEditable + " " + getComputedStyle(e).caretColor)(document.querySelector(".hail-terminal__screen"))`))
+	if want := "true rgba(0, 0, 0, 0)"; err != nil || caret != want {
+		t.Errorf("the element of the terminal: %q, %v, want %q", caret, err, want)
+	}
 
 	// Each command prints a line that its own text does not hold, so that
 	// the echo of the typed line does not satisfy the wait.

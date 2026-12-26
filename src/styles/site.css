@@ -644,13 +644,16 @@ hail-tabs .tablist-wrapper ~ [role="tabpanel"] {
 
 /* The live terminal of the page start/try (D14). src/scripts/terminal.ts
    draws hail in .hail-terminal__screen after the reader presses the button.
-   The terminal has the colors of onedark in both themes of the site. */
+   The terminal has the colors of onedark in both themes of the site.
+   ghostty-web makes the element editable, and Firefox then draws a cursor of
+   its own in it, which caret-color hides. */
 .hail-terminal {
   margin-block: 1.5rem;
 }
 
 .hail-terminal__screen {
   height: 28rem;
+  caret-color: transparent;
   padding: 0.5rem;
   background: #282c34;
   border-radius: 0.5rem;
