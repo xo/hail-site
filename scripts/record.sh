@@ -13,8 +13,8 @@
 #    fetches the source of Ghostty. It goes to
 #    $XDG_CACHE_HOME/hail-site/libghostty, or ~/.cache/hail-site/libghostty,
 #    in a folder for the version of go.mitchellh.com/libghostty in go.mod.
-# 2. It installs the hail of recordings/hail-version, with every applet (the
-#    build tag applets), into $XDG_CACHE_HOME/hail-site/hail/<version>/, once,
+# 2. It installs the hail of recordings/hail-version, with every applet,
+#    into $XDG_CACHE_HOME/hail-site/hail/<version>/, once,
 #    and puts it first on the PATH. So every recording shows that hail, and
 #    no other hail of the machine.
 # 3. It runs the recorder with the build tag ghostty, inside the limits of
@@ -50,7 +50,7 @@ bin=$cache_root/hail/$hail_version
 if [ ! -x "$bin/hail" ]; then
   echo "installing hail $hail_version in $bin"
   mkdir -p "$bin"
-  GOBIN=$bin CGO_ENABLED=0 go install -tags applets "github.com/xo/hail@$hail_version"
+  GOBIN=$bin CGO_ENABLED=0 go install "github.com/xo/hail@$hail_version"
 fi
 
 export PKG_CONFIG_PATH=$out/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}

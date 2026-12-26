@@ -16,7 +16,9 @@ that are open for the maintainers. The work items are in
   ghostty-web (D8). Its text is in the page (D13).
 - The pages load nothing from another host (D6).
 - The reference pages are generated from hail (D7).
-- The site documents one version of hail, the release v0.1.0 (D11).
+- The site documents one version of hail, a release (D11).
+- hail is a finished program that people use. The pages say what it does, and
+  not what the project plans. The maintainer asked for this on 2026-12-26.
 - Each page has a Markdown twin, and the site has `llms.txt` and
   `llms-full.txt` (D12).
 - The page `start/try` runs the browser build of hail with its applets
@@ -37,8 +39,8 @@ plugins and its rules, and from chromedp's site its Markdown twins and
 | Get started | Install, Try it in your browser, First steps, Coming from bash                                                                                    |
 | Guides      | The interactive shell, Styles, Configuration, Job control, Run bash scripts, Applets, hail nano, hail as bash, sh and rbash, Windows, WebAssembly |
 | Compare     | Compatibility with bash, Applets beside coreutils and BusyBox                                                                                     |
-| Reference   | Options, Builtins, Styles, Applets, and a page for each applet, all generated                                                                     |
-| Project     | Status, Questions, Edit this site                                                                                                                 |
+| Reference   | Options, Builtins, Styles, and all applets with a page for each, all generated                                                                    |
+| Project     | Comparison, Limits, Questions, Edit this site                                                                                                     |
 
 ## Steps outside the site
 

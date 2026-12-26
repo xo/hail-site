@@ -674,3 +674,100 @@ hail-tabs .tablist-wrapper ~ [role="tabpanel"] {
   font-size: var(--sl-text-sm);
   color: var(--sl-color-gray-3);
 }
+
+/* The grid of the applets, from the directive ::applets. src/lib/applets.mjs
+   writes it. */
+.hail-applets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hail-applets a {
+  display: block;
+  height: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  color: var(--sl-color-white);
+  text-decoration: none;
+}
+
+.hail-applets a:hover {
+  border-color: var(--sl-color-accent);
+}
+
+.hail-applets strong {
+  display: block;
+  font-family: var(--sl-font-mono);
+  font-size: var(--sl-text-sm);
+}
+
+.hail-applets span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-height: 1.4;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+}
+
+/* The tables of the comparison. src/lib/compare.mjs writes those of the
+   directive ::compare. */
+.hail-compare {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.hail-compare table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: var(--sl-text-sm);
+}
+
+.hail-compare th,
+.hail-compare td {
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+  text-align: center;
+}
+
+.hail-compare th:first-child,
+.hail-compare td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--sl-color-bg);
+  text-align: start;
+}
+
+.hail-compare a {
+  color: var(--sl-color-text-accent);
+}
+
+.hail-compare tbody th {
+  font-weight: 400;
+}
+
+.hail-compare [data-mark="yes"] {
+  font-weight: 700;
+  color: var(--sl-color-text-accent);
+}
+
+.hail-compare [data-mark="no"] {
+  color: var(--sl-color-gray-4);
+}
+
+/* A table in Markdown with a column for each project of the comparison. */
+.sl-markdown-content table:has(th:nth-child(9)) {
+  font-size: var(--sl-text-sm);
+}
+
+.sl-markdown-content table:has(th:nth-child(9)) :is(th, td) {
+  padding: 0.3rem 0.5rem;
+}

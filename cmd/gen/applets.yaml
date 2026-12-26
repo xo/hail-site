@@ -1,0 +1,433 @@
+# The categories of the applets, and an example for each applet. cmd/gen reads
+# this file, and stops when an applet of hail is in no category or in two.
+#
+# run holds the examples that cmd/gen runs in hail, with no program on PATH, in
+# a folder with the files of example.go. The page shows the script and its
+# output. show holds the examples that a page shows and nobody runs: they need
+# the network, a terminal, root, or print something else on each machine.
+# about says what an applet does, when its --help does not say it.
+- title: Files and folders
+  slug: files
+  run:
+    ls: ls -F
+    dir: dir
+    vdir: vdir -go --time-style=long-iso fruits.txt
+    cp: cp fruits.txt copy.txt && ls copy.txt
+    mv: mv fruits.txt food.txt && ls *.txt
+    rm: rm -v fruits.txt
+    mkdir: mkdir -pv a/b
+    rmdir: mkdir empty && rmdir -v empty
+    ln: ln -s fruits.txt link.txt && readlink link.txt
+    link: link fruits.txt other.txt && cat other.txt
+    unlink: unlink fruits.txt && ls *.txt
+    readlink: ln -s fruits.txt link && readlink link
+    realpath: realpath /usr/../etc
+    basename: basename /usr/share/doc/notes.txt .txt
+    dirname: dirname /usr/share/doc/notes.txt
+    touch: touch -d 2026-01-02 new.txt && date -r new.txt +%F
+    mktemp: mktemp -u report-XXXX | wc -c
+    stat: stat -c '%n %s bytes, mode %a' fruits.txt
+    truncate: truncate -s 1K zeros.bin && stat -c %s zeros.bin
+    find: find . -name '*.txt' | sort
+    tree: tree src
+    du: du -b --apparent-size fruits.txt
+    install: install -D -m 755 fruits.txt out/bin/fruits && find out -type f
+    split: split -n 2 fruits.txt part- && ls part-*
+    csplit: csplit -s fruits.txt 3 && cat xx01
+    file: file fruits.txt data.json
+    pathchk: pathchk -p 'a name with spaces'
+    rename: rename .txt .md notes.txt && ls *.md
+    chmod: chmod u=rwx,go= fruits.txt && stat -c %a fruits.txt
+    dircolors: dircolors -b | head -c 22
+    run-parts: mkdir jobs && printf '#!/bin/sh\necho done\n' > jobs/one && chmod +x jobs/one && run-parts --test jobs
+    fallocate: fallocate -l 1M space.bin && stat -c %s space.bin
+    mkfifo: mkfifo pipe && stat -c %F pipe
+  show:
+    chown: sudo hail --applet=chown root:root fruits.txt
+    chgrp: chgrp staff fruits.txt
+    mknod: sudo hail --applet=mknod null c 1 3
+    shred: shred -u secret.txt
+    dd: dd if=/dev/zero of=disk.img bs=1M count=64 status=progress
+    df: df -h /
+    chattr: sudo hail --applet=chattr +i notes.txt
+    lsattr: lsattr notes.txt
+    getfattr: getfattr -d notes.txt
+    setfattr: setfattr -n user.author -v me notes.txt
+    sync: sync
+    mountpoint: mountpoint /proc
+    which: which -a python3
+  about:
+    chattr: change the attributes of a file on a Linux file system
+    lsattr: list the attributes of a file on a Linux file system
+    tree: draw a folder and what is in it as a tree
+- title: Text
+  slug: text
+  run:
+    cat: cat -n fruits.txt
+    tac: tac fruits.txt
+    head: head -n 2 fruits.txt
+    tail: tail -n 2 fruits.txt
+    sort: sort -u fruits.txt
+    uniq: sort fruits.txt | uniq -c
+    wc: wc -l fruits.txt
+    cut: cut -d, -f1 data.csv
+    paste: paste -sd, fruits.txt
+    join: join -t, data.csv data.csv | head -n 1
+    comm: comm -12 <(sort old.txt) <(sort new.txt)
+    tr: tr a-z A-Z < fruits.txt
+    nl: nl fruits.txt
+    fold: echo 'one two three four' | fold -s -w 9
+    fmt: echo 'one two three four five' | fmt -w 14
+    pr: pr -t -2 -l 2 fruits.txt
+    expand: printf 'a\tb\n' | expand -t 4
+    unexpand: echo '        a' | unexpand | od -c
+    column: column -t -s, data.csv
+    colrm: colrm 3 < fruits.txt
+    rev: rev fruits.txt
+    tsort: printf 'shirt tie\ntie jacket\n' | tsort
+    ptx: echo 'pure Go' | ptx -w 30
+    shuf: shuf -i 1-1
+    numfmt: numfmt --to=iec 1048576
+    look: look ban fruits.txt
+    grep: grep -n an fruits.txt
+    egrep: egrep '^(a|c)' fruits.txt
+    fgrep: echo 'a.b' | fgrep '.'
+    sed: sed 's/an/AN/g' fruits.txt
+    awk: awk -F, '{ sum += $2 } END { print sum }' data.csv
+    envsubst: NAME=hail envsubst <<< 'Hello, $NAME'
+    dos2unix: printf 'one\r\n' | dos2unix | od -c
+    unix2dos: printf 'one\n' | unix2dos | od -c
+    tee: echo hi | tee copy.txt && cat copy.txt
+    sponge: sort fruits.txt | sponge fruits.txt && head -n 1 fruits.txt
+    ts: echo start | ts 'log:'
+    strings: printf '\001\002hello\003' | strings
+  show:
+    less: less -R build.log
+    more: more build.log
+    nano: nano +10,4 notes.txt
+  about:
+    nano: edit a file on the whole screen, with the keys of GNU nano
+    egrep: print the lines that match an extended regular expression
+    fgrep: print the lines that hold a fixed string
+    dos2unix: turn the line ends of Windows into those of Unix
+    unix2dos: turn the line ends of Unix into those of Windows
+  note:
+    awk: |
+      It runs GoAWK and follows GNU Awk. A few answers differ from those of GNU Awk.
+- title: Compare and patch
+  slug: compare
+  run:
+    diff: diff -u --label old --label new old.txt new.txt
+    cmp: cmp old.txt new.txt
+    patch: diff -u old.txt new.txt > change.diff; patch old.txt change.diff && cmp old.txt new.txt && echo same
+    sdiff: sdiff -w 30 old.txt new.txt
+    icdiff: icdiff --cols=40 --no-headers old.txt new.txt | sed 's/\x1b\[[0-9;]*m//g'
+  show:
+    git-icdiff: git icdiff HEAD~1
+  about:
+    icdiff: compare two files side by side, in color
+    git-icdiff: show the changes of git with icdiff
+- title: Languages and data
+  slug: languages
+  run:
+    python3: python3 -c 'print(sum(range(10)))'
+    python: python -c 'import sys; print(sys.version_info[:2])'
+    perl: perl -ne 'print if /an/' fruits.txt
+    bc: echo 'scale=5; 22/7' | bc
+    jq: jq -r '.fruits[].name' data.json
+    expr: expr 6 '*' 7
+    factor: factor 1001
+    seq: seq -s ' ' 1 5
+    uuidgen: uuidgen --sha1 --namespace @dns --name hail.xoxo.sh
+    cal: cal 12 2026
+    date: date -u -d '2026-12-26 +10 days' +%A
+  about:
+    python: run a program in Python 3.14, as CPython compiled to pure Go
+    python3: run a program in Python 3.14, as CPython compiled to pure Go
+    perl: run a program in Perl 5.44, compiled to pure Go
+  note:
+    perl: |
+      It is Perl 5.44.0, compiled to pure Go, with its standard library. A build for a 32-bit processor does not have it.
+    python3: |
+      It is CPython 3.14.6, compiled to pure Go, with its standard library. `python` is the same applet under another name.
+    python: |
+      It is CPython 3.14.6, compiled to pure Go, with its standard library. `python3` is the same applet under another name.
+    jq: |
+      It runs gojq, and follows the flags, the messages and the exit statuses of jq 1.8.
+- title: Archives and compression
+  slug: archives
+  run:
+    tar: tar -czf src.tar.gz src && tar -tzf src.tar.gz
+    cpio: find src -type f | sort | cpio -o --quiet | cpio -t --quiet
+    ar: ar rc lib.a fruits.txt && ar t lib.a
+    zip: zip -qr src.zip src && unzip -Z1 src.zip
+    unzip: zip -q f.zip fruits.txt && unzip -p f.zip | head -n 1
+    funzip: zip -q f.zip fruits.txt && funzip < f.zip | head -n 1
+    zipinfo: zip -q f.zip fruits.txt && zipinfo -1 f.zip
+    7z: 7z a -bso0 -bsp0 f.7z fruits.txt && 7z e -so f.7z | head -n 1
+    rar: rar a -inul f.rar fruits.txt && unrar p -inul f.rar | head -n 1
+    unrar: rar a -inul f.rar fruits.txt && unrar lb f.rar
+    gzip: gzip -k fruits.txt && gzip -dc fruits.txt.gz | head -n 1
+    gunzip: gzip fruits.txt && gunzip fruits.txt.gz && ls fruits*
+    zcat: gzip fruits.txt && zcat fruits.txt.gz | head -n 1
+    gzcat: gzip fruits.txt && gzcat fruits.txt.gz | head -n 1
+    zgrep: gzip fruits.txt && zgrep cherry fruits.txt.gz
+    zegrep: gzip fruits.txt && zegrep '^(a|c)' fruits.txt.gz
+    zfgrep: gzip fruits.txt && zfgrep cherry fruits.txt.gz
+    zcmp: gzip -k fruits.txt && zcmp fruits.txt.gz fruits.txt && echo same
+    zdiff: gzip old.txt new.txt && zdiff old.txt.gz new.txt.gz
+    zforce: gzip -c fruits.txt > packed && zforce packed && ls packed*
+    znew: compress fruits.txt && znew fruits.txt.Z && ls fruits*
+    compress: compress fruits.txt && ls fruits*
+    uncompress: compress fruits.txt && uncompress fruits.txt.Z && ls fruits*
+    bzip2: bzip2 -k fruits.txt && bzip2 -dc fruits.txt.bz2 | head -n 1
+    bunzip2: bzip2 fruits.txt && bunzip2 fruits.txt.bz2 && ls fruits*
+    bzcat: bzip2 fruits.txt && bzcat fruits.txt.bz2 | head -n 1
+    bzgrep: bzip2 fruits.txt && bzgrep cherry fruits.txt.bz2
+    bzcmp: bzip2 -k fruits.txt && bzcmp fruits.txt.bz2 fruits.txt && echo same
+    bzdiff: bzip2 old.txt new.txt && bzdiff old.txt.bz2 new.txt.bz2
+    xz: xz -k fruits.txt && xz -dc fruits.txt.xz | head -n 1
+    unxz: xz fruits.txt && unxz fruits.txt.xz && ls fruits*
+    xzcat: xz fruits.txt && xzcat fruits.txt.xz | head -n 1
+    xzgrep: xz fruits.txt && xzgrep cherry fruits.txt.xz
+    xzegrep: xz fruits.txt && xzegrep '^(a|c)' fruits.txt.xz
+    xzfgrep: xz fruits.txt && xzfgrep cherry fruits.txt.xz
+    xzcmp: xz -k fruits.txt && xzcmp fruits.txt.xz fruits.txt && echo same
+    xzdiff: xz old.txt new.txt && xzdiff old.txt.xz new.txt.xz
+    lzma: lzma fruits.txt && ls fruits*
+    unlzma: lzma fruits.txt && unlzma fruits.txt.lzma && ls fruits*
+    lzcat: lzma fruits.txt && lzcat fruits.txt.lzma | head -n 1
+    lzip: lzip -k fruits.txt && lzip -dc fruits.txt.lz | head -n 1
+    zstd: zstd -q fruits.txt && zstd -dc fruits.txt.zst | head -n 1
+    unzstd: zstd -q --rm fruits.txt && unzstd -q fruits.txt.zst && ls fruits*
+    zstdcat: zstd -q fruits.txt && zstdcat fruits.txt.zst | head -n 1
+    lz4: lz4 -q fruits.txt fruits.lz4 && lz4 -dc fruits.lz4 | head -n 1
+    unlz4: lz4 -q fruits.txt f.lz4 && unlz4 -q f.lz4 out.txt && head -n 1 out.txt
+    lz4cat: lz4 -q fruits.txt f.lz4 && lz4cat f.lz4 | head -n 1
+    brotli: brotli -k fruits.txt && brotli -dc fruits.txt.br | head -n 1
+  show:
+    zless: zless build.log.gz
+    zmore: zmore build.log.gz
+    bzless: bzless build.log.bz2
+    bzmore: bzmore build.log.bz2
+    xzless: xzless build.log.xz
+    xzmore: xzmore build.log.xz
+  about:
+    brotli: compress or decompress files in the format of Brotli
+    compress: compress files in the format .Z
+    uncompress: decompress files in the format .Z
+    lzip: compress or decompress files in the format of lzip
+    rar: make a RAR archive, or change one
+    unrar: list or unpack a RAR archive
+    zegrep: search compressed files for an extended regular expression
+    zfgrep: search compressed files for a fixed string
+  note:
+    rar: |
+      It packs and unpacks with `compress/rar` of [xo/magic](https://github.com/xo/magic). The bytes of an archive can differ from those that RARLAB writes, and each program reads the archives of the other.
+- title: Checksums and encodings
+  slug: checksums
+  run:
+    md5sum: md5sum fruits.txt
+    sha1sum: sha1sum fruits.txt
+    sha224sum: sha224sum fruits.txt
+    sha256sum: sha256sum fruits.txt > SHA256SUMS && sha256sum -c SHA256SUMS
+    sha384sum: sha384sum fruits.txt | cut -c1-32
+    sha512sum: sha512sum fruits.txt | cut -c1-32
+    shasum: shasum -a 256 fruits.txt
+    b2sum: b2sum -l 128 fruits.txt
+    cksum: cksum -a sha256 fruits.txt
+    sum: sum fruits.txt
+    base64: echo hail | base64
+    base32: echo hail | base32
+    basenc: echo hail | basenc --base16
+    od: echo hail | od -An -tx1
+    hexdump: echo hail | hexdump -C
+    hd: echo hail | hd
+    xxd: echo hail | xxd
+    uuencode: uuencode fruits.txt fruits.txt | head -n 1
+    uudecode: uuencode fruits.txt copy.txt | uudecode && head -n 1 copy.txt
+- title: Network
+  slug: network
+  show:
+    curl: curl -fsSL https://hail.xoxo.sh/llms.txt
+    wget: wget -qO- https://hail.xoxo.sh/llms.txt
+    ssh: ssh user@example.com uptime
+    sshd: 'sshd -D -p 2222 -h "$PWD/host_key"'
+    ssh-keygen: ssh-keygen -t ed25519 -f ./id_ed25519
+    ssh-agent: eval "$(ssh-agent -s)"
+    ssh-add: ssh-add ~/.ssh/id_ed25519
+    scp: scp notes.txt user@example.com:/tmp/
+    sftp: sftp user@example.com
+    sftp-server: "echo 'Subsystem sftp /usr/bin/sftp-server' >> sshd_config"
+    dig: dig +short example.com MX
+    drill: drill example.com
+    nslookup: nslookup example.com
+    whois: whois example.com
+    ping: ping -c 3 example.com
+    ping6: ping6 -c 3 example.com
+    mtr: mtr --report example.com
+    nmap: nmap -p 22,80,443 localhost
+    nc: nc -zv localhost 22
+    netcat: netcat -l 8080
+    ip: ip address show
+    ipaddr: ipaddr show lo
+    iplink: iplink show
+    ipneigh: ipneigh show
+    iproute: iproute show
+    iprule: iprule show
+    ss: ss -tlnp
+    netstat: netstat -tln
+    hostname: hostname
+    dnsdomainname: dnsdomainname
+  about:
+    dig: ask a DNS server, and print its whole answer
+    drill: ask a DNS server, and follow DNSSEC
+    nslookup: look up a name or an address in the DNS
+    ip: show the addresses, links, routes and neighbors of the network
+    ipaddr: show the addresses of the network, as ip address
+    iplink: show the network interfaces, as ip link
+    ipneigh: show the neighbors on the network, as ip neighbor
+    iproute: show the routes, as ip route
+    iprule: show the rules of the routes, as ip rule
+    nc: open or accept a connection of TCP or UDP, and copy data over it
+    netcat: open or accept a connection of TCP or UDP, and copy data over it
+    netstat: show the connections and the listening sockets
+    nmap: scan hosts for open ports
+    ss: show the sockets of the system
+    scp: copy files between hosts over SSH
+    sftp: move files between hosts over SSH, at a prompt
+    sftp-server: serve files to sftp and scp, for sshd
+    ssh: open a shell or run a command on another host
+    ssh-add: give a key to ssh-agent
+    ssh-agent: hold the private keys of a login
+    ssh-keygen: make and change the keys of SSH
+    sshd: accept logins over SSH
+  note:
+    nmap: |
+      It takes options of Nmap by the same names, and writes the same forms of output, because scripts read them. It scans with connections of TCP, as the option `-sT` of Nmap does. Each other option of Nmap fails with a message that gives the reason. Scan only hosts that you have the permission to scan.
+    ssh: |
+      It reads `ssh_config` and `known_hosts`, uses the agent, and does forwardings and jumps.
+    sshd: |
+      It serves one user, the user that runs it. Only a key of `authorized_keys` lets the user in. It refuses a request for a terminal, so use `ssh -T HOST` or `ssh HOST COMMAND`. It does not run on Windows.
+    curl: |
+      It has the flags that scripts use most, over HTTP and HTTPS. In a browser it uses the fetch of the browser.
+    wget: |
+      It has the flags that scripts and Dockerfiles use, over HTTP and HTTPS. In a browser it uses the fetch of the browser.
+- title: Processes
+  slug: processes
+  run:
+    sleep: sleep 0.1 && echo awake
+    timeout: timeout 0.2 hail -c 'while :; do :; done'; echo "status $?"
+    xargs: printf '%s\n' a b c | xargs -n 2 echo
+    env: env -i A=1 env
+    printenv: LANG=C printenv LANG
+    getopt: getopt -o ab:c -- -b value -a file
+    flock: flock run.lock echo locked
+    setsid: setsid -w hail -c 'echo hi'
+  show:
+    btop: btop
+    top: top -b -n 1
+    ps: ps aux
+    pstree: pstree -p
+    pgrep: pgrep -l ssh
+    pkill: pkill -HUP nginx
+    pidof: pidof sshd
+    kill: kill -TERM 1234
+    killall: killall -v sleep
+    fuser: fuser -v 8080/tcp
+    pmap: pmap -x $$
+    pwdx: pwdx $$
+    nice: nice -n 10 make
+    renice: renice -n 10 -p 1234
+    ionice: ionice -c 3 make
+    chrt: chrt -p $$
+    taskset: taskset -c 0,1 make
+    nohup: nohup make &
+    time: time -p make
+    watch: watch -n 1 df -h
+    w: w
+    unshare: unshare --map-root-user whoami
+    chroot: sudo hail --applet=chroot /srv/debian /bin/sh
+    setpriv: setpriv --no-new-privs make
+    setarch: setarch x86_64 -R ./program
+    linux32: linux32 uname -m
+    linux64: linux64 uname -m
+    ipcs: ipcs -m
+    ipcrm: ipcrm -m 65538
+  about:
+    fuser: find the processes that use a file or a port
+  note:
+    btop: |
+      It follows btop 1.4.8, and reads its options and its themes from `~/.config/btop`. It shows the processors, the memory, the disks, the network and the processes. It does not show GPUs.
+- title: System
+  slug: system
+  show:
+    uname: uname -a
+    arch: arch
+    nproc: nproc
+    uptime: uptime
+    free: free -h
+    vmstat: vmstat 1 5
+    iostat: iostat -x 1 3
+    mpstat: mpstat -P ALL 1 3
+    lscpu: lscpu
+    lsblk: lsblk -f
+    lsmod: lsmod
+    sysctl: sysctl kernel.ostype
+    dmesg: dmesg --level=err,warn
+    logger: logger -t backup 'the backup ended'
+    hostid: hostid
+    cygpath: cygpath -w /c/Users
+  about:
+    cygpath: convert a path between the form of Windows and the form of the shell
+    iostat: show the load of the processors and the disks
+    mpstat: show the load of each processor
+- title: Users
+  slug: users
+  show:
+    id: id
+    whoami: whoami
+    logname: logname
+    groups: groups
+    users: users
+    who: who
+    pinky: pinky -s
+    last: last -n 5
+    lastb: sudo hail --applet=lastb -n 5
+    mesg: mesg n
+    nologin: sudo usermod -s /usr/sbin/nologin guest
+- title: Terminal
+  slug: terminal
+  show:
+    tmux: tmux new-session -s work
+    clear: clear
+    reset: reset
+    stty: stty -echo
+    tty: tty
+  about:
+    tmux: keep shells running in windows and panes that you can leave and join again
+  note:
+    tmux: |
+      It is a port of tmux to pure Go, with the commands, the keys, the options and the files of tmux.
+
+      The first `tmux` starts a server, which is one more copy of hail. The server goes on when the shell or the terminal ends, and `tmux attach` connects to it again. After an update of hail, `tmux kill-server` ends the old server.
+
+      A new pane opens the shell that `SHELL` names. To open hail in each pane, give tmux the path of hail:
+
+      ```bash
+      tmux set-option -g default-shell "$(command -v hail)"
+      ```
+- title: The shell
+  slug: shell
+  run:
+    echo: hail --applet=echo -e 'a\tb'
+    printf: hail --applet=printf '%05.2f\n' 3.14159
+    "true": hail --applet=true; echo "$?"
+    "false": hail --applet=false; echo "$?"
+    test: hail --applet=test -f fruits.txt && echo yes
+    "[": hail --applet=[ 2 -gt 1 ] && echo yes
+    pwd: cd / && hail --applet=pwd
+    "yes": yes | head -n 2
+  about:
+    "false": do nothing, and fail
+    test: check file types and compare values

@@ -5,8 +5,8 @@
 #   bash scripts/web.sh
 #
 # It builds the hail of recordings/hail-version with TinyGo for js/wasm,
-# with -no-debug and -stack-size=8MB, as the browser build of hail is built,
-# and with the build tag of each applet that builds there. It copies the
+# with -no-debug, -stack-size=8MB and the build tag noasm, as the browser
+# build of hail is built. It holds every applet that builds there. It copies the
 # wasm_exec.js of that TinyGo, and web/static/worker.js of that hail. The
 # build goes to $XDG_CACHE_HOME/hail-site/web/<version>/ once, and then to
 # public/try/, which git ignores.
@@ -21,8 +21,6 @@ out=public/try
 
 if [ ! -f "$cache/main.wasm" ]; then
   src=$(go mod download -json "github.com/xo/hail@$version" | sed -n 's/^\t"Dir": "\(.*\)",$/\1/p')
-  tags=$(sed -n 's#^//go:build \(applet_[a-z0-9_]*\).*#\1#p' "$src"/applets/all/*.go \
-    | sort -u | paste -sd, -)
   mkdir -p "$cache"
   echo "building hail $version for the browser in $cache"
   # A build in the module cache has no version of hail, because the cache
@@ -35,7 +33,7 @@ if [ ! -f "$cache/main.wasm" ]; then
   goversion=$(sed -n 's/^go //p' "$src/go.mod")
   printf 'module hail-site/web\n\ngo %s\n\nrequire github.com/xo/hail %s\n' "$goversion" "$version" > "$wrap/go.mod"
   cp "$src/main.go" "$wrap/main.go"
-  (cd "$wrap" && go mod tidy && tinygo build -no-debug -stack-size=8MB -target wasm -tags "$tags" -o "$cache/main.wasm.new" .)
+  (cd "$wrap" && go mod tidy && tinygo build -no-debug -stack-size=8MB -target wasm -tags noasm -o "$cache/main.wasm.new" .)
   mv "$cache/main.wasm.new" "$cache/main.wasm"
   cp "$(tinygo env TINYGOROOT)/targets/wasm_exec.js" "$cache/wasm_exec.js"
   cp "$src/web/static/worker.js" "$cache/worker.js"

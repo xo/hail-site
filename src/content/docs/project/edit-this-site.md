@@ -2,7 +2,7 @@
 title: Edit this site
 description: Change a page of hail.xoxo.sh in the web editor, or suggest a change in a discussion.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 The pages of hail.xoxo.sh are Markdown files in the repository [xo/hail-site](https://github.com/xo/hail-site), in `src/content/docs`. The pages under `reference` come from hail itself, and are not edited by hand.

@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-hail follows GNU bash 5.3. A script that runs in bash 5.3 gives the same output, the same errors and the same exit status in hail, except where this page or [Status](/project/status/) says otherwise.
+hail follows GNU bash 5.3. A script that runs in bash 5.3 gives the same output, the same errors and the same exit status in hail, except where this page or [Limits](/project/limits/) says otherwise.
 
 ## What is the same
 
@@ -18,8 +18,8 @@ hail follows GNU bash 5.3. A script that runs in bash 5.3 gives the same output,
 
 - Under its own name, hail reads no bash startup file. It reads `config.yaml` for an interactive shell, and nothing for a script. Read [Configuration](/guides/configuration/).
 - The text of `help` is short, and is hail's own, because the texts of bash are under the GPL.
-- hail does not support `-D` and `--dump-po-strings` yet, and ends with status 2 when it gets one of them.
-- A few functions of readline are not in hail yet, such as `shell-expand-line` and `magic-space`.
+- hail does not support `-D` and `--dump-po-strings`, and ends with status 2 when it gets one of them.
+- A few functions of readline are not in hail, such as `shell-expand-line` and `magic-space`.
 - On Windows, hail runs natively. Read [Windows](/guides/windows/).
 
 ## Try your bash setup

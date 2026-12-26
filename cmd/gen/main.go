@@ -7,7 +7,12 @@
 //   - styles.md, from hail --list-styles
 //   - applets/index.md, and a page for each applet, from
 //     applets/manifest.yaml of that version of hail and from
-//     hail --applet=NAME --help and --version
+//     hail --applet=NAME --help and --version. The categories and the
+//     examples come from applets.yaml beside this file, and hail runs the
+//     examples
+//
+// It also writes src/data/applets.json, which the menu and the directive
+// ::applets read.
 //
 // The pages are generated. Do not edit them: change hail, or this command,
 // and run it again in the repository root:
@@ -49,15 +54,16 @@ const (
 func main() {
 	versionFile := flag.String("version-file", filepath.Join("recordings", "hail-version"), "the file that holds the version of hail")
 	out := flag.String("out", filepath.Join("src", "content", "docs", "reference"), "the directory of the pages of the reference")
+	data := flag.String("data", filepath.Join("src", "data", "applets.json"), "the file that lists the applets")
 	flag.Parse()
-	if err := run(context.Background(), *versionFile, *out); err != nil {
+	if err := run(context.Background(), *versionFile, *out, *data); err != nil {
 		fmt.Fprintln(os.Stderr, "error:", err)
 		os.Exit(1)
 	}
 }
 
 // run writes every page of the reference.
-func run(ctx context.Context, versionFile, out string) error {
+func run(ctx context.Context, versionFile, out, dataFile string) error {
 	buf, err := os.ReadFile(versionFile)
 	if err != nil {
 		return fmt.Errorf("reading the version of hail: %w", err)
@@ -97,9 +103,32 @@ func run(ctx context.Context, versionFile, out string) error {
 	if err != nil {
 		return err
 	}
-	pages[filepath.Join("applets", "index.md")] = appletsIndex(version, applets)
+	list, err := readCategories()
+	if err != nil {
+		return err
+	}
+	if err := place(applets, list); err != nil {
+		return err
+	}
+	for i, a := range applets {
+		if !a.runs {
+			continue
+		}
+		if applets[i].Output, err = h.example(ctx, a.Example); err != nil {
+			return fmt.Errorf("the example of %s: %w", a.Name, err)
+		}
+	}
+	data := dataOf(version, applets, list)
+	pages[filepath.Join("applets", "index.md")] = appletsIndex(data, len(applets))
 	for _, a := range applets {
-		pages[filepath.Join("applets", a.Slug+".md")] = appletPage(version, a)
+		pages[filepath.Join("applets", a.Slug+".md")] = appletPage(data, dir, a)
+	}
+	buf, err = json.MarshalIndent(data, "", "  ")
+	if err != nil {
+		return fmt.Errorf("writing the list of the applets: %w", err)
+	}
+	if err := os.WriteFile(dataFile, append(buf, '\n'), 0o644); err != nil {
+		return fmt.Errorf("writing the list of the applets: %w", err)
 	}
 	if err := os.RemoveAll(out); err != nil {
 		return fmt.Errorf("removing %s: %w", out, err)
@@ -133,7 +162,7 @@ func install(ctx context.Context, version string) (string, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", fmt.Errorf("making %s: %w", dir, err)
 	}
-	cmd := exec.CommandContext(ctx, "go", "install", "-tags", "applets", module+"@"+version)
+	cmd := exec.CommandContext(ctx, "go", "install", module+"@"+version)
 	cmd.Env = append(os.Environ(), "GOBIN="+dir, "CGO_ENABLED=0", "GOWORK=off")
 	if buf, err := cmd.CombinedOutput(); err != nil {
 		return "", fmt.Errorf("installing hail %s: %w: %s", version, err, buf)
@@ -165,19 +194,23 @@ type hail struct {
 // run runs hail with args, and returns its standard output. stdin is its
 // standard input.
 func (h *hail) run(ctx context.Context, stdin string, args ...string) (string, error) {
+	return h.exec(ctx, h.home, []string{"PATH=/usr/bin:/bin", "COLUMNS=100"}, stdin, args...)
+}
+
+// exec runs hail with args in the folder dir, with the variables of env and
+// a few of its own.
+func (h *hail) exec(ctx context.Context, dir string, env []string, stdin string, args ...string) (string, error) {
 	ctx, cancel := context.WithTimeout(ctx, runTimeout)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, h.bin, args...)
-	cmd.Dir = h.home
-	cmd.Env = []string{
-		"PATH=/usr/bin:/bin",
+	cmd.Dir = dir
+	cmd.Env = append([]string{
 		"HOME=" + h.home,
 		"XDG_CONFIG_HOME=" + filepath.Join(h.home, ".config"),
 		"LANG=C.UTF-8",
 		"TERM=dumb",
 		"NO_COLOR=1",
-		"COLUMNS=100",
-	}
+	}, env...)
 	cmd.Stdin = strings.NewReader(stdin)
 	out := &capped{limit: outputCap}
 	var errOut bytes.Buffer
@@ -310,6 +343,8 @@ type row struct {
 	Job       string `yaml:"job"`
 	Spec      string `yaml:"spec"`
 	Reason    string `yaml:"reason"`
+	Browser   *bool  `yaml:"browser"`
+	Windows   bool   `yaml:"windows"`
 }
 
 // readManifest reads the rows of the applets of hail.
@@ -339,6 +374,16 @@ type applet struct {
 	Follows string
 	// Job is the field job of the manifest: "always", "stdin" or "".
 	Job string
+	// NoBrowser is true when the build for a browser does not have the applet.
+	NoBrowser bool
+	// Windows is true when only hail on Windows has the applet.
+	Windows bool
+	// Category is the slug of its category, Example a command line, and
+	// Output what it writes when runs is true.
+	Category, Example, Output string
+	runs                      bool
+	// Note is a text in Markdown that follows the first line.
+	Note string
 }
 
 // applets returns the applets of the manifest that hail holds, in the order
@@ -365,6 +410,16 @@ func (h *hail) applets(ctx context.Context, rows []row) ([]applet, error) {
 			usage = strings.TrimSpace(strings.TrimPrefix(first, r.Name))
 		}
 		_, follows, _ := strings.Cut(strings.TrimSpace(ver), "\n")
+		// The text goes on to the first line that ends a sentence.
+		var text []string
+		for line := range strings.Lines(follows) {
+			line = strings.TrimSpace(line)
+			text = append(text, line)
+			if line == "" || strings.HasSuffix(line, ".") {
+				break
+			}
+		}
+		follows = strings.TrimSpace(strings.Join(text, " "))
 		slug := slugOf(r.Name)
 		if seen[slug] {
 			return nil, fmt.Errorf("two applets have the page %s", slug)
@@ -377,6 +432,9 @@ func (h *hail) applets(ctx context.Context, rows []row) ([]applet, error) {
 			Help:    help,
 			Follows: strings.TrimSpace(follows),
 			Job:     r.Job,
+
+			NoBrowser: r.Browser != nil && !*r.Browser,
+			Windows:   r.Windows,
 		})
 	}
 	slices.SortFunc(out, func(a, b applet) int { return strings.Compare(a.Name, b.Name) })
@@ -398,58 +456,76 @@ func slugOf(name string) string {
 
 // jobText says how an interactive shell runs an applet.
 func jobText(job string) string {
-	switch job {
-	case "always":
-		return "as a job of its own"
-	case "stdin":
+	if job == "stdin" {
 		return "as a job when it reads the terminal"
 	}
-	return "in the shell"
+	return "as a job of its own"
 }
 
 // appletsIndex returns the page that lists the applets.
-func appletsIndex(version string, applets []applet) string {
+func appletsIndex(data appletData, count int) string {
 	var b strings.Builder
-	b.WriteString(header("Applets", fmt.Sprintf("The %d applets of hail: the commands that hail runs in its own process, with the flags of GNU coreutils and BusyBox.", len(applets))))
-	fmt.Fprintf(&b, "hail `%s` holds %d applets in a build with the build tag `applets`. "+
-		"An applet is a command, such as `ls` or `grep`, that hail runs in its own process, with no program on the disk. "+
-		"The [applets guide](/guides/applets/) says how to run them.\n\n", version, len(applets))
-	b.WriteString("The last column says how an interactive shell with job control runs the applet: in the shell, " +
-		"as a job of its own, or as a job when its standard input is the terminal. Ctrl-Z stops an applet that runs as a job.\n\n")
-	b.WriteString("| Applet | What it does | It follows | It runs |\n| --- | --- | --- | --- |\n")
-	for _, a := range applets {
-		fmt.Fprintf(&b, "| [`%s`](/reference/applets/%s/) | %s | %s | %s |\n",
-			cell(a.Name), a.Slug, cell(a.Usage), cell(strings.TrimSuffix(strings.TrimPrefix(a.Follows, "It follows "), ".")), jobText(a.Job))
+	b.WriteString(header("Applets", fmt.Sprintf("The %d commands inside hail, from ls, sed and awk to Perl, Python, tmux and ssh, with a page for each one.", count)))
+	fmt.Fprintf(&b, "hail `%s` holds %d applets. An applet is a command, such as `ls`, `ssh` or `python3`, that is inside the hail binary. "+
+		"hail runs it when `PATH` has no program of its name. The [applets guide](/guides/applets/) says how to run and link them.\n", data.Version, count)
+	for _, c := range data.Categories {
+		fmt.Fprintf(&b, "\n## %s\n\n::applets{category=%q}\n", c.Title, c.Slug)
 	}
 	return b.String()
 }
 
-// appletPage returns the page of one applet.
-func appletPage(version string, a applet) string {
+// appletPage returns the page of one applet. src is the folder of the source
+// of hail.
+func appletPage(data appletData, src string, a applet) string {
 	var b strings.Builder
-	desc := fmt.Sprintf("The applet %s of hail, a command that hail runs in its own process.", a.Name)
-	if a.Usage != "" {
-		desc = fmt.Sprintf("The applet %s of hail: %s.", a.Name, a.Usage)
-	}
-	b.WriteString(header(a.Name+" applet", desc))
-	fmt.Fprintf(&b, "`%s` is an applet of hail: a command that hail runs in its own process.", a.Name)
-	if a.Usage != "" {
-		fmt.Fprintf(&b, " It does this: %s.", a.Usage)
-	}
+	b.WriteString(header(a.Name, fmt.Sprintf("%s in hail, a bash shell in pure Go: %s. With an example, its flags and how to run it.", a.Name, a.Usage)))
+	fmt.Fprintf(&b, "`%s` is an applet of hail, a command inside the hail binary: %s.", a.Name, a.Usage)
 	if a.Follows != "" {
 		fmt.Fprintf(&b, " %s", a.Follows)
 	}
-	b.WriteString("\n\n")
-	fmt.Fprintf(&b, "An interactive shell with job control runs it %s. "+
-		"Run it from a build of hail with the build tag `applets`:\n\n", jobText(a.Job))
-	if a.Help == "" {
-		fmt.Fprintf(&b, "```bash\nhail --applet=%s\n```\n\n", shellWord(a.Name))
-		fmt.Fprintf(&b, "## Help\n\n`%s` takes no `--help`, as the program that it follows takes none.\n", a.Name)
-	} else {
-		fmt.Fprintf(&b, "```bash\nhail --applet=%s --help\n```\n\n", shellWord(a.Name))
-		fmt.Fprintf(&b, "## Help\n\nThis is what `%s --help` prints in hail `%s`.\n\n%s", a.Name, version, textBlock(a.Help))
+	if a.Note != "" {
+		fmt.Fprintf(&b, "\n\n%s", a.Note)
 	}
-	b.WriteString("\n## See also\n\n- [Every applet](/reference/applets/)\n- [How to run the applets](/guides/applets/)\n")
+	fmt.Fprintf(&b, "\n\n## Example\n\n```bash\n%s\n```\n\n", a.Example)
+	if a.Output != "" {
+		fmt.Fprintf(&b, "It prints:\n\n%s\n", textBlock(a.Output))
+	}
+	word := shellWord(a.Name)
+	b.WriteString("## Run it\n\n")
+	fmt.Fprintf(&b, "At the prompt of hail and in a script, type `%s`. hail runs the program on `PATH` when there is one, and the applet when there is none. "+
+		"To run the applet in any case, from any shell:\n\n```bash\nhail --applet=%s\n```\n\n", a.Name, word)
+	if _, err := os.Stat(filepath.Join(src, "cmd", a.Name, "main.go")); err == nil {
+		fmt.Fprintf(&b, "To install it as a program of its own, without the shell:\n\n```bash\ngo install %s/cmd/%s@latest\n```\n\n", module, a.Name)
+	}
+	if a.Job != "" {
+		fmt.Fprintf(&b, "An interactive shell runs it %s, so Ctrl-Z stops it.\n\n", jobText(a.Job))
+	}
+	if a.Windows {
+		b.WriteString("Only hail on Windows has it.\n\n")
+	}
+	if a.NoBrowser {
+		b.WriteString("The build of hail for a browser does not have it.\n\n")
+	}
+	b.WriteString("## Help\n\n")
+	if a.Help == "" {
+		fmt.Fprintf(&b, "`%s` has no `--help`, as the program that it follows has none.\n", a.Name)
+	} else {
+		fmt.Fprintf(&b, "This is what `%s --help` prints in hail `%s`.\n\n%s", a.Name, data.Version, textBlock(a.Help))
+	}
+	b.WriteString("\n## Related applets\n\n")
+	for _, c := range data.Categories {
+		if c.Slug != a.Category {
+			continue
+		}
+		var links []string
+		for _, other := range c.Applets {
+			if other.Name != a.Name {
+				links = append(links, fmt.Sprintf("[`%s`](/reference/applets/%s/)", other.Name, other.Slug))
+			}
+		}
+		fmt.Fprintf(&b, "%s: %s.\n\n", c.Title, strings.Join(links, ", "))
+	}
+	b.WriteString("[Every applet](/reference/applets/) is on one page.\n")
 	return b.String()
 }
 

@@ -257,3 +257,13 @@ click when the icon under the mouse goes away between the press and the
 release, so Pause often did nothing while text was typed. The player now makes
 the icon new only when its state changes. `TestRecordings` makes sure that the
 icon stays.
+
+## W21. Describe hail as a finished program, and list every applet: Done
+
+The maintainer asked on 2026-12-26 that the pages say what hail does, and not
+where the project stands, and that every applet has a page as every driver has
+on dbimp.xoxo.sh. The home page has the new line about hail, its features and a
+grid of applets. The menu has the applets in 12 categories. The page of each
+applet has an example that `cmd/gen` runs. `project/limits` takes the place of
+`project/status`. `project/comparison` shows the commands of hail beside those
+of seven other projects, through the directive `::compare`.

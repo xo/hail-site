@@ -1,58 +1,84 @@
 ---
 title: Applets
-description: hail holds 212 applets, such as ls, sort, wc and nano, that run without a program of their own. Build them in, link them, and run them.
+description: How to run, link, install and choose the 284 commands inside hail, such as ls, ssh, tmux and python3.
 sidebar:
   order: 6
 ---
 
-An applet is a command that hail holds in its own code, such as `ls`, `cp`, `sort` or `wc`. One `hail` binary can then give the standard commands of a system, as BusyBox does in C. A build with the build tag `applets` holds all 212 applets. The [applets reference](/reference/applets/) lists each one, with its `--help`.
+An applet is a command that is inside the hail binary, such as `ls`, `tar`, `ssh`, `tmux` or `python3`. hail has 284 of them. [All applets](/reference/applets/) has a page for each one, with an example and its flags.
 
 ::cast[Links named ls, wc, sort and seq to hail run the applets. hail --applet=wc runs an applet with no link.]{name="applets"}
 
-## Build hail with applets
-
-The default build holds no applets. To build every applet in, add the tag `applets`:
-
-```sh
-CGO_ENABLED=0 go install -tags applets github.com/xo/hail@latest
-```
-
-Each applet also has a tag of its own, such as `applet_ls`, so that a build can hold only the applets that it needs.
-
 ## Run an applet
 
-There are three ways to run an applet:
+In hail, type the name of the applet. hail runs the program on `PATH` when there is one, and the applet when there is none:
 
-1. Make a link to `hail` with the name of the applet, such as `ls`, in a directory of `PATH`. A program that runs `ls` then starts hail, and hail runs the applet. When hail itself runs `ls` and the search finds a link to hail, it runs the applet without a new program.
-2. Run `hail --applet=NAME`, with the arguments of the applet after it.
-3. Turn on `shopt -s applet_fallback`. Then an applet runs when the search of `PATH` finds no file of its name. It is off by default.
+```bash
+hail -c 'python3 -c "print(6 * 7)"'
+```
 
-```sh
-ln -s "$(command -v hail)" ~/bin/ls
-hail --applet=wc -l notes.txt
-shopt -s applet_fallback
+To run the applet in any case, from any shell, name it on the command line. Every argument after the name goes to the applet:
+
+```bash
+hail --applet=wc -l fruits.txt
+```
+
+`shopt -u applet_fallback` turns off the applets that have no link. The option is off when hail starts as `bash`, `sh` or `rbash`. `config.yaml` can turn it off under `shopt`.
+
+## Link the applets
+
+A link to hail with the name of an applet runs the applet, for every program on the system:
+
+```bash
+ln -s "$(command -v hail)" ~/bin/jq
+```
+
+hail can make a link for each of its applets in a folder that exists, and remove them again. It never replaces a file that is there, and it removes only links to itself:
+
+```bash
+mkdir -p ~/hail-applets
+hail --install-links="$HOME/hail-applets"
+hail --remove-links="$HOME/hail-applets"
+```
+
+`hail --list-applets` prints the names of the applets that hail has on your system. For example, `cygpath` is on Windows only.
+
+## Install one applet as a program
+
+Each applet also builds as a program of its own, without the shell:
+
+```bash
+go install github.com/xo/hail/cmd/tmux@latest
 ```
 
 ## How an applet behaves
 
-An applet takes the flags of the GNU command, and gives its output, its errors and its exit status. Its `--help` is short, and is hail's own. The project compares each applet with its reference program, such as GNU coreutils, on test cases and on random runs.
+An applet takes the flags of the command that it follows, such as GNU coreutils, and gives its output, its errors and its exit status. The project compares each applet with that command, on test cases and on random runs.
 
-In an interactive shell, each applet runs in a copy of hail by default, so that a fault in an applet does not end the shell. In a script, an applet runs in the process of the shell. `shopt applet_process` changes this.
+In an interactive shell, each applet runs in a copy of hail by default, so a fault in an applet does not end the shell, and Ctrl-Z stops it as it stops a program. In a script, most applets run in the process of the shell. `shopt applet_process` changes this. Perl, Python and tmux always run in a copy of hail.
 
-The applet `awk` runs GoAWK and follows GNU Awk, the applet `sed` follows GNU sed, and the applet `jq` runs gojq and follows jq 1.8. The applet `curl` has the flags of curl that scripts use most, over HTTP and HTTPS. A flag that it does not have ends it with a message that names the flag.
+## Perl, Python and tmux
 
-## The full build
+- `python3` and `python` run CPython 3.14.6, and `perl` runs Perl 5.44.0. Both are compiled to pure Go, with their standard libraries.
+- `tmux` is a port of tmux to pure Go. Its server is one more copy of hail, and goes on when the shell ends. After an update of hail, `tmux kill-server` ends the old one.
+- `awk` runs GoAWK and follows GNU Awk. `jq` runs gojq and follows jq 1.8.
+- `nano` is a small full-screen editor. Read [hail nano](/guides/nano/).
 
-The build with the tag `applets` holds no other command that interprets a language, such as `perl` or `python`. The full build of hail adds `python3` and `python`, which run CPython 3.14.6, and `perl`, which runs Perl 5.44.0. These three are guests: programs that the full build holds, and that each run in a copy of hail of their own. The full build is the module `full` of the repository of hail. Build it in a clone of hail, with Go:
+A build by TinyGo and the build for a browser do not have Perl, Python and tmux. A build for a 32-bit processor does not have Perl.
 
-```sh
-git clone https://github.com/xo/hail.git
-cd hail/full
-CGO_ENABLED=0 go build -tags applets,guests -o hail .
+## Choose the applets of a build
+
+A build holds every applet. Build tags leave some out:
+
+| Tags | Applets |
+| --- | --- |
+| None | Every applet |
+| `no_applets` | None |
+| `no_applets,applet_ls,applet_cp` | `ls` and `cp` only |
+| `no_applet_python,no_applet_python3,no_applet_perl` | Every applet but Python and Perl |
+
+```bash
+CGO_ENABLED=0 go install -tags no_applets github.com/xo/hail@latest
 ```
 
-The guests do not build with TinyGo, and they are not in the browser build. `perl` is not in a build for 32 bits. Run a guest from a link with its name, or as `hail --applet=python3`. The file `docs/APPLETS.md` of the repository of hail lists the flags that `python3` and `perl` take.
-
-## nano
-
-The applet `nano` is a small full-screen editor with the keys of GNU nano. Read [hail nano](/guides/nano/).
+On Linux on amd64, a build without symbols is 90 MB with every applet, 34 MB without Python and Perl, and 12 MB with none. These sizes come from the README of hail of 2026-12-26.

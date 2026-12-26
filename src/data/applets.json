@@ -1,0 +1,1497 @@
+{
+  "version": "v0.3.2-0.20261226115855-ca5ceff5eadf",
+  "categories": [
+    {
+      "title": "Files and folders",
+      "slug": "files",
+      "applets": [
+        {
+          "name": "basename",
+          "slug": "basename",
+          "about": "print each NAME without its leading directories, and without SUFFIX"
+        },
+        {
+          "name": "chattr",
+          "slug": "chattr",
+          "about": "change the attributes of a file on a Linux file system"
+        },
+        {
+          "name": "chgrp",
+          "slug": "chgrp",
+          "about": "change the group of each FILE to GROUP"
+        },
+        {
+          "name": "chmod",
+          "slug": "chmod",
+          "about": "change the mode of each FILE to MODE"
+        },
+        {
+          "name": "chown",
+          "slug": "chown",
+          "about": "change the owner and the group of each FILE"
+        },
+        {
+          "name": "cp",
+          "slug": "cp",
+          "about": "copy SOURCE to DEST, or each SOURCE into DIRECTORY"
+        },
+        {
+          "name": "csplit",
+          "slug": "csplit",
+          "about": "write the pieces of FILE between the lines that each PATTERN names to xx00, xx01 and so on"
+        },
+        {
+          "name": "dd",
+          "slug": "dd",
+          "about": "copy a file in blocks, and convert it on the way"
+        },
+        {
+          "name": "df",
+          "slug": "df",
+          "about": "show the used and the free space of the file systems of each FILE, or of all"
+        },
+        {
+          "name": "dir",
+          "slug": "dir",
+          "about": "list information about each FILE, or the working directory"
+        },
+        {
+          "name": "dircolors",
+          "slug": "dircolors",
+          "about": "write the shell code that sets LS_COLORS"
+        },
+        {
+          "name": "dirname",
+          "slug": "dirname",
+          "about": "print each NAME without its last element"
+        },
+        {
+          "name": "du",
+          "slug": "du",
+          "about": "show the disk usage of each FILE, and of each directory under it"
+        },
+        {
+          "name": "fallocate",
+          "slug": "fallocate",
+          "about": "allocate, free or zero a range of FILE"
+        },
+        {
+          "name": "file",
+          "slug": "file",
+          "about": "name the type of each file"
+        },
+        {
+          "name": "find",
+          "slug": "find",
+          "about": "search for files in trees of directories"
+        },
+        {
+          "name": "getfattr",
+          "slug": "getfattr",
+          "about": "show the extended attributes of files"
+        },
+        {
+          "name": "install",
+          "slug": "install",
+          "about": "copy each SOURCE to DEST and set its mode and owner, or make each DIRECTORY with -d"
+        },
+        {
+          "name": "link",
+          "slug": "link",
+          "about": "make the hard link FILE2 to the file FILE1"
+        },
+        {
+          "name": "ln",
+          "slug": "ln",
+          "about": "make links to files"
+        },
+        {
+          "name": "ls",
+          "slug": "ls",
+          "about": "list information about each FILE, or the working directory"
+        },
+        {
+          "name": "lsattr",
+          "slug": "lsattr",
+          "about": "list the attributes of a file on a Linux file system"
+        },
+        {
+          "name": "mkdir",
+          "slug": "mkdir",
+          "about": "make each DIRECTORY"
+        },
+        {
+          "name": "mkfifo",
+          "slug": "mkfifo",
+          "about": "make a named pipe for each NAME"
+        },
+        {
+          "name": "mknod",
+          "slug": "mknod",
+          "about": "make the special file NAME of the kind TYPE"
+        },
+        {
+          "name": "mktemp",
+          "slug": "mktemp",
+          "about": "make a file or a directory with a name made from TEMPLATE, and show its name"
+        },
+        {
+          "name": "mountpoint",
+          "slug": "mountpoint",
+          "about": "tell whether a directory is a mount point"
+        },
+        {
+          "name": "mv",
+          "slug": "mv",
+          "about": "rename SOURCE to DEST, or move each SOURCE into DIRECTORY"
+        },
+        {
+          "name": "pathchk",
+          "slug": "pathchk",
+          "about": "report names of files that are not valid or not portable"
+        },
+        {
+          "name": "readlink",
+          "slug": "readlink",
+          "about": "print the text of each symbolic link, or the canonical name of each FILE"
+        },
+        {
+          "name": "realpath",
+          "slug": "realpath",
+          "about": "print the absolute name of each FILE, with no symbolic link"
+        },
+        {
+          "name": "rename",
+          "slug": "rename",
+          "about": "replace a string in the names of files"
+        },
+        {
+          "name": "rm",
+          "slug": "rm",
+          "about": "remove each FILE"
+        },
+        {
+          "name": "rmdir",
+          "slug": "rmdir",
+          "about": "remove each DIRECTORY that is empty"
+        },
+        {
+          "name": "run-parts",
+          "slug": "run-parts",
+          "about": "run the programs in each DIRECTORY, in the order of their names"
+        },
+        {
+          "name": "setfattr",
+          "slug": "setfattr",
+          "about": "set the extended attributes of files"
+        },
+        {
+          "name": "shred",
+          "slug": "shred",
+          "about": "write over each FILE, to make its data hard to get back, and remove it with -u"
+        },
+        {
+          "name": "split",
+          "slug": "split",
+          "about": "write pieces of a file to PREFIXaa, PREFIXab and so on"
+        },
+        {
+          "name": "stat",
+          "slug": "stat",
+          "about": "show the status of each FILE, or of its file system"
+        },
+        {
+          "name": "sync",
+          "slug": "sync",
+          "about": "write what waits in memory to the storage, for each FILE or for the whole system"
+        },
+        {
+          "name": "touch",
+          "slug": "touch",
+          "about": "set the times of each FILE to now, and create a FILE that is missing"
+        },
+        {
+          "name": "tree",
+          "slug": "tree",
+          "about": "draw a folder and what is in it as a tree"
+        },
+        {
+          "name": "truncate",
+          "slug": "truncate",
+          "about": "set the size of each FILE"
+        },
+        {
+          "name": "unlink",
+          "slug": "unlink",
+          "about": "remove the name FILE with a call of unlink"
+        },
+        {
+          "name": "vdir",
+          "slug": "vdir",
+          "about": "list information about each FILE, or the working directory"
+        },
+        {
+          "name": "which",
+          "slug": "which",
+          "about": "write the full path of each COMMAND"
+        }
+      ]
+    },
+    {
+      "title": "Text",
+      "slug": "text",
+      "applets": [
+        {
+          "name": "awk",
+          "slug": "awk",
+          "about": "scan files for patterns and run the actions of an AWK program on them"
+        },
+        {
+          "name": "cat",
+          "slug": "cat",
+          "about": "concatenate files to the standard output"
+        },
+        {
+          "name": "colrm",
+          "slug": "colrm",
+          "about": "remove columns from the standard input"
+        },
+        {
+          "name": "column",
+          "slug": "column",
+          "about": "lay out lists in columns or in a table"
+        },
+        {
+          "name": "comm",
+          "slug": "comm",
+          "about": "compare the sorted files FILE1 and FILE2 line by line"
+        },
+        {
+          "name": "cut",
+          "slug": "cut",
+          "about": "write the selected parts of each line of each file"
+        },
+        {
+          "name": "dos2unix",
+          "slug": "dos2unix",
+          "about": "turn the line ends of Windows into those of Unix"
+        },
+        {
+          "name": "egrep",
+          "slug": "egrep",
+          "about": "print the lines that match an extended regular expression"
+        },
+        {
+          "name": "envsubst",
+          "slug": "envsubst",
+          "about": "put the values of environment variables in place of their references in the standard input"
+        },
+        {
+          "name": "expand",
+          "slug": "expand",
+          "about": "turn the tabs of each file into spaces"
+        },
+        {
+          "name": "fgrep",
+          "slug": "fgrep",
+          "about": "print the lines that hold a fixed string"
+        },
+        {
+          "name": "fmt",
+          "slug": "fmt",
+          "about": "fill the paragraphs of each FILE to a width"
+        },
+        {
+          "name": "fold",
+          "slug": "fold",
+          "about": "break the long lines of each file"
+        },
+        {
+          "name": "grep",
+          "slug": "grep",
+          "about": "print the lines of files that match patterns"
+        },
+        {
+          "name": "head",
+          "slug": "head",
+          "about": "write the first part of each file to the standard output"
+        },
+        {
+          "name": "join",
+          "slug": "join",
+          "about": "join the lines of FILE1 and FILE2 that have the same join field"
+        },
+        {
+          "name": "less",
+          "slug": "less",
+          "about": "show files one screen at a time"
+        },
+        {
+          "name": "look",
+          "slug": "look",
+          "about": "show the lines of a sorted file that start with a string"
+        },
+        {
+          "name": "more",
+          "slug": "more",
+          "about": "show files one screen at a time on a terminal"
+        },
+        {
+          "name": "nano",
+          "slug": "nano",
+          "about": "edit a text file, with the keys of GNU nano"
+        },
+        {
+          "name": "nl",
+          "slug": "nl",
+          "about": "write each FILE with line numbers"
+        },
+        {
+          "name": "numfmt",
+          "slug": "numfmt",
+          "about": "write numbers again, scaled to or from units such as K and Mi"
+        },
+        {
+          "name": "paste",
+          "slug": "paste",
+          "about": "join the lines of files side by side"
+        },
+        {
+          "name": "pr",
+          "slug": "pr",
+          "about": "split files into pages, or set them in columns, for printing"
+        },
+        {
+          "name": "ptx",
+          "slug": "ptx",
+          "about": "write a permuted index of the words of the input, each in its context"
+        },
+        {
+          "name": "rev",
+          "slug": "rev",
+          "about": "reverse the characters of each line"
+        },
+        {
+          "name": "sed",
+          "slug": "sed",
+          "about": "edit each line of the input files with a script"
+        },
+        {
+          "name": "shuf",
+          "slug": "shuf",
+          "about": "write a random permutation of the lines of FILE, of each ARG, or of the numbers from LO to HI"
+        },
+        {
+          "name": "sort",
+          "slug": "sort",
+          "about": "write the sorted lines of each FILE to the standard output"
+        },
+        {
+          "name": "sponge",
+          "slug": "sponge",
+          "about": "read the whole standard input, and then write it to a file"
+        },
+        {
+          "name": "strings",
+          "slug": "strings",
+          "about": "write the runs of printable characters in each FILE"
+        },
+        {
+          "name": "tac",
+          "slug": "tac",
+          "about": "write each FILE with its last record first"
+        },
+        {
+          "name": "tail",
+          "slug": "tail",
+          "about": "write the last part of each file to the standard output"
+        },
+        {
+          "name": "tee",
+          "slug": "tee",
+          "about": "copy the standard input to the standard output and to each file"
+        },
+        {
+          "name": "tr",
+          "slug": "tr",
+          "about": "translate, delete or squeeze the bytes of the standard input"
+        },
+        {
+          "name": "ts",
+          "slug": "ts",
+          "about": "put a timestamp in front of each line of the standard input"
+        },
+        {
+          "name": "tsort",
+          "slug": "tsort",
+          "about": "write the tokens of the pairs in FILE in an order that keeps each pair"
+        },
+        {
+          "name": "unexpand",
+          "slug": "unexpand",
+          "about": "turn the blanks of each file into tabs"
+        },
+        {
+          "name": "uniq",
+          "slug": "uniq",
+          "about": "write the lines of the input without the lines that repeat the line before"
+        },
+        {
+          "name": "unix2dos",
+          "slug": "unix2dos",
+          "about": "turn the line ends of Unix into those of Windows"
+        },
+        {
+          "name": "wc",
+          "slug": "wc",
+          "about": "count the lines, words and bytes of each file"
+        }
+      ]
+    },
+    {
+      "title": "Compare and patch",
+      "slug": "compare",
+      "applets": [
+        {
+          "name": "cmp",
+          "slug": "cmp",
+          "about": "compare two files byte by byte"
+        },
+        {
+          "name": "diff",
+          "slug": "diff",
+          "about": "compare files line by line"
+        },
+        {
+          "name": "git-icdiff",
+          "slug": "git-icdiff",
+          "about": "show the changes of git with icdiff"
+        },
+        {
+          "name": "icdiff",
+          "slug": "icdiff",
+          "about": "compare two files side by side, in color"
+        },
+        {
+          "name": "patch",
+          "slug": "patch",
+          "about": "apply a diff to files"
+        },
+        {
+          "name": "sdiff",
+          "slug": "sdiff",
+          "about": "show two files side by side, or merge them with -o"
+        }
+      ]
+    },
+    {
+      "title": "Languages and data",
+      "slug": "languages",
+      "applets": [
+        {
+          "name": "bc",
+          "slug": "bc",
+          "about": "calculate with numbers of any length, from the statements in each FILE and then in the standard input"
+        },
+        {
+          "name": "cal",
+          "slug": "cal",
+          "about": "print a calendar"
+        },
+        {
+          "name": "date",
+          "slug": "date",
+          "about": "print or set the date and time"
+        },
+        {
+          "name": "expr",
+          "slug": "expr",
+          "about": "write the value of an expression"
+        },
+        {
+          "name": "factor",
+          "slug": "factor",
+          "about": "write the prime factors of each NUMBER, or of each word of the standard input"
+        },
+        {
+          "name": "jq",
+          "slug": "jq",
+          "about": "run the jq program FILTER on JSON texts, from each FILE or the standard input"
+        },
+        {
+          "name": "perl",
+          "slug": "perl",
+          "about": "run a program in Perl 5.44, compiled to pure Go"
+        },
+        {
+          "name": "python",
+          "slug": "python",
+          "about": "run a program in Python 3.14, as CPython compiled to pure Go"
+        },
+        {
+          "name": "python3",
+          "slug": "python3",
+          "about": "run a program in Python 3.14, as CPython compiled to pure Go"
+        },
+        {
+          "name": "seq",
+          "slug": "seq",
+          "about": "write the numbers from FIRST to LAST, INCREMENT apart"
+        },
+        {
+          "name": "uuidgen",
+          "slug": "uuidgen",
+          "about": "write a new UUID"
+        }
+      ]
+    },
+    {
+      "title": "Archives and compression",
+      "slug": "archives",
+      "applets": [
+        {
+          "name": "7z",
+          "slug": "7z",
+          "about": "makes, changes, lists and extracts archives."
+        },
+        {
+          "name": "ar",
+          "slug": "ar",
+          "about": "make, change and extract an archive of files"
+        },
+        {
+          "name": "brotli",
+          "slug": "brotli",
+          "about": "compress or decompress files in the format of Brotli"
+        },
+        {
+          "name": "bunzip2",
+          "slug": "bunzip2",
+          "about": "compress or decompress each FILE, or the standard input, in the format of bzip2"
+        },
+        {
+          "name": "bzcat",
+          "slug": "bzcat",
+          "about": "compress or decompress each FILE, or the standard input, in the format of bzip2"
+        },
+        {
+          "name": "bzcmp",
+          "slug": "bzcmp",
+          "about": "compare files that can be compressed, or FILE1 with the same file without its suffix. The options are those of cmp"
+        },
+        {
+          "name": "bzdiff",
+          "slug": "bzdiff",
+          "about": "compare files that can be compressed, or FILE1 with the same file without its suffix. The options are those of diff"
+        },
+        {
+          "name": "bzgrep",
+          "slug": "bzgrep",
+          "about": "find lines that match a pattern in files that can be compressed. The options are those of grep, but not -d, -R, -r, -Z, -z and the options about folders"
+        },
+        {
+          "name": "bzip2",
+          "slug": "bzip2",
+          "about": "compress or decompress each FILE, or the standard input, in the format of bzip2"
+        },
+        {
+          "name": "bzless",
+          "slug": "bzless",
+          "about": "show files that can be compressed, one screen at a time"
+        },
+        {
+          "name": "bzmore",
+          "slug": "bzmore",
+          "about": "show files that can be compressed, one screen at a time"
+        },
+        {
+          "name": "compress",
+          "slug": "compress",
+          "about": "compress files in the format .Z"
+        },
+        {
+          "name": "cpio",
+          "slug": "cpio",
+          "about": "copy files to and from archives, and from one folder to another"
+        },
+        {
+          "name": "funzip",
+          "slug": "funzip",
+          "about": "write the first member of a zip archive, or the data of a gzip file, to the standard output"
+        },
+        {
+          "name": "gunzip",
+          "slug": "gunzip",
+          "about": "compress or decompress each FILE, or the standard input, in the format of gzip"
+        },
+        {
+          "name": "gzcat",
+          "slug": "gzcat",
+          "about": "compress or decompress each FILE, or the standard input, in the format of gzip"
+        },
+        {
+          "name": "gzip",
+          "slug": "gzip",
+          "about": "compress or decompress each FILE, or the standard input, in the format of gzip"
+        },
+        {
+          "name": "lz4",
+          "slug": "lz4",
+          "about": "compress or decompress INPUT into OUTPUT, or the standard input into the standard output, in the format of lz4"
+        },
+        {
+          "name": "lz4cat",
+          "slug": "lz4cat",
+          "about": "compress or decompress INPUT into OUTPUT, or the standard input into the standard output, in the format of lz4"
+        },
+        {
+          "name": "lzcat",
+          "slug": "lzcat",
+          "about": "compress or decompress .xz and .lzma files, and decompress .lz files"
+        },
+        {
+          "name": "lzip",
+          "slug": "lzip",
+          "about": "compress or decompress files in the format of lzip"
+        },
+        {
+          "name": "lzma",
+          "slug": "lzma",
+          "about": "compress or decompress .xz and .lzma files, and decompress .lz files"
+        },
+        {
+          "name": "rar",
+          "slug": "rar",
+          "about": "make a RAR archive, or change one"
+        },
+        {
+          "name": "tar",
+          "slug": "tar",
+          "about": "store files in an archive, and list and extract them"
+        },
+        {
+          "name": "uncompress",
+          "slug": "uncompress",
+          "about": "decompress files in the format .Z"
+        },
+        {
+          "name": "unlz4",
+          "slug": "unlz4",
+          "about": "compress or decompress INPUT into OUTPUT, or the standard input into the standard output, in the format of lz4"
+        },
+        {
+          "name": "unlzma",
+          "slug": "unlzma",
+          "about": "compress or decompress .xz and .lzma files, and decompress .lz files"
+        },
+        {
+          "name": "unrar",
+          "slug": "unrar",
+          "about": "list or unpack a RAR archive"
+        },
+        {
+          "name": "unxz",
+          "slug": "unxz",
+          "about": "compress or decompress .xz and .lzma files, and decompress .lz files"
+        },
+        {
+          "name": "unzip",
+          "slug": "unzip",
+          "about": "list, test and extract the members of a zip archive"
+        },
+        {
+          "name": "unzstd",
+          "slug": "unzstd",
+          "about": "compress or decompress each INPUT into a file of its own, or the standard input into the standard output, in the format of zstd"
+        },
+        {
+          "name": "xz",
+          "slug": "xz",
+          "about": "compress or decompress .xz and .lzma files, and decompress .lz files"
+        },
+        {
+          "name": "xzcat",
+          "slug": "xzcat",
+          "about": "compress or decompress .xz and .lzma files, and decompress .lz files"
+        },
+        {
+          "name": "xzcmp",
+          "slug": "xzcmp",
+          "about": "compare files that can be compressed, or FILE1 with the same file without its suffix. The options are those of cmp"
+        },
+        {
+          "name": "xzdiff",
+          "slug": "xzdiff",
+          "about": "compare files that can be compressed, or FILE1 with the same file without its suffix. The options are those of diff"
+        },
+        {
+          "name": "xzegrep",
+          "slug": "xzegrep",
+          "about": "find lines that match a pattern in files that can be compressed. The options are those of grep, but not -d, -R, -r, -Z, -z and the options about folders"
+        },
+        {
+          "name": "xzfgrep",
+          "slug": "xzfgrep",
+          "about": "find lines that match a pattern in files that can be compressed. The options are those of grep, but not -d, -R, -r, -Z, -z and the options about folders"
+        },
+        {
+          "name": "xzgrep",
+          "slug": "xzgrep",
+          "about": "find lines that match a pattern in files that can be compressed. The options are those of grep, but not -d, -R, -r, -Z, -z and the options about folders"
+        },
+        {
+          "name": "xzless",
+          "slug": "xzless",
+          "about": "show files that can be compressed, one screen at a time. The options are those of less"
+        },
+        {
+          "name": "xzmore",
+          "slug": "xzmore",
+          "about": "show files that can be compressed, one screen at a time"
+        },
+        {
+          "name": "zcat",
+          "slug": "zcat",
+          "about": "compress or decompress each FILE, or the standard input, in the format of gzip"
+        },
+        {
+          "name": "zcmp",
+          "slug": "zcmp",
+          "about": "compare files that can be compressed, or FILE1 with the same file without its suffix. The options are those of cmp"
+        },
+        {
+          "name": "zdiff",
+          "slug": "zdiff",
+          "about": "compare files that can be compressed, or FILE1 with the same file without its suffix. The options are those of diff"
+        },
+        {
+          "name": "zegrep",
+          "slug": "zegrep",
+          "about": "search compressed files for an extended regular expression"
+        },
+        {
+          "name": "zfgrep",
+          "slug": "zfgrep",
+          "about": "search compressed files for a fixed string"
+        },
+        {
+          "name": "zforce",
+          "slug": "zforce",
+          "about": "give each gzip file the suffix .gz, so that gzip does not compress it again"
+        },
+        {
+          "name": "zgrep",
+          "slug": "zgrep",
+          "about": "find lines that match a pattern in files that can be compressed. The options are those of grep, but not -d, -R, -r, -Z, -z and the options about folders"
+        },
+        {
+          "name": "zip",
+          "slug": "zip",
+          "about": "add files to a zip archive, and delete members of it. -0 stores, -1 to -9 compress, and -6 is the default"
+        },
+        {
+          "name": "zipinfo",
+          "slug": "zipinfo",
+          "about": "list the members of a zip archive and their attributes"
+        },
+        {
+          "name": "zless",
+          "slug": "zless",
+          "about": "show files that can be compressed, one screen at a time. The options are those of less"
+        },
+        {
+          "name": "zmore",
+          "slug": "zmore",
+          "about": "show files that can be compressed, one screen at a time"
+        },
+        {
+          "name": "znew",
+          "slug": "znew",
+          "about": "compress .Z files again as .gz files: -t tests each new file first, -K keeps a .Z file that is smaller, and the other options are those of gzip"
+        },
+        {
+          "name": "zstd",
+          "slug": "zstd",
+          "about": "compress or decompress each INPUT into a file of its own, or the standard input into the standard output, in the format of zstd"
+        },
+        {
+          "name": "zstdcat",
+          "slug": "zstdcat",
+          "about": "compress or decompress each INPUT into a file of its own, or the standard input into the standard output, in the format of zstd"
+        }
+      ]
+    },
+    {
+      "title": "Checksums and encodings",
+      "slug": "checksums",
+      "applets": [
+        {
+          "name": "b2sum",
+          "slug": "b2sum",
+          "about": "print or check BLAKE2b checksums"
+        },
+        {
+          "name": "base32",
+          "slug": "base32",
+          "about": "Base32 encode or decode FILE, or the standard input, to the standard output"
+        },
+        {
+          "name": "base64",
+          "slug": "base64",
+          "about": "Base64 encode or decode FILE, or the standard input, to the standard output"
+        },
+        {
+          "name": "basenc",
+          "slug": "basenc",
+          "about": "encode or decode FILE, or the standard input, in the encoding of a flag"
+        },
+        {
+          "name": "cksum",
+          "slug": "cksum",
+          "about": "print or check checksums, by default the 32 bit CRC"
+        },
+        {
+          "name": "hd",
+          "slug": "hd",
+          "about": "show the bytes of files in hexadecimal, decimal, octal or characters"
+        },
+        {
+          "name": "hexdump",
+          "slug": "hexdump",
+          "about": "show the bytes of files in hexadecimal, decimal, octal or characters"
+        },
+        {
+          "name": "md5sum",
+          "slug": "md5sum",
+          "about": "print or check MD5 (128 bits) checksums"
+        },
+        {
+          "name": "od",
+          "slug": "od",
+          "about": "write the bytes of FILE in octal and other formats"
+        },
+        {
+          "name": "sha1sum",
+          "slug": "sha1sum",
+          "about": "print or check SHA1 (160 bits) checksums"
+        },
+        {
+          "name": "sha224sum",
+          "slug": "sha224sum",
+          "about": "print or check SHA224 (224 bits) checksums"
+        },
+        {
+          "name": "sha256sum",
+          "slug": "sha256sum",
+          "about": "print or check SHA256 (256 bits) checksums"
+        },
+        {
+          "name": "sha384sum",
+          "slug": "sha384sum",
+          "about": "print or check SHA384 (384 bits) checksums"
+        },
+        {
+          "name": "sha512sum",
+          "slug": "sha512sum",
+          "about": "print or check SHA512 (512 bits) checksums"
+        },
+        {
+          "name": "shasum",
+          "slug": "shasum",
+          "about": "print or check SHA checksums"
+        },
+        {
+          "name": "sum",
+          "slug": "sum",
+          "about": "print the 16 bit checksum of BSD or of System V"
+        },
+        {
+          "name": "uudecode",
+          "slug": "uudecode",
+          "about": "decode the files that uuencode wrote, or the standard input"
+        },
+        {
+          "name": "uuencode",
+          "slug": "uuencode",
+          "about": "encode a file as text, after a header with the name and the mode of the file"
+        },
+        {
+          "name": "xxd",
+          "slug": "xxd",
+          "about": "dump a file in hexadecimal, or turn a dump back into bytes"
+        }
+      ]
+    },
+    {
+      "title": "Network",
+      "slug": "network",
+      "applets": [
+        {
+          "name": "curl",
+          "slug": "curl",
+          "about": "send requests of HTTP and HTTPS, and write what the servers answer"
+        },
+        {
+          "name": "dig",
+          "slug": "dig",
+          "about": "ask a DNS server, and print its whole answer"
+        },
+        {
+          "name": "dnsdomainname",
+          "slug": "dnsdomainname",
+          "about": "print the DNS domain of the full name of the host"
+        },
+        {
+          "name": "drill",
+          "slug": "drill",
+          "about": "ask a DNS server, and follow DNSSEC"
+        },
+        {
+          "name": "hostname",
+          "slug": "hostname",
+          "about": "print the name of the host"
+        },
+        {
+          "name": "ip",
+          "slug": "ip",
+          "about": "show the addresses, links, routes and neighbors of the network"
+        },
+        {
+          "name": "ipaddr",
+          "slug": "ipaddr",
+          "about": "show the addresses of the network, as ip address"
+        },
+        {
+          "name": "iplink",
+          "slug": "iplink",
+          "about": "show the network interfaces, as ip link"
+        },
+        {
+          "name": "ipneigh",
+          "slug": "ipneigh",
+          "about": "show the neighbors on the network, as ip neighbor"
+        },
+        {
+          "name": "iproute",
+          "slug": "iproute",
+          "about": "show the routes, as ip route"
+        },
+        {
+          "name": "iprule",
+          "slug": "iprule",
+          "about": "show the rules of the routes, as ip rule"
+        },
+        {
+          "name": "mtr",
+          "slug": "mtr",
+          "about": "show the routers on the way to a host, with their loss and their times"
+        },
+        {
+          "name": "nc",
+          "slug": "nc",
+          "about": "open or accept a connection of TCP or UDP, and copy data over it"
+        },
+        {
+          "name": "netcat",
+          "slug": "netcat",
+          "about": "open or accept a connection of TCP or UDP, and copy data over it"
+        },
+        {
+          "name": "netstat",
+          "slug": "netstat",
+          "about": "show the connections and the listening sockets"
+        },
+        {
+          "name": "nmap",
+          "slug": "nmap",
+          "about": "scan hosts for open ports"
+        },
+        {
+          "name": "nslookup",
+          "slug": "nslookup",
+          "about": "look up a name or an address in the DNS"
+        },
+        {
+          "name": "ping",
+          "slug": "ping",
+          "about": "send echo requests of ICMP to a host, and show the replies"
+        },
+        {
+          "name": "ping6",
+          "slug": "ping6",
+          "about": "send echo requests of ICMP to a host, and show the replies"
+        },
+        {
+          "name": "scp",
+          "slug": "scp",
+          "about": "copy files between hosts over SSH"
+        },
+        {
+          "name": "sftp",
+          "slug": "sftp",
+          "about": "move files between hosts over SSH, at a prompt"
+        },
+        {
+          "name": "sftp-server",
+          "slug": "sftp-server",
+          "about": "serve files to sftp and scp, for sshd"
+        },
+        {
+          "name": "ss",
+          "slug": "ss",
+          "about": "show the sockets of the system"
+        },
+        {
+          "name": "ssh",
+          "slug": "ssh",
+          "about": "open a shell or run a command on another host"
+        },
+        {
+          "name": "ssh-add",
+          "slug": "ssh-add",
+          "about": "give a key to ssh-agent"
+        },
+        {
+          "name": "ssh-agent",
+          "slug": "ssh-agent",
+          "about": "hold the private keys of a login"
+        },
+        {
+          "name": "ssh-keygen",
+          "slug": "ssh-keygen",
+          "about": "make and change the keys of SSH"
+        },
+        {
+          "name": "sshd",
+          "slug": "sshd",
+          "about": "accept logins over SSH"
+        },
+        {
+          "name": "wget",
+          "slug": "wget",
+          "about": "fetch files over HTTP and HTTPS"
+        },
+        {
+          "name": "whois",
+          "slug": "whois",
+          "about": "ask a whois server about a domain name, an address or an AS number"
+        }
+      ]
+    },
+    {
+      "title": "Processes",
+      "slug": "processes",
+      "applets": [
+        {
+          "name": "btop",
+          "slug": "btop",
+          "about": "show the processors, the memory, the disks, the network and the processes"
+        },
+        {
+          "name": "chroot",
+          "slug": "chroot",
+          "about": "run a program with another root directory"
+        },
+        {
+          "name": "chrt",
+          "slug": "chrt",
+          "about": "run a program with a scheduling policy, or show and set the policy of a process"
+        },
+        {
+          "name": "env",
+          "slug": "env",
+          "about": "run a program in a changed environment, or print the environment"
+        },
+        {
+          "name": "flock",
+          "slug": "flock",
+          "about": "hold a lock on a file while a command runs"
+        },
+        {
+          "name": "fuser",
+          "slug": "fuser",
+          "about": "find the processes that use a file or a port"
+        },
+        {
+          "name": "getopt",
+          "slug": "getopt",
+          "about": "read the options of a shell script and write them so that the shell can read them back"
+        },
+        {
+          "name": "ionice",
+          "slug": "ionice",
+          "about": "run a program with an I/O scheduling class, or show and set the class of processes"
+        },
+        {
+          "name": "ipcrm",
+          "slug": "ipcrm",
+          "about": "remove objects of System V IPC and of POSIX"
+        },
+        {
+          "name": "ipcs",
+          "slug": "ipcs",
+          "about": "show the objects of System V IPC"
+        },
+        {
+          "name": "kill",
+          "slug": "kill",
+          "about": "send a signal to processes"
+        },
+        {
+          "name": "killall",
+          "slug": "killall",
+          "about": "send a signal to the processes that run commands of a name"
+        },
+        {
+          "name": "linux32",
+          "slug": "linux32",
+          "about": "run a program with another architecture and flags of personality"
+        },
+        {
+          "name": "linux64",
+          "slug": "linux64",
+          "about": "run a program with another architecture and flags of personality"
+        },
+        {
+          "name": "nice",
+          "slug": "nice",
+          "about": "run a program with another niceness, or print the niceness"
+        },
+        {
+          "name": "nohup",
+          "slug": "nohup",
+          "about": "run a program that goes on when the terminal hangs up"
+        },
+        {
+          "name": "pgrep",
+          "slug": "pgrep",
+          "about": "find processes by name and other criteria"
+        },
+        {
+          "name": "pidof",
+          "slug": "pidof",
+          "about": "write the IDs of the processes that run each program"
+        },
+        {
+          "name": "pkill",
+          "slug": "pkill",
+          "about": "find processes by name and other criteria"
+        },
+        {
+          "name": "pmap",
+          "slug": "pmap",
+          "about": "write the maps of the memory of processes"
+        },
+        {
+          "name": "printenv",
+          "slug": "printenv",
+          "about": "print the values of environment variables, or every variable"
+        },
+        {
+          "name": "ps",
+          "slug": "ps",
+          "about": "list processes"
+        },
+        {
+          "name": "pstree",
+          "slug": "pstree",
+          "about": "draw the processes as a tree"
+        },
+        {
+          "name": "pwdx",
+          "slug": "pwdx",
+          "about": "write the working folder of each process"
+        },
+        {
+          "name": "renice",
+          "slug": "renice",
+          "about": "change the nice values of processes: [-n|--relative] PRIORITY [-p|-g|-u] ID..."
+        },
+        {
+          "name": "setarch",
+          "slug": "setarch",
+          "about": "run a program with another architecture and flags of personality"
+        },
+        {
+          "name": "setpriv",
+          "slug": "setpriv",
+          "about": "run a program with other privileges"
+        },
+        {
+          "name": "setsid",
+          "slug": "setsid",
+          "about": "run a program in a new session"
+        },
+        {
+          "name": "sleep",
+          "slug": "sleep",
+          "about": "wait for the sum of the times NUMBER, in seconds, or with a suffix s, m, h or d"
+        },
+        {
+          "name": "taskset",
+          "slug": "taskset",
+          "about": "run a program with a CPU affinity, or show and set the affinity of a process"
+        },
+        {
+          "name": "time",
+          "slug": "time",
+          "about": "run a program, and then show the time and the resources that it used"
+        },
+        {
+          "name": "timeout",
+          "slug": "timeout",
+          "about": "run a program, and end it when the time runs out"
+        },
+        {
+          "name": "top",
+          "slug": "top",
+          "about": "show the processes that use the system most"
+        },
+        {
+          "name": "unshare",
+          "slug": "unshare",
+          "about": "run a program in new namespaces"
+        },
+        {
+          "name": "w",
+          "slug": "w",
+          "about": "write who is logged in and what they do"
+        },
+        {
+          "name": "watch",
+          "slug": "watch",
+          "about": "run a command again and again, and show its output"
+        },
+        {
+          "name": "xargs",
+          "slug": "xargs",
+          "about": "run a program with arguments read from the standard input"
+        }
+      ]
+    },
+    {
+      "title": "System",
+      "slug": "system",
+      "applets": [
+        {
+          "name": "arch",
+          "slug": "arch",
+          "about": "print the name of the machine"
+        },
+        {
+          "name": "cygpath",
+          "slug": "cygpath",
+          "about": "convert a path between the form of Windows and the form of the shell"
+        },
+        {
+          "name": "dmesg",
+          "slug": "dmesg",
+          "about": "write or control the ring buffer of the kernel"
+        },
+        {
+          "name": "free",
+          "slug": "free",
+          "about": "write the use of memory and swap"
+        },
+        {
+          "name": "hostid",
+          "slug": "hostid",
+          "about": "print the identifier of the host in hexadecimal"
+        },
+        {
+          "name": "iostat",
+          "slug": "iostat",
+          "about": "show the load of the processors and the disks"
+        },
+        {
+          "name": "logger",
+          "slug": "logger",
+          "about": "send a message to the system log"
+        },
+        {
+          "name": "lsblk",
+          "slug": "lsblk",
+          "about": "list the block devices"
+        },
+        {
+          "name": "lscpu",
+          "slug": "lscpu",
+          "about": "show the processors of the system"
+        },
+        {
+          "name": "lsmod",
+          "slug": "lsmod",
+          "about": "write the modules of the kernel"
+        },
+        {
+          "name": "mpstat",
+          "slug": "mpstat",
+          "about": "show the load of each processor"
+        },
+        {
+          "name": "nproc",
+          "slug": "nproc",
+          "about": "print the number of processors that the process can use"
+        },
+        {
+          "name": "sysctl",
+          "slug": "sysctl",
+          "about": "read and change the parameters of the kernel"
+        },
+        {
+          "name": "uname",
+          "slug": "uname",
+          "about": "print information about the system, the kernel name by default"
+        },
+        {
+          "name": "uptime",
+          "slug": "uptime",
+          "about": "write how long the system is up, the users and the load"
+        },
+        {
+          "name": "vmstat",
+          "slug": "vmstat",
+          "about": "show the use of memory, processors and disks"
+        }
+      ]
+    },
+    {
+      "title": "Users",
+      "slug": "users",
+      "applets": [
+        {
+          "name": "groups",
+          "slug": "groups",
+          "about": "print the groups of each USERNAME, or of the process"
+        },
+        {
+          "name": "id",
+          "slug": "id",
+          "about": "print the user and group IDs of each USER, or of the process"
+        },
+        {
+          "name": "last",
+          "slug": "last",
+          "about": "show the last logins, or those that failed as lastb"
+        },
+        {
+          "name": "lastb",
+          "slug": "lastb",
+          "about": "show the last logins, or those that failed as lastb"
+        },
+        {
+          "name": "logname",
+          "slug": "logname",
+          "about": "print the name of the user who logged in"
+        },
+        {
+          "name": "mesg",
+          "slug": "mesg",
+          "about": "show or change whether other users can write to your terminal"
+        },
+        {
+          "name": "nologin",
+          "slug": "nologin",
+          "about": "refuse a login politely"
+        },
+        {
+          "name": "pinky",
+          "slug": "pinky",
+          "about": "write what is known about users"
+        },
+        {
+          "name": "users",
+          "slug": "users",
+          "about": "write the names of the users who are logged in"
+        },
+        {
+          "name": "who",
+          "slug": "who",
+          "about": "write who is logged in"
+        },
+        {
+          "name": "whoami",
+          "slug": "whoami",
+          "about": "print the name of the effective user"
+        }
+      ]
+    },
+    {
+      "title": "Terminal",
+      "slug": "terminal",
+      "applets": [
+        {
+          "name": "clear",
+          "slug": "clear",
+          "about": "clear the screen of the terminal"
+        },
+        {
+          "name": "reset",
+          "slug": "reset",
+          "about": "reset the terminal"
+        },
+        {
+          "name": "stty",
+          "slug": "stty",
+          "about": "print or change the settings of a terminal"
+        },
+        {
+          "name": "tmux",
+          "slug": "tmux",
+          "about": "keep shells running in windows and panes that you can leave and join again"
+        },
+        {
+          "name": "tty",
+          "slug": "tty",
+          "about": "print the name of the terminal on the standard input"
+        }
+      ]
+    },
+    {
+      "title": "The shell",
+      "slug": "shell",
+      "applets": [
+        {
+          "name": "[",
+          "slug": "bracket",
+          "about": "check file types and compare values"
+        },
+        {
+          "name": "echo",
+          "slug": "echo",
+          "about": "write the arguments to the standard output, with a newline"
+        },
+        {
+          "name": "false",
+          "slug": "false",
+          "about": "do nothing, and fail"
+        },
+        {
+          "name": "printf",
+          "slug": "printf",
+          "about": "write the arguments under the control of the format"
+        },
+        {
+          "name": "pwd",
+          "slug": "pwd",
+          "about": "print the name of the working directory"
+        },
+        {
+          "name": "test",
+          "slug": "test",
+          "about": "check file types and compare values"
+        },
+        {
+          "name": "true",
+          "slug": "true",
+          "about": "do nothing, and end with the status 0"
+        },
+        {
+          "name": "yes",
+          "slug": "yes",
+          "about": "write a line with the strings, or y, again and again"
+        }
+      ]
+    }
+  ]
+}

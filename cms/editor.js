@@ -57,6 +57,42 @@ CMS.registerEditorComponent({
   toPreview: ({ label }) => `<p><strong>Live terminal</strong>: ${escape(label)}</p>`,
 });
 
+// ::applets{category="network"} or ::applets{names="tmux ssh"}, which
+// src/lib/applets.mjs reads.
+const appletsRE = /^::applets\{(category|names)="([^"\n]*)"\}$/m;
+
+CMS.registerEditorComponent({
+  id: "applets",
+  label: "Applets",
+  fields: [
+    { name: "by", label: "Choose by", widget: "select", options: ["category", "names"] },
+    { name: "value", label: "The category, or the names with a space between", widget: "string" },
+  ],
+  pattern: appletsRE,
+  fromBlock: (match) => ({ by: match[1], value: match[2] }),
+  toBlock: ({ by, value }) => `::applets{${by ?? "names"}="${(value ?? "").replaceAll('"', "")}"}`,
+  toPreview: ({ value }) => `<p><strong>Applets</strong>: ${escape(value)}</p>`,
+});
+
+// ::compare{table="network"}, which src/lib/compare.mjs reads.
+const compareRE = /^::compare\{table="([^"\n]*)"\}$/m;
+
+CMS.registerEditorComponent({
+  id: "compare",
+  label: "Comparison",
+  fields: [
+    {
+      name: "table",
+      label: "A category of applets, count or missing",
+      widget: "string",
+    },
+  ],
+  pattern: compareRE,
+  fromBlock: (match) => ({ table: match[1] }),
+  toBlock: ({ table }) => `::compare{table="${(table ?? "").replaceAll('"', "")}"}`,
+  toPreview: ({ table }) => `<p><strong>Comparison</strong>: ${escape(table)}</p>`,
+});
+
 // :::tabs, or :::tabs{sync="key"}, which src/lib/tabs.mjs reads. A tab is
 // ::::tab[label], its Markdown, and :::: on a line of its own. The block ends
 // at the first line ::: that follows a line ::::, so an aside in a tab, which

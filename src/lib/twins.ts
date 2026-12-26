@@ -4,6 +4,8 @@
 // a heading, and an aside by a line that names it. The pages and the twins
 // come from the same files, so they hold the same facts.
 import { getCollection, type CollectionEntry } from "astro:content";
+import { appletsMarkdown } from "./applets.mjs";
+import { compareMarkdown } from "./compare.mjs";
 import { castMarkdown } from "./cast.mjs";
 import { groups } from "./groups.mjs";
 import { terminalMarkdown } from "./terminal.mjs";
@@ -46,6 +48,8 @@ export function twin(p: Page, site: URL): string {
 // The lines of the directives of a page (D4).
 const castRE = /^::cast\[([^\]]*)\]\{([^}]*)\}\s*$/;
 const terminalRE = /^::terminal(?:\[[^\]]*\])?\s*$/;
+const appletsRE = /^::applets\{([^}]*)\}\s*$/;
+const compareRE = /^::compare\{table="([^"]*)"\}\s*$/;
 const openRE = /^(:{3,})([a-z]+)(?:\[([^\]]*)\])?(?:\{[^}]*\})?\s*$/;
 const closeRE = /^:{3,}\s*$/;
 const fenceRE = /^(`{3,}|~{3,})/;
@@ -86,6 +90,19 @@ export function expand(md: string, where: string): string {
     }
     if (terminalRE.test(line)) {
       out.push(terminalMarkdown(where));
+      continue;
+    }
+    const a = line.match(appletsRE);
+    if (a) {
+      const names = Object.fromEntries(
+        [...a[1].matchAll(/\b([a-z]+)="([^"]*)"/g)].map((m) => [m[1], m[2]])
+      );
+      out.push(appletsMarkdown(names, where));
+      continue;
+    }
+    const t = line.match(compareRE);
+    if (t) {
+      out.push(compareMarkdown(t[1], where));
       continue;
     }
     const o = line.match(openRE);

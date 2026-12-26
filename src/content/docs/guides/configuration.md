@@ -68,11 +68,16 @@ hail reads your inputrc file first, and then the lines of `editor.bindings`, as 
 
 ```bash
 z foo        # go to the best directory that matches foo
+z foo bar    # go to the best directory that matches foo, and then bar
 z -l foo     # list the directories that match foo, with their ranks
+z -e foo     # print the best match, and stay
+z -r foo     # rank by how often you used a directory
+z -t foo     # rank by how recently you used a directory
+z -c foo     # match only below the working directory
 z -x         # remove the working directory from ~/.z
 ```
 
-`z` is off by default. It is written in Go, and hail runs no script for it. `z -l` writes the list to the standard error, as z.sh does. hail and bash with z.sh can share the same `~/.z`.
+`z` is off by default. It is a builtin, and hail runs no script for it. It reads the variables of z.sh: `_Z_DATA`, `_Z_MAX_SCORE`, `_Z_EXCLUDE_DIRS`, `_Z_OWNER`, `_Z_NO_RESOLVE_SYMLINKS` and `_Z_NO_PROMPT_COMMAND`. `_Z_EXCLUDE_DIRS` is an array, so set it in a script of `source`. `z -l` writes the list to the standard error, as z.sh does. hail and bash with z.sh can share the same `~/.z`.
 
 ## The startup files of bash
 

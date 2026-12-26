@@ -99,7 +99,10 @@ func TestTerminal(t *testing.T) {
 		{`echo "zone: <$TZ> $(date +%Z) $(printf '%(%Z)T' -1)"`, "zone: <Asia/Tokyo> JST JST"},
 		// The build knows the release of hail, as the kernel release of the
 		// page and as $HAIL_VERSION (W15).
-		{`echo "rel: $(uname -r) $HAIL_VERSION" | tr a-z A-Z`, "REL: " + strings.ToUpper(strings.TrimPrefix(version, "v")+" "+version)},
+		// One line for each, because a version such as that of a commit is
+		// long, and the terminal has 80 columns.
+		{`echo "rel: $(uname -r)" | tr a-z A-Z`, "REL: " + strings.ToUpper(strings.TrimPrefix(version, "v"))},
+		{`echo "ver: $HAIL_VERSION" | tr a-z A-Z`, "VER: " + strings.ToUpper(version)},
 	} {
 		if err := chromedp.Do(p.ctx, chromedp.KeyEvent(c.line+"\r")); err != nil {
 			t.Fatalf("typing %q: %v", c.line, err)
@@ -208,7 +211,7 @@ func TestPrefetch(t *testing.T) {
 
 	files := []string{"/try/main.wasm", "/try/wasm_exec.js", "/try/worker.js"}
 	p := openTab(t, browser, base)
-	p.load("dark", "/project/status/")
+	p.load("dark", "/project/limits/")
 	p.waitFor("the page prefetches the build", time.Minute, `(() => {
 		const done = performance.getEntriesByType("resource")
 			.filter((e) => e.name.includes("/try/") && e.responseEnd > 0);

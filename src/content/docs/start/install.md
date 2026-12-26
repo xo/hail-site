@@ -39,7 +39,7 @@ sudo dnf install hail
 ::::
 :::
 
-The apt and the RPM repositories sign with the key whose fingerprint is `676217B50889051349CA59A528421EF60123BBBF`. The packages hold the builds of a release, which hold no applets.
+The apt and the RPM repositories sign with the key whose fingerprint is `676217B50889051349CA59A528421EF60123BBBF`.
 
 ## From source
 
@@ -47,16 +47,16 @@ To build hail, you need [Go](https://go.dev/dl/) 1.27.4 or later, the version th
 
 :::tabs{sync="install"}
 ::::tab[go install]
-Install the shell into `$GOBIN`, which is `~/go/bin` by default:
+Install hail into `$GOBIN`, which is `~/go/bin` by default. The first build compiles Perl and Python, and needs about 5 GB of memory:
 
 ```sh
 CGO_ENABLED=0 go install github.com/xo/hail@latest
 ```
 
-To include every applet, add the build tag `applets`:
+To leave Perl and Python out, add two build tags. The [applets guide](/guides/applets/#choose-the-applets-of-a-build) has the others:
 
 ```sh
-CGO_ENABLED=0 go install -tags applets github.com/xo/hail@latest
+CGO_ENABLED=0 go install -tags no_applet_perl,no_applet_python,no_applet_python3 github.com/xo/hail@latest
 ```
 ::::
 ::::tab[From a clone]
@@ -69,13 +69,13 @@ CGO_ENABLED=0 go build .
 ```
 ::::
 ::::tab[TinyGo (Linux)]
-On Linux, you can build hail with [TinyGo](https://tinygo.org). Give TinyGo the flag `-stack-size=8MB`, which hail needs for a deep recursion:
+On Linux, you can build hail with [TinyGo](https://tinygo.org). Give TinyGo the flag `-stack-size=8MB`, which hail needs for a deep recursion, and the tag `noasm`:
 
 ```sh
-tinygo build -stack-size=8MB .
+tinygo build -tags noasm -stack-size=8MB .
 ```
 
-TinyGo on macOS, Windows, FreeBSD and NetBSD is not supported. Use Go there.
+Such a build has no Perl, no Python and no tmux. TinyGo on the other systems is not supported. Use Go there.
 ::::
 :::
 
@@ -90,13 +90,13 @@ hail -c 'echo "$BASH_VERSION"'
 
 ## Releases
 
-The first release of hail is v0.1.0, and the latest is v0.2.0. The [Releases page](https://github.com/xo/hail/releases) of the repository lists each release with its builds:
+The [Releases page](https://github.com/xo/hail/releases) of the repository has these builds of each release:
 
 - Linux, macOS and Windows on amd64 and arm64.
-- FreeBSD and NetBSD on amd64.
+- FreeBSD, NetBSD and OpenBSD on amd64.
 - The builds of TinyGo for WASI, `wasip1` and `wasip2`, and for the browser.
 
-Each build is an archive, a `.zip` for Windows and a `.tar.bz2` for the others. It holds the program, `hail`, `hail.exe` or `hail.wasm`, and the file `LICENSE`. The archive for the browser also holds the `wasm_exec.js` of TinyGo. The builds of a release hold no applets. For the applets, build hail with the build tag `applets`. The full build of hail also holds `python3`, `python` and `perl`. Read [Applets](/guides/applets/).
+Each build is an archive, a `.zip` for Windows and a `.tar.bz2` for the others. It holds the program, `hail`, `hail.exe` or `hail.wasm`, and the file `LICENSE`. The archive for the browser also holds the `wasm_exec.js` of TinyGo.
 
 ## The help texts of bash
 

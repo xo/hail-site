@@ -95,7 +95,7 @@ func TestRecordings(t *testing.T) {
 
 	t.Run("a page with no recording", func(t *testing.T) {
 		p := openTab(t, browser, base)
-		p.load("light", "/project/status/")
+		p.load("light", "/project/limits/")
 		for _, u := range p.requestURLs() {
 			if strings.Contains(u, "ghostty-web") {
 				t.Errorf("the page loads %s", u)

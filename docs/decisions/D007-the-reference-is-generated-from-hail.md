@@ -10,7 +10,10 @@ runs it, and writes:
 - `reference/builtins.md`, from `compgen -b`, `help -d` and `help NAME`
 - `reference/styles.md`, from `hail --list-styles`
 - `reference/applets/`, a page for each applet of `applets/manifest.yaml`
-  of hail, with its `--help`
+  of hail, with its `--help`, and with an example from `cmd/gen/applets.yaml`
+  and the output that hail gives for it
+- `src/data/applets.json`, the applets by category, for the menu and for the
+  directive `::applets`
 
 The generator runs hail with a time limit of 10 seconds, a cap of 1 MB on its
 output, and an environment of its own.

@@ -27,7 +27,7 @@ the folder, a group in `src/lib/groups.mjs`, and a file in
 ```md
 ---
 title: Applets
-description: hail holds 181 applets, such as ls, sort, wc and nano, that run without a program of their own.
+description: How to run, link, install and choose the commands inside hail, such as ls, ssh, tmux and python3.
 sidebar:
   order: 6
 ---
@@ -72,12 +72,14 @@ Code, because transit has no grammar for them.
 
 A page holds Markdown and these directives, and nothing else (D4):
 
-| Directive                                      | What it shows                                                                                                      |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `::cast[caption]{name="tour"}`                 | the recording `public/casts/tour.cast`, and its text. An optional `poster="0:12"` shows that frame before it plays |
-| `::terminal[label]`                            | the live terminal of hail, behind a button with the label (D14)                                                    |
-| `:::note`, `:::tip`, `:::caution`, `:::danger` | Starlight's asides, ended by `:::`                                                                                 |
-| `:::tabs`                                      | tabs, one for each choice of the reader, such as a system. See below                                               |
+| Directive                                      | What it shows                                                                                                                                   |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `::cast[caption]{name="tour"}`                 | the recording `public/casts/tour.cast`, and its text. An optional `poster="0:12"` shows that frame before it plays                              |
+| `::terminal[label]`                            | the live terminal of hail, behind a button with the label (D14)                                                                                 |
+| `::applets{category="network"}`                | a grid of the applets of a category, or of `names="tmux ssh"`, with a link to the page of each one                                              |
+| `::compare{table="network"}`                   | a table of the applets of a category, with a mark for each project of `src/data/projects.json`. `count` and `missing` give the other two tables |
+| `:::note`, `:::tip`, `:::caution`, `:::danger` | Starlight's asides, ended by `:::`                                                                                                              |
+| `:::tabs`                                      | tabs, one for each choice of the reader, such as a system. See below                                                                            |
 
 [RECORDING.md](RECORDING.md) says how to make a recording.
 
@@ -116,6 +118,21 @@ The pages of `reference/` list the command line options, the builtins, the
 styles and the applets of hail. Nobody writes them, and the editor does not
 show them. `cmd/gen` writes them from the hail of `recordings/hail-version`.
 When that file moves, run `go run ./cmd/gen`.
+
+An applet has a category and an example in `cmd/gen/applets.yaml`. `cmd/gen`
+runs the example in hail, with no other program on `PATH`, and writes its output
+into the page. It stops when an applet has no category, so a new applet of hail
+needs a line there. An example under `show` does not run, because it needs the
+network, a terminal or root, or prints something else on each machine. `cmd/gen`
+also writes `src/data/applets.json`, which the menu and `::applets` read.
+
+`src/data/projects.json` holds the commands of the other projects, for
+`project/comparison`. `commands` are those of a default build, and `optional`
+those that a build must turn on. The names come from the source of the version
+that the file gives: the manual pages of coreutils, `--list` of a default build
+of BusyBox and toybox, the folders of the programs in uutils, turtle and u-root,
+and the features of the crate `brush-coreutils-builtins`. The names of shells and
+of builtins that only a shell has are not in it.
 
 Each item has an anchor, so that a guide can link to it:
 

@@ -17,7 +17,9 @@ A build of hail with its applets gives a shell and the standard commands in one 
 | hail, Go, with applets | 1 | 28.76 | 20.70 |
 | hail, TinyGo, with applets | 1 | 51.98 | 10.82 |
 
-Without symbols, a TinyGo build of hail with its applets is 10.82 MB. Packed with upx, it is 2.45 MB, but it then takes about 110 ms to start.
+hail has more applets since then, and now also Perl, Python and tmux. On 2026-12-26, a build by Go without symbols is 90 MB with every applet, 34 MB without Perl and Python, and 12 MB with no applet.
+
+On 2026-12-09, a TinyGo build of hail with its applets and without symbols was 10.82 MB. Packed with upx, it is 2.45 MB, but it then takes about 110 ms to start.
 
 ## Start time
 

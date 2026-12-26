@@ -10,8 +10,9 @@ in ghostty-web. The page `start/try` holds it, through the directive
 ## How
 
 - `scripts/web.sh` builds the hail of `recordings/hail-version` with TinyGo,
-  `-target wasm -no-debug -stack-size=8MB`, with the tag of each applet
-  that builds there. It copies the `wasm_exec.js` of that TinyGo and
+  `-target wasm -no-debug -stack-size=8MB -tags noasm`, with every applet
+  that builds there. Until 2026-12-26 it named the tag of each applet,
+  because hail left the applets out by default. It copies the `wasm_exec.js` of that TinyGo and
   `web/static/worker.js` of that hail. It writes them to `public/try/`,
   which git ignores, from a cache under `$XDG_CACHE_HOME/hail-site/web/`.
 - `src/scripts/terminal.ts` does what `web/static/page.js` of hail does,

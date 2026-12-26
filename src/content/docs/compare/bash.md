@@ -48,6 +48,6 @@ Over the YAML cases that need no terminal, the median peak memory is 3.6 MB for 
 ## When to use bash and not hail
 
 - You need the speed of bash on a script that parses or sources large files.
-- You need a feature that [Status](/project/status/) lists as missing.
+- You need a feature that [Limits](/project/limits/) lists as missing.
 - You need the exact text of `help` from bash. hail gives a short text of its own, unless it is built with the tag `gnubash`.
 - You need signed builds. The builds of hail v0.1.0 are not signed.
