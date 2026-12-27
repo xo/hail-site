@@ -37,7 +37,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `ts --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `ts --help` prints in hail `v0.4.0`.
 
 ```text
 ts put a timestamp in front of each line of the standard input

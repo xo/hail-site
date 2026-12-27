@@ -9,6 +9,8 @@ description: "tmux in hail, a bash shell in pure Go: keep shells running in wind
 
 It is a port of tmux to pure Go, with the commands, the keys, the options and the files of tmux.
 
+`hail --manual=tmux` shows its manual on every system, and the manual names what differs in hail.
+
 The first `tmux` starts a server, which is one more copy of hail. The server goes on when the shell or the terminal ends, and `tmux attach` connects to it again. After an update of hail, `tmux kill-server` ends the old server.
 
 A new pane opens the shell that `SHELL` names. To open hail in each pane, give tmux the path of hail:

@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/du@latest
 
 ## Help
 
-This is what `du --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `du --help` prints in hail `v0.4.0`.
 
 ```text
 du show the disk usage of each FILE, and of each directory under it

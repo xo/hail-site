@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/rm@latest
 
 ## Help
 
-This is what `rm --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `rm --help` prints in hail `v0.4.0`.
 
 ```text
 rm remove each FILE

@@ -31,7 +31,7 @@ The build of hail for a browser does not have it.
 
 ## Help
 
-This is what `lscpu --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `lscpu --help` prints in hail `v0.4.0`.
 
 ```text
 lscpu show the processors of the system
@@ -65,6 +65,6 @@ Flags:
 
 ## Related applets
 
-System: [`arch`](/reference/applets/arch/), [`cygpath`](/reference/applets/cygpath/), [`dmesg`](/reference/applets/dmesg/), [`free`](/reference/applets/free/), [`hostid`](/reference/applets/hostid/), [`iostat`](/reference/applets/iostat/), [`logger`](/reference/applets/logger/), [`lsblk`](/reference/applets/lsblk/), [`lsmod`](/reference/applets/lsmod/), [`mpstat`](/reference/applets/mpstat/), [`nproc`](/reference/applets/nproc/), [`sysctl`](/reference/applets/sysctl/), [`uname`](/reference/applets/uname/), [`uptime`](/reference/applets/uptime/), [`vmstat`](/reference/applets/vmstat/).
+System: [`arch`](/reference/applets/arch/), [`blkid`](/reference/applets/blkid/), [`cygpath`](/reference/applets/cygpath/), [`dmesg`](/reference/applets/dmesg/), [`findfs`](/reference/applets/findfs/), [`findmnt`](/reference/applets/findmnt/), [`free`](/reference/applets/free/), [`hostid`](/reference/applets/hostid/), [`iostat`](/reference/applets/iostat/), [`logger`](/reference/applets/logger/), [`losetup`](/reference/applets/losetup/), [`lsblk`](/reference/applets/lsblk/), [`lsmem`](/reference/applets/lsmem/), [`lsmod`](/reference/applets/lsmod/), [`lspci`](/reference/applets/lspci/), [`lsscsi`](/reference/applets/lsscsi/), [`lsusb`](/reference/applets/lsusb/), [`mount`](/reference/applets/mount/), [`mpstat`](/reference/applets/mpstat/), [`nproc`](/reference/applets/nproc/), [`sysctl`](/reference/applets/sysctl/), [`umount`](/reference/applets/umount/), [`uname`](/reference/applets/uname/), [`uptime`](/reference/applets/uptime/), [`vmstat`](/reference/applets/vmstat/).
 
 [Every applet](/reference/applets/) is on one page.

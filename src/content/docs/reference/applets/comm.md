@@ -36,7 +36,7 @@ go install github.com/xo/hail/cmd/comm@latest
 
 ## Help
 
-This is what `comm --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `comm --help` prints in hail `v0.4.0`.
 
 ```text
 comm compare the sorted files FILE1 and FILE2 line by line

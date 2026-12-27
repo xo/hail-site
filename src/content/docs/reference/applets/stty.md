@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/stty@latest
 
 ## Help
 
-This is what `stty --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `stty --help` prints in hail `v0.4.0`.
 
 ```text
 stty print or change the settings of a terminal

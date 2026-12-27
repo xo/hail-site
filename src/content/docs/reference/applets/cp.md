@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/cp@latest
 
 ## Help
 
-This is what `cp --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `cp --help` prints in hail `v0.4.0`.
 
 ```text
 cp copy SOURCE to DEST, or each SOURCE into DIRECTORY

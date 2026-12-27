@@ -1,5 +1,5 @@
 {
-  "version": "v0.3.2-0.20261226115855-ca5ceff5eadf",
+  "version": "v0.4.0",
   "categories": [
     {
       "title": "Files and folders",
@@ -660,6 +660,16 @@
           "about": "compress or decompress .xz and .lzma files, and decompress .lz files"
         },
         {
+          "name": "lzop",
+          "slug": "lzop",
+          "about": "compress each FILE into FILE.lzo, or the standard input into the standard output, in the format of lzop"
+        },
+        {
+          "name": "lzopcat",
+          "slug": "lzopcat",
+          "about": "compress each FILE into FILE.lzo, or the standard input into the standard output, in the format of lzop"
+        },
+        {
           "name": "rar",
           "slug": "rar",
           "about": "make a RAR archive, or change one"
@@ -683,6 +693,11 @@
           "name": "unlzma",
           "slug": "unlzma",
           "about": "compress or decompress .xz and .lzma files, and decompress .lz files"
+        },
+        {
+          "name": "unlzop",
+          "slug": "unlzop",
+          "about": "compress each FILE into FILE.lzo, or the standard input into the standard output, in the format of lzop"
         },
         {
           "name": "unrar",
@@ -851,6 +866,11 @@
           "about": "print or check checksums, by default the 32 bit CRC"
         },
         {
+          "name": "gpgv",
+          "slug": "gpgv",
+          "about": "check the signatures of a file against trusted keys"
+        },
+        {
           "name": "hd",
           "slug": "hd",
           "about": "show the bytes of files in hexadecimal, decimal, octal or characters"
@@ -945,6 +965,11 @@
           "name": "drill",
           "slug": "drill",
           "about": "ask a DNS server, and follow DNSSEC"
+        },
+        {
+          "name": "git",
+          "slug": "git",
+          "about": "fetch the source of a project and check it out"
         },
         {
           "name": "hostname",
@@ -1153,6 +1178,16 @@
           "about": "run a program with another architecture and flags of personality"
         },
         {
+          "name": "lsns",
+          "slug": "lsns",
+          "about": "list the namespaces of the system"
+        },
+        {
+          "name": "lsof",
+          "slug": "lsof",
+          "about": "list the files and the ports that processes have open"
+        },
+        {
           "name": "nice",
           "slug": "nice",
           "about": "run a program with another niceness, or print the niceness"
@@ -1161,6 +1196,11 @@
           "name": "nohup",
           "slug": "nohup",
           "about": "run a program that goes on when the terminal hangs up"
+        },
+        {
+          "name": "nsenter",
+          "slug": "nsenter",
+          "about": "run a program in the namespaces of another process"
         },
         {
           "name": "pgrep",
@@ -1279,6 +1319,11 @@
           "about": "print the name of the machine"
         },
         {
+          "name": "blkid",
+          "slug": "blkid",
+          "about": "show the label, the UUID and the type of what devices hold"
+        },
+        {
           "name": "cygpath",
           "slug": "cygpath",
           "about": "convert a path between the form of Windows and the form of the shell"
@@ -1287,6 +1332,16 @@
           "name": "dmesg",
           "slug": "dmesg",
           "about": "write or control the ring buffer of the kernel"
+        },
+        {
+          "name": "findfs",
+          "slug": "findfs",
+          "about": "find the device with a label or a UUID"
+        },
+        {
+          "name": "findmnt",
+          "slug": "findmnt",
+          "about": "find a mounted file system"
         },
         {
           "name": "free",
@@ -1309,6 +1364,11 @@
           "about": "send a message to the system log"
         },
         {
+          "name": "losetup",
+          "slug": "losetup",
+          "about": "show and set up loop devices, whose content is a file"
+        },
+        {
           "name": "lsblk",
           "slug": "lsblk",
           "about": "list the block devices"
@@ -1319,9 +1379,34 @@
           "about": "show the processors of the system"
         },
         {
+          "name": "lsmem",
+          "slug": "lsmem",
+          "about": "list the ranges of the memory of the system"
+        },
+        {
           "name": "lsmod",
           "slug": "lsmod",
           "about": "write the modules of the kernel"
+        },
+        {
+          "name": "lspci",
+          "slug": "lspci",
+          "about": "list the devices of PCI"
+        },
+        {
+          "name": "lsscsi",
+          "slug": "lsscsi",
+          "about": "list the devices or the hosts of SCSI and NVMe"
+        },
+        {
+          "name": "lsusb",
+          "slug": "lsusb",
+          "about": "list the devices of USB"
+        },
+        {
+          "name": "mount",
+          "slug": "mount",
+          "about": "show, make and change mounts"
         },
         {
           "name": "mpstat",
@@ -1337,6 +1422,11 @@
           "name": "sysctl",
           "slug": "sysctl",
           "about": "read and change the parameters of the kernel"
+        },
+        {
+          "name": "umount",
+          "slug": "umount",
+          "about": "take mounts away"
         },
         {
           "name": "uname",

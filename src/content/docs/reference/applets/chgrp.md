@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/chgrp@latest
 
 ## Help
 
-This is what `chgrp --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `chgrp --help` prints in hail `v0.4.0`.
 
 ```text
 chgrp change the group of each FILE to GROUP

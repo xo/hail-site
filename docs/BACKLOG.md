@@ -292,7 +292,9 @@ recording. The home page, `guides/interactive-shell`, `guides/configuration` and
 `guides/z` and `guides/interactive-shell` give the state directory of hail, which
 D116 of hail holds.
 
-## W24. git in the list of the home page
+## W24. git in the list of the home page: Done
 
 On 2026-12-27 the maintainer asked to take `git-icdiff` out of the applets that the home
-page shows, and to put `git` there when hail has the applet. The first part is done.
+page shows, and to put `git` there when hail has the applet. hail v0.4.0 has it. On
+2026-12-28 `recordings/hail-version` moved to `v0.4.0`. Every recording, the reference with
+its 302 applets, the browser build and the sizes and start times come from that release.

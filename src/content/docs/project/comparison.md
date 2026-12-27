@@ -74,21 +74,21 @@ A build of hail with its applets gives a shell and the standard commands in one 
 
 <!-- measure:sizes. Made by scripts/measure.sh. Do not edit. -->
 
-Measured on 2026-12-27 with hail `v0.3.2-0.20261226115855-ca5ceff5eadf`, on Linux on amd64. Sizes are in MB of 10^6 bytes.
+Measured on 2026-12-28 with hail `v0.4.0`, on Linux on amd64. Sizes are in MB of 10^6 bytes.
 
 | What | Commands | Files | Size | Without symbols |
 | --- | ---: | ---: | ---: | ---: |
-| bash, the programs of the system that the applets of hail follow, and their shared libraries | 256 | 330 | 111.9 | 111.9 |
+| bash, the programs of the system that the applets of hail follow, and their shared libraries | 270 | 352 | 120.8 | 120.8 |
 | BusyBox | 404 | 1 | 1.1 | 1.1 |
 | toybox | 237 | 1 | 0.5 | 0.5 |
 | brush with the commands of uutils | 85 | 1 | 17.4 | 17.4 |
 | uutils, one program for every command | 107 | 1 | 19.0 | 19.0 |
 | turtle, as `turtlebox` | 106 | 1 | 10.2 | 6.7 |
 | u-root, the commands of `cmds/core` in one program | 114 | 1 | 16.2 | 16.2 |
-| hail, every applet | 283 | 1 | 141.4 | 98.0 |
-| hail, without Perl and Python | 280 | 1 | 61.5 | 42.1 |
-| hail, no applets, the shell alone | 0 | 1 | 19.0 | 12.8 |
-| hail, built with TinyGo | 274 | 1 | 102.2 | 19.7 |
+| hail, every applet | 301 | 1 | 153.5 | 106.3 |
+| hail, without Perl and Python | 298 | 1 | 73.6 | 50.4 |
+| hail, no applets, the shell alone | 0 | 1 | 19.4 | 13.2 |
+| hail, built with TinyGo | 291 | 1 | 109.7 | 21.3 |
 
 <!-- /measure -->
 
@@ -98,20 +98,20 @@ Every program is built with the default options of its project, and "Without sym
 
 <!-- measure:starts. Made by scripts/measure.sh. Do not edit. -->
 
-The time to run the command `true`, the shortest of 1000 runs, in milliseconds. The processor is Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz. Other programs ran on the host at the same time, so the times are longer than on a quiet host.
+The time to run the command `true`, the shortest of 1000 runs, in milliseconds. The processor is Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz.
 
 | What | Time |
 | --- | ---: |
-| GNU coreutils | 0.7 |
+| GNU coreutils | 0.8 |
 | BusyBox | 1.0 |
 | toybox | 1.0 |
-| brush with the commands of uutils | 2.5 |
+| brush with the commands of uutils | 2.9 |
 | uutils, one program for every command | 2.7 |
-| turtle, as `turtlebox` | 2.9 |
-| u-root, the commands of `cmds/core` in one program | 5.2 |
-| hail, every applet | 7.4 |
-| hail, without Perl and Python | 7.2 |
-| hail, built with TinyGo | 2.8 |
+| turtle, as `turtlebox` | 3.1 |
+| u-root, the commands of `cmds/core` in one program | 6.6 |
+| hail, every applet | 8.7 |
+| hail, without Perl and Python | 8.8 |
+| hail, built with TinyGo | 3.6 |
 
 <!-- /measure -->
 

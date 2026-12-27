@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/stat@latest
 
 ## Help
 
-This is what `stat --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `stat --help` prints in hail `v0.4.0`.
 
 ```text
 stat show the status of each FILE, or of its file system

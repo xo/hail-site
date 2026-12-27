@@ -38,7 +38,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `head --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `head --help` prints in hail `v0.4.0`.
 
 ```text
 head write the first part of each file to the standard output

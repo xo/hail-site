@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/join@latest
 
 ## Help
 
-This is what `join --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `join --help` prints in hail `v0.4.0`.
 
 ```text
 join join the lines of FILE1 and FILE2 that have the same join field

@@ -38,7 +38,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `tee --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `tee --help` prints in hail `v0.4.0`.
 
 ```text
 tee copy the standard input to the standard output and to each file

@@ -39,7 +39,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `tsort --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `tsort --help` prints in hail `v0.4.0`.
 
 ```text
 tsort write the tokens of the pairs in FILE in an order that keeps each pair

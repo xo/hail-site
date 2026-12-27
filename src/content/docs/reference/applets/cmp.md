@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/cmp@latest
 
 ## Help
 
-This is what `cmp --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `cmp --help` prints in hail `v0.4.0`.
 
 ```text
 cmp compare two files byte by byte

@@ -55,7 +55,7 @@ An interactive shell runs it as a job of its own, so Ctrl-Z stops it.
 
 ## Help
 
-This is what `nano --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `nano --help` prints in hail `v0.4.0`.
 
 ```text
 nano edit a text file, with the keys of GNU nano

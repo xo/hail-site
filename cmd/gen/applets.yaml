@@ -232,6 +232,9 @@
     unlz4: lz4 -q fruits.txt f.lz4 && unlz4 -q f.lz4 out.txt && head -n 1 out.txt
     lz4cat: lz4 -q fruits.txt f.lz4 && lz4cat f.lz4 | head -n 1
     brotli: brotli -k fruits.txt && brotli -dc fruits.txt.br | head -n 1
+    lzop: lzop -q fruits.txt && lzop -dc fruits.txt.lzo | head -n 1
+    unlzop: lzop -q -U fruits.txt && unlzop -q fruits.txt.lzo && ls fruits*
+    lzopcat: lzop -q fruits.txt && lzopcat fruits.txt.lzo | head -n 1
   show:
     zless: zless build.log.gz
     zmore: zmore build.log.gz
@@ -244,6 +247,8 @@
     compress: compress files in the format .Z
     uncompress: decompress files in the format .Z
     lzip: compress or decompress files in the format of lzip
+    lzopcat: write what files in the format of lzop hold
+    unlzop: decompress files in the format of lzop
     rar: make a RAR archive, or change one
     unrar: list or unpack a RAR archive
     zegrep: search compressed files for an extended regular expression
@@ -273,9 +278,12 @@
     xxd: echo hail | xxd
     uuencode: uuencode fruits.txt fruits.txt | head -n 1
     uudecode: uuencode fruits.txt copy.txt | uudecode && head -n 1 copy.txt
+  show:
+    gpgv: gpgv --keyring ./keys.gpg hello.tar.gz.sig hello.tar.gz
 - title: Network
   slug: network
   show:
+    git: git clone --depth 1 https://github.com/xo/hail
     curl: curl -fsSL https://hail.xoxo.sh/llms.txt
     wget: wget -qO- https://hail.xoxo.sh/llms.txt
     ssh: ssh user@example.com uptime
@@ -307,6 +315,7 @@
     hostname: hostname
     dnsdomainname: dnsdomainname
   about:
+    git: fetch the source of a project and check it out
     dig: ask a DNS server, and print its whole answer
     drill: ask a DNS server, and follow DNSSEC
     nslookup: look up a name or an address in the DNS
@@ -330,6 +339,10 @@
     ssh-keygen: make and change the keys of SSH
     sshd: accept logins over SSH
   note:
+    git: |
+      It is for a machine that has no Git: it clones a project with its submodules, checks out a branch, a tag or a commit, and leaves the rest to the compiler of the system. It also makes simple commits and pushes them. It cannot merge, rebase or sign, and a command that it does not have ends with a message.
+
+      It uses the library [go-git](https://github.com/go-git/go-git).
     nmap: |
       It takes options of Nmap by the same names, and writes the same forms of output, because scripts read them. It scans with connections of TCP, as the option `-sT` of Nmap does. Each other option of Nmap fails with a message that gives the reason. Scan only hosts that you have the permission to scan.
     ssh: |
@@ -362,6 +375,7 @@
     kill: kill -TERM 1234
     killall: killall -v sleep
     fuser: fuser -v 8080/tcp
+    lsof: lsof -i :8080
     pmap: pmap -x $$
     pwdx: pwdx $$
     nice: nice -n 10 make
@@ -374,6 +388,8 @@
     watch: watch -n 1 df -h
     w: w
     unshare: unshare --map-root-user whoami
+    nsenter: sudo hail --applet=nsenter -t 1234 -n ip addr
+    lsns: lsns -t net
     chroot: sudo hail --applet=chroot /srv/debian /bin/sh
     setpriv: setpriv --no-new-privs make
     setarch: setarch x86_64 -R ./program
@@ -383,6 +399,7 @@
     ipcrm: ipcrm -m 65538
   about:
     fuser: find the processes that use a file or a port
+    lsof: list the files and the ports that processes have open
   note:
     btop: |
       It follows btop 1.4.8, and reads its options and its themes from `~/.config/btop`. It shows the processors, the memory, the disks, the network and the processes. It does not show GPUs.
@@ -399,6 +416,16 @@
     mpstat: mpstat -P ALL 1 3
     lscpu: lscpu
     lsblk: lsblk -f
+    blkid: sudo hail --applet=blkid /dev/sda1
+    findfs: findfs LABEL=data
+    findmnt: findmnt -t ext4,btrfs
+    mount: sudo hail --applet=mount /dev/sdb1 /mnt
+    umount: sudo hail --applet=umount /mnt
+    losetup: sudo hail --applet=losetup -f --show disk.img
+    lspci: lspci -k
+    lsusb: lsusb -t
+    lsscsi: lsscsi -s
+    lsmem: lsmem
     lsmod: lsmod
     sysctl: sysctl kernel.ostype
     dmesg: dmesg --level=err,warn
@@ -436,6 +463,8 @@
   note:
     tmux: |
       It is a port of tmux to pure Go, with the commands, the keys, the options and the files of tmux.
+
+      `hail --manual=tmux` shows its manual on every system, and the manual names what differs in hail.
 
       The first `tmux` starts a server, which is one more copy of hail. The server goes on when the shell or the terminal ends, and `tmux attach` connects to it again. After an update of hail, `tmux kill-server` ends the old server.
 

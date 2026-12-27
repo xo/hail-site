@@ -31,7 +31,7 @@ The build of hail for a browser does not have it.
 
 ## Help
 
-This is what `lsblk --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `lsblk --help` prints in hail `v0.4.0`.
 
 ```text
 lsblk list the block devices
@@ -40,51 +40,52 @@ Usage:
   lsblk [OPTION]... [DEVICE...]
 
 Flags:
-  -A, --noempty             do not print empty devices, which hail does not do
-  -D, --discard             show the discard capabilities
-  -E, --dedup COLUMN        remove the lines with the same COLUMN, which hail does not do
-  -I, --include LIST        show only the devices of the major numbers in LIST
-  -J, --json                write JSON
-  -M, --merge               group the parents of a subtree, which hail does not do
-  -O, --output-all          show every column
-  -P, --pairs               write NAME="VALUE" pairs
-  -Q, --filter EXPR         show the lines that EXPR matches, which hail does not do
-      --highlight EXPR      color the lines that EXPR matches, which hail does not do
-      --ct-filter EXPR      restrict the next counter, which hail does not do
-      --ct NAME             define a counter, which hail does not do
-  -S, --scsi                show the SCSI devices
-  -N, --nvme                show the NVMe devices
-  -v, --virtio              show the virtio devices
-  -T, --tree                write a tree, which is the default, and which hail does only by
-                            NAME
-  -a, --all                 show every device, also the empty ones and the RAM disks
-  -b, --bytes               show the sizes in bytes
-  -d, --nodeps              show no holders and no partitions
-  -e, --exclude LIST        hide the devices of the major numbers in LIST
-  -f, --fs                  show the file systems
-      --hyperlink           write the paths as links, which hail does not do
-  -i, --ascii               draw the tree with ASCII characters
-  -l, --list                write a list
-  -m, --perms               show the owners and the modes
-  -n, --noheadings          write no line of headings
-  -o, --output LIST         show the columns in LIST
-  -p, --paths               show the whole path of each device
-  -r, --raw                 write raw lines
-  -s, --inverse             show the dependencies upside down, which hail does not do
-  -t, --topology            show the topology
-  -w, --width NUM           fit the lines to NUM columns, which hail does not do
-  -x, --sort COLUMN         sort the lines by COLUMN, which hail does not do
-  -y, --shell               name the columns as variables of the shell
-  -z, --zoned               show the zones
-      --sysroot DIR         read the system under DIR
-      --properties-by LIST  the ways to read the properties, which hail does not choose
-  -H, --list-columns        list the columns
-  -h, --help                show this help and exit
-  -V, --version             show the version and exit
+  -A, --noempty                  do not print empty devices, which hail does not do
+  -D, --discard                  show the discard capabilities
+  -E, --dedup COLUMN             remove the lines with the same COLUMN, which hail does not do
+  -I, --include LIST             show only the devices of the major numbers in LIST
+  -J, --json                     write JSON
+  -M, --merge                    group the parents of a subtree, which hail does not do
+  -O, --output-all               show every column
+  -P, --pairs                    write NAME="VALUE" pairs
+  -Q, --filter EXPR              show only the lines for which EXPR is true
+      --highlight EXPR           color the lines for which EXPR is true
+      --ct-filter EXPR           let the counters after this flag see only the lines for which
+                                 EXPR is true
+      --ct NAME[:COLUMN[:FUNC]]  count the lines, or give the count, min, max or sum of COLUMN
+  -S, --scsi                     show the SCSI devices
+  -N, --nvme                     show the NVMe devices
+  -v, --virtio                   show the virtio devices
+  -T, --tree                     write a tree, which is the default, and which hail does only
+                                 by NAME
+  -a, --all                      show every device, also the empty ones and the RAM disks
+  -b, --bytes                    show the sizes in bytes
+  -d, --nodeps                   show no holders and no partitions
+  -e, --exclude LIST             hide the devices of the major numbers in LIST
+  -f, --fs                       show the file systems
+      --hyperlink                write the paths as links, which hail does not do
+  -i, --ascii                    draw the tree with ASCII characters
+  -l, --list                     write a list
+  -m, --perms                    show the owners and the modes
+  -n, --noheadings               write no line of headings
+  -o, --output LIST              show the columns in LIST
+  -p, --paths                    show the whole path of each device
+  -r, --raw                      write raw lines
+  -s, --inverse                  show the dependencies upside down, which hail does not do
+  -t, --topology                 show the topology
+  -w, --width NUM                fit the lines to NUM columns, which hail does not do
+  -x, --sort COLUMN              sort the lines by COLUMN, which hail does not do
+  -y, --shell                    name the columns as variables of the shell
+  -z, --zoned                    show the zones
+      --sysroot DIR              read the system under DIR
+      --properties-by LIST       the ways to read the properties, which hail does not choose
+  -H, --list-columns             list the columns
+  -h, --help                     show this help and exit
+  -V, --version                  show the version and exit
 ```
 
 ## Related applets
 
-System: [`arch`](/reference/applets/arch/), [`cygpath`](/reference/applets/cygpath/), [`dmesg`](/reference/applets/dmesg/), [`free`](/reference/applets/free/), [`hostid`](/reference/applets/hostid/), [`iostat`](/reference/applets/iostat/), [`logger`](/reference/applets/logger/), [`lscpu`](/reference/applets/lscpu/), [`lsmod`](/reference/applets/lsmod/), [`mpstat`](/reference/applets/mpstat/), [`nproc`](/reference/applets/nproc/), [`sysctl`](/reference/applets/sysctl/), [`uname`](/reference/applets/uname/), [`uptime`](/reference/applets/uptime/), [`vmstat`](/reference/applets/vmstat/).
+System: [`arch`](/reference/applets/arch/), [`blkid`](/reference/applets/blkid/), [`cygpath`](/reference/applets/cygpath/), [`dmesg`](/reference/applets/dmesg/), [`findfs`](/reference/applets/findfs/), [`findmnt`](/reference/applets/findmnt/), [`free`](/reference/applets/free/), [`hostid`](/reference/applets/hostid/), [`iostat`](/reference/applets/iostat/), [`logger`](/reference/applets/logger/), [`losetup`](/reference/applets/losetup/), [`lscpu`](/reference/applets/lscpu/), [`lsmem`](/reference/applets/lsmem/), [`lsmod`](/reference/applets/lsmod/), [`lspci`](/reference/applets/lspci/), [`lsscsi`](/reference/applets/lsscsi/), [`lsusb`](/reference/applets/lsusb/), [`mount`](/reference/applets/mount/), [`mpstat`](/reference/applets/mpstat/), [`nproc`](/reference/applets/nproc/), [`sysctl`](/reference/applets/sysctl/), [`umount`](/reference/applets/umount/), [`uname`](/reference/applets/uname/), [`uptime`](/reference/applets/uptime/), [`vmstat`](/reference/applets/vmstat/).
 
 [Every applet](/reference/applets/) is on one page.

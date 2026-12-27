@@ -37,7 +37,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `od --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `od --help` prints in hail `v0.4.0`.
 
 ```text
 od write the bytes of FILE in octal and other formats
@@ -73,6 +73,6 @@ Flags:
 
 ## Related applets
 
-Checksums and encodings: [`b2sum`](/reference/applets/b2sum/), [`base32`](/reference/applets/base32/), [`base64`](/reference/applets/base64/), [`basenc`](/reference/applets/basenc/), [`cksum`](/reference/applets/cksum/), [`hd`](/reference/applets/hd/), [`hexdump`](/reference/applets/hexdump/), [`md5sum`](/reference/applets/md5sum/), [`sha1sum`](/reference/applets/sha1sum/), [`sha224sum`](/reference/applets/sha224sum/), [`sha256sum`](/reference/applets/sha256sum/), [`sha384sum`](/reference/applets/sha384sum/), [`sha512sum`](/reference/applets/sha512sum/), [`shasum`](/reference/applets/shasum/), [`sum`](/reference/applets/sum/), [`uudecode`](/reference/applets/uudecode/), [`uuencode`](/reference/applets/uuencode/), [`xxd`](/reference/applets/xxd/).
+Checksums and encodings: [`b2sum`](/reference/applets/b2sum/), [`base32`](/reference/applets/base32/), [`base64`](/reference/applets/base64/), [`basenc`](/reference/applets/basenc/), [`cksum`](/reference/applets/cksum/), [`gpgv`](/reference/applets/gpgv/), [`hd`](/reference/applets/hd/), [`hexdump`](/reference/applets/hexdump/), [`md5sum`](/reference/applets/md5sum/), [`sha1sum`](/reference/applets/sha1sum/), [`sha224sum`](/reference/applets/sha224sum/), [`sha256sum`](/reference/applets/sha256sum/), [`sha384sum`](/reference/applets/sha384sum/), [`sha512sum`](/reference/applets/sha512sum/), [`shasum`](/reference/applets/shasum/), [`sum`](/reference/applets/sum/), [`uudecode`](/reference/applets/uudecode/), [`uuencode`](/reference/applets/uuencode/), [`xxd`](/reference/applets/xxd/).
 
 [Every applet](/reference/applets/) is on one page.

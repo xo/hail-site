@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/realpath@latest
 
 ## Help
 
-This is what `realpath --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `realpath --help` prints in hail `v0.4.0`.
 
 ```text
 realpath print the absolute name of each FILE, with no symbolic link

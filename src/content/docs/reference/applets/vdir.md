@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/vdir@latest
 
 ## Help
 
-This is what `vdir --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `vdir --help` prints in hail `v0.4.0`.
 
 ```text
 vdir list information about each FILE, or the working directory

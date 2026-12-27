@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/dirname@latest
 
 ## Help
 
-This is what `dirname --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `dirname --help` prints in hail `v0.4.0`.
 
 ```text
 dirname print each NAME without its last element

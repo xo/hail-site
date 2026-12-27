@@ -36,7 +36,7 @@ go install github.com/xo/hail/cmd/ptx@latest
 
 ## Help
 
-This is what `ptx --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `ptx --help` prints in hail `v0.4.0`.
 
 ```text
 ptx write a permuted index of the words of the input, each in its context

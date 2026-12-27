@@ -45,7 +45,7 @@ hail --applet=tmux new-session        # tmux, from the same binary
 
 These are some of the commands inside hail. [All applets](/reference/applets/) has every one, with an example, its flags and how to run it. The [comparison](/project/comparison/) shows them beside BusyBox, toybox, brush, uutils, turtle and u-root.
 
-::applets{names="tmux python3 perl ssh sshd curl awk sed grep find jq tar zip 7z rar zstd nano less btop top nmap dig mtr"}
+::applets{names="tmux git python3 perl ssh sshd curl awk sed grep find jq tar zip 7z rar zstd nano less btop top nmap dig mtr"}
 
 ## Learn hail
 

@@ -42,7 +42,7 @@ go install github.com/xo/hail/cmd/cal@latest
 
 ## Help
 
-This is what `cal --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `cal --help` prints in hail `v0.4.0`.
 
 ```text
 cal print a calendar

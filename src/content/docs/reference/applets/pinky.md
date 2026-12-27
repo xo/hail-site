@@ -31,7 +31,7 @@ The build of hail for a browser does not have it.
 
 ## Help
 
-This is what `pinky --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `pinky --help` prints in hail `v0.4.0`.
 
 ```text
 pinky write what is known about users

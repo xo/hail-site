@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/install@latest
 
 ## Help
 
-This is what `install --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `install --help` prints in hail `v0.4.0`.
 
 ```text
 install copy each SOURCE to DEST and set its mode and owner, or make each DIRECTORY with -d

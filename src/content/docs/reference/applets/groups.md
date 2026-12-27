@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/groups@latest
 
 ## Help
 
-This is what `groups --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `groups --help` prints in hail `v0.4.0`.
 
 ```text
 groups print the groups of each USERNAME, or of the process

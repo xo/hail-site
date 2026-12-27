@@ -31,7 +31,7 @@ An interactive shell runs it as a job of its own, so Ctrl-Z stops it.
 
 ## Help
 
-This is what `more --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `more --help` prints in hail `v0.4.0`.
 
 ```text
 more show files one screen at a time on a terminal

@@ -31,7 +31,7 @@ The build of hail for a browser does not have it.
 
 ## Help
 
-This is what `unshare --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `unshare --help` prints in hail `v0.4.0`.
 
 ```text
 unshare run a program in new namespaces
@@ -64,10 +64,14 @@ Flags:
                                       namespace
   -c, --map-current-user              map the user and the group to themselves in a new user
                                       namespace
-      --map-auto                      map ranges of IDs from /etc/subuid and /etc/subgid
-      --map-subids                    map the first range of IDs of the user
-      --map-users INNER:OUTER:COUNT   map COUNT users from OUTER to INNER
-      --map-groups INNER:OUTER:COUNT  map COUNT groups from OUTER to INNER
+      --map-auto                      map the ranges of the user in /etc/subuid and /etc/subgid
+                                      to the IDs from 0
+      --map-subids                    map the ranges of the user in /etc/subuid and /etc/subgid
+                                      to themselves
+      --map-users INNER:OUTER:COUNT   map COUNT users from OUTER to INNER, or take auto, subids
+                                      or all
+      --map-groups INNER:OUTER:COUNT  map COUNT groups from OUTER to INNER, or take auto,
+                                      subids or all
       --owner UID:GID                 set the owner of the user namespace
   -f, --fork                          run the program as a child of unshare
       --kill-child[=SIGNAL]           send SIGNAL, SIGKILL by default, to the program when
@@ -75,14 +79,16 @@ Flags:
       --forward-signals               send SIGTERM and SIGINT on to the program
       --setgroups allow|deny          allow or deny setgroups in a new user namespace
       --keep-caps                     keep the capabilities of the new user namespace
-      --monotonic OFFSET              set the offset of the monotonic clock
-      --boottime OFFSET               set the offset of the boot time clock
+      --monotonic SECONDS             add SECONDS to the monotonic clock in a new time
+                                      namespace
+      --boottime SECONDS              add SECONDS to the boot time clock in a new time
+                                      namespace
   -h, --help                          show this help and exit
   -V, --version                       show the version and exit
 ```
 
 ## Related applets
 
-Processes: [`btop`](/reference/applets/btop/), [`chroot`](/reference/applets/chroot/), [`chrt`](/reference/applets/chrt/), [`env`](/reference/applets/env/), [`flock`](/reference/applets/flock/), [`fuser`](/reference/applets/fuser/), [`getopt`](/reference/applets/getopt/), [`ionice`](/reference/applets/ionice/), [`ipcrm`](/reference/applets/ipcrm/), [`ipcs`](/reference/applets/ipcs/), [`kill`](/reference/applets/kill/), [`killall`](/reference/applets/killall/), [`linux32`](/reference/applets/linux32/), [`linux64`](/reference/applets/linux64/), [`nice`](/reference/applets/nice/), [`nohup`](/reference/applets/nohup/), [`pgrep`](/reference/applets/pgrep/), [`pidof`](/reference/applets/pidof/), [`pkill`](/reference/applets/pkill/), [`pmap`](/reference/applets/pmap/), [`printenv`](/reference/applets/printenv/), [`ps`](/reference/applets/ps/), [`pstree`](/reference/applets/pstree/), [`pwdx`](/reference/applets/pwdx/), [`renice`](/reference/applets/renice/), [`setarch`](/reference/applets/setarch/), [`setpriv`](/reference/applets/setpriv/), [`setsid`](/reference/applets/setsid/), [`sleep`](/reference/applets/sleep/), [`taskset`](/reference/applets/taskset/), [`time`](/reference/applets/time/), [`timeout`](/reference/applets/timeout/), [`top`](/reference/applets/top/), [`w`](/reference/applets/w/), [`watch`](/reference/applets/watch/), [`xargs`](/reference/applets/xargs/).
+Processes: [`btop`](/reference/applets/btop/), [`chroot`](/reference/applets/chroot/), [`chrt`](/reference/applets/chrt/), [`env`](/reference/applets/env/), [`flock`](/reference/applets/flock/), [`fuser`](/reference/applets/fuser/), [`getopt`](/reference/applets/getopt/), [`ionice`](/reference/applets/ionice/), [`ipcrm`](/reference/applets/ipcrm/), [`ipcs`](/reference/applets/ipcs/), [`kill`](/reference/applets/kill/), [`killall`](/reference/applets/killall/), [`linux32`](/reference/applets/linux32/), [`linux64`](/reference/applets/linux64/), [`lsns`](/reference/applets/lsns/), [`lsof`](/reference/applets/lsof/), [`nice`](/reference/applets/nice/), [`nohup`](/reference/applets/nohup/), [`nsenter`](/reference/applets/nsenter/), [`pgrep`](/reference/applets/pgrep/), [`pidof`](/reference/applets/pidof/), [`pkill`](/reference/applets/pkill/), [`pmap`](/reference/applets/pmap/), [`printenv`](/reference/applets/printenv/), [`ps`](/reference/applets/ps/), [`pstree`](/reference/applets/pstree/), [`pwdx`](/reference/applets/pwdx/), [`renice`](/reference/applets/renice/), [`setarch`](/reference/applets/setarch/), [`setpriv`](/reference/applets/setpriv/), [`setsid`](/reference/applets/setsid/), [`sleep`](/reference/applets/sleep/), [`taskset`](/reference/applets/taskset/), [`time`](/reference/applets/time/), [`timeout`](/reference/applets/timeout/), [`top`](/reference/applets/top/), [`w`](/reference/applets/w/), [`watch`](/reference/applets/watch/), [`xargs`](/reference/applets/xargs/).
 
 [Every applet](/reference/applets/) is on one page.

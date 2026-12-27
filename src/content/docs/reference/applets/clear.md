@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/clear@latest
 
 ## Help
 
-This is what `clear --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `clear --help` prints in hail `v0.4.0`.
 
 ```text
 clear clear the screen of the terminal

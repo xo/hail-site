@@ -37,7 +37,7 @@ go install github.com/xo/hail/cmd/rar@latest
 
 ## Help
 
-This is what `rar --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `rar --help` prints in hail `v0.4.0`.
 
 ```text
 
@@ -56,6 +56,7 @@ Commands:
   d             delete files from the archive
   e             extract files into one folder, without their paths
   f             replace the files of the archive that are newer on the disk
+  i[c|h]=TEXT   find TEXT in the files of the archives, with its case (c) or as hexadecimal bytes (h)
   k             lock the archive, so that nothing changes it
   l[t|b]        list the archive, with all facts (t) or only the names (b)
   m[f]          move files, or with f only files and no folders, into the archive
@@ -96,14 +97,18 @@ Switches:
   -inul         write no messages
   -k            lock the archive
   -kb           keep a file with an error
+  -lim[dmt]N    stop after N bytes on the disk (d), at a dictionary over N bytes (m) or after N seconds (t)
+  -log[af]=NAME write the names of the archives (a) or of the files (f) to the file NAME, -logp after its text, -logu in UTF-16
   -mN           pack from 0 (store) to 5 (best)
+  -mcNd+, -mce+ use the filter for N channels of data (d) or for x86 programs (e), or no filter (-mc-)
   -mdSIZE       set the size of the dictionary, such as 64m, or the largest to accept (-mdx)
   -msTYPES      store the files with these extensions
+  -mtN          pack with N threads, from 1 to 64
   -nMASK        take only the files that MASK or @LISTFILE names
   -o+, -o-      overwrite all files, or none
   -or           rename a file when the name exists
   -oh           store hard links as links
-  -oi[MODE][:MIN] store files with the same data once
+  -oi[MODE][:MIN] store files with the same data once, or only list them with their sizes (3) or the copies alone (4)
   -ol           store symbolic links as links, -ol- skips them, -ola extracts those that lead out of the folder
   -opPATH       extract into the folder PATH
   -ow           keep the owner and the group
@@ -113,6 +118,7 @@ Switches:
   -rrN          add a recovery record of N percent
   -rvN          make N recovery volumes
   -s[N|e|v|-]   make a solid archive
+  -sc[afu][lc]  read the list files (l) and the comments (c) in the locale (a), in UTF-8 (f) or in UTF-16 (u)
   -sfxNAME      add the self-extracting module in the file NAME
   -siNAME       read the data of the file NAME from the standard input
   -slN, -smN    take only files smaller or larger than N bytes
@@ -132,6 +138,6 @@ Switches:
 
 ## Related applets
 
-Archives and compression: [`7z`](/reference/applets/7z/), [`ar`](/reference/applets/ar/), [`brotli`](/reference/applets/brotli/), [`bunzip2`](/reference/applets/bunzip2/), [`bzcat`](/reference/applets/bzcat/), [`bzcmp`](/reference/applets/bzcmp/), [`bzdiff`](/reference/applets/bzdiff/), [`bzgrep`](/reference/applets/bzgrep/), [`bzip2`](/reference/applets/bzip2/), [`bzless`](/reference/applets/bzless/), [`bzmore`](/reference/applets/bzmore/), [`compress`](/reference/applets/compress/), [`cpio`](/reference/applets/cpio/), [`funzip`](/reference/applets/funzip/), [`gunzip`](/reference/applets/gunzip/), [`gzcat`](/reference/applets/gzcat/), [`gzip`](/reference/applets/gzip/), [`lz4`](/reference/applets/lz4/), [`lz4cat`](/reference/applets/lz4cat/), [`lzcat`](/reference/applets/lzcat/), [`lzip`](/reference/applets/lzip/), [`lzma`](/reference/applets/lzma/), [`tar`](/reference/applets/tar/), [`uncompress`](/reference/applets/uncompress/), [`unlz4`](/reference/applets/unlz4/), [`unlzma`](/reference/applets/unlzma/), [`unrar`](/reference/applets/unrar/), [`unxz`](/reference/applets/unxz/), [`unzip`](/reference/applets/unzip/), [`unzstd`](/reference/applets/unzstd/), [`xz`](/reference/applets/xz/), [`xzcat`](/reference/applets/xzcat/), [`xzcmp`](/reference/applets/xzcmp/), [`xzdiff`](/reference/applets/xzdiff/), [`xzegrep`](/reference/applets/xzegrep/), [`xzfgrep`](/reference/applets/xzfgrep/), [`xzgrep`](/reference/applets/xzgrep/), [`xzless`](/reference/applets/xzless/), [`xzmore`](/reference/applets/xzmore/), [`zcat`](/reference/applets/zcat/), [`zcmp`](/reference/applets/zcmp/), [`zdiff`](/reference/applets/zdiff/), [`zegrep`](/reference/applets/zegrep/), [`zfgrep`](/reference/applets/zfgrep/), [`zforce`](/reference/applets/zforce/), [`zgrep`](/reference/applets/zgrep/), [`zip`](/reference/applets/zip/), [`zipinfo`](/reference/applets/zipinfo/), [`zless`](/reference/applets/zless/), [`zmore`](/reference/applets/zmore/), [`znew`](/reference/applets/znew/), [`zstd`](/reference/applets/zstd/), [`zstdcat`](/reference/applets/zstdcat/).
+Archives and compression: [`7z`](/reference/applets/7z/), [`ar`](/reference/applets/ar/), [`brotli`](/reference/applets/brotli/), [`bunzip2`](/reference/applets/bunzip2/), [`bzcat`](/reference/applets/bzcat/), [`bzcmp`](/reference/applets/bzcmp/), [`bzdiff`](/reference/applets/bzdiff/), [`bzgrep`](/reference/applets/bzgrep/), [`bzip2`](/reference/applets/bzip2/), [`bzless`](/reference/applets/bzless/), [`bzmore`](/reference/applets/bzmore/), [`compress`](/reference/applets/compress/), [`cpio`](/reference/applets/cpio/), [`funzip`](/reference/applets/funzip/), [`gunzip`](/reference/applets/gunzip/), [`gzcat`](/reference/applets/gzcat/), [`gzip`](/reference/applets/gzip/), [`lz4`](/reference/applets/lz4/), [`lz4cat`](/reference/applets/lz4cat/), [`lzcat`](/reference/applets/lzcat/), [`lzip`](/reference/applets/lzip/), [`lzma`](/reference/applets/lzma/), [`lzop`](/reference/applets/lzop/), [`lzopcat`](/reference/applets/lzopcat/), [`tar`](/reference/applets/tar/), [`uncompress`](/reference/applets/uncompress/), [`unlz4`](/reference/applets/unlz4/), [`unlzma`](/reference/applets/unlzma/), [`unlzop`](/reference/applets/unlzop/), [`unrar`](/reference/applets/unrar/), [`unxz`](/reference/applets/unxz/), [`unzip`](/reference/applets/unzip/), [`unzstd`](/reference/applets/unzstd/), [`xz`](/reference/applets/xz/), [`xzcat`](/reference/applets/xzcat/), [`xzcmp`](/reference/applets/xzcmp/), [`xzdiff`](/reference/applets/xzdiff/), [`xzegrep`](/reference/applets/xzegrep/), [`xzfgrep`](/reference/applets/xzfgrep/), [`xzgrep`](/reference/applets/xzgrep/), [`xzless`](/reference/applets/xzless/), [`xzmore`](/reference/applets/xzmore/), [`zcat`](/reference/applets/zcat/), [`zcmp`](/reference/applets/zcmp/), [`zdiff`](/reference/applets/zdiff/), [`zegrep`](/reference/applets/zegrep/), [`zfgrep`](/reference/applets/zfgrep/), [`zforce`](/reference/applets/zforce/), [`zgrep`](/reference/applets/zgrep/), [`zip`](/reference/applets/zip/), [`zipinfo`](/reference/applets/zipinfo/), [`zless`](/reference/applets/zless/), [`zmore`](/reference/applets/zmore/), [`znew`](/reference/applets/znew/), [`zstd`](/reference/applets/zstd/), [`zstdcat`](/reference/applets/zstdcat/).
 
 [Every applet](/reference/applets/) is on one page.

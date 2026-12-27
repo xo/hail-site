@@ -38,7 +38,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `xargs --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `xargs --help` prints in hail `v0.4.0`.
 
 ```text
 xargs run a program with arguments read from the standard input
@@ -73,6 +73,6 @@ Flags:
 
 ## Related applets
 
-Processes: [`btop`](/reference/applets/btop/), [`chroot`](/reference/applets/chroot/), [`chrt`](/reference/applets/chrt/), [`env`](/reference/applets/env/), [`flock`](/reference/applets/flock/), [`fuser`](/reference/applets/fuser/), [`getopt`](/reference/applets/getopt/), [`ionice`](/reference/applets/ionice/), [`ipcrm`](/reference/applets/ipcrm/), [`ipcs`](/reference/applets/ipcs/), [`kill`](/reference/applets/kill/), [`killall`](/reference/applets/killall/), [`linux32`](/reference/applets/linux32/), [`linux64`](/reference/applets/linux64/), [`nice`](/reference/applets/nice/), [`nohup`](/reference/applets/nohup/), [`pgrep`](/reference/applets/pgrep/), [`pidof`](/reference/applets/pidof/), [`pkill`](/reference/applets/pkill/), [`pmap`](/reference/applets/pmap/), [`printenv`](/reference/applets/printenv/), [`ps`](/reference/applets/ps/), [`pstree`](/reference/applets/pstree/), [`pwdx`](/reference/applets/pwdx/), [`renice`](/reference/applets/renice/), [`setarch`](/reference/applets/setarch/), [`setpriv`](/reference/applets/setpriv/), [`setsid`](/reference/applets/setsid/), [`sleep`](/reference/applets/sleep/), [`taskset`](/reference/applets/taskset/), [`time`](/reference/applets/time/), [`timeout`](/reference/applets/timeout/), [`top`](/reference/applets/top/), [`unshare`](/reference/applets/unshare/), [`w`](/reference/applets/w/), [`watch`](/reference/applets/watch/).
+Processes: [`btop`](/reference/applets/btop/), [`chroot`](/reference/applets/chroot/), [`chrt`](/reference/applets/chrt/), [`env`](/reference/applets/env/), [`flock`](/reference/applets/flock/), [`fuser`](/reference/applets/fuser/), [`getopt`](/reference/applets/getopt/), [`ionice`](/reference/applets/ionice/), [`ipcrm`](/reference/applets/ipcrm/), [`ipcs`](/reference/applets/ipcs/), [`kill`](/reference/applets/kill/), [`killall`](/reference/applets/killall/), [`linux32`](/reference/applets/linux32/), [`linux64`](/reference/applets/linux64/), [`lsns`](/reference/applets/lsns/), [`lsof`](/reference/applets/lsof/), [`nice`](/reference/applets/nice/), [`nohup`](/reference/applets/nohup/), [`nsenter`](/reference/applets/nsenter/), [`pgrep`](/reference/applets/pgrep/), [`pidof`](/reference/applets/pidof/), [`pkill`](/reference/applets/pkill/), [`pmap`](/reference/applets/pmap/), [`printenv`](/reference/applets/printenv/), [`ps`](/reference/applets/ps/), [`pstree`](/reference/applets/pstree/), [`pwdx`](/reference/applets/pwdx/), [`renice`](/reference/applets/renice/), [`setarch`](/reference/applets/setarch/), [`setpriv`](/reference/applets/setpriv/), [`setsid`](/reference/applets/setsid/), [`sleep`](/reference/applets/sleep/), [`taskset`](/reference/applets/taskset/), [`time`](/reference/applets/time/), [`timeout`](/reference/applets/timeout/), [`top`](/reference/applets/top/), [`unshare`](/reference/applets/unshare/), [`w`](/reference/applets/w/), [`watch`](/reference/applets/watch/).
 
 [Every applet](/reference/applets/) is on one page.

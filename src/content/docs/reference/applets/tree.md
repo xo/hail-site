@@ -40,7 +40,7 @@ go install github.com/xo/hail/cmd/tree@latest
 
 ## Help
 
-This is what `tree --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `tree --help` prints in hail `v0.4.0`.
 
 ```text
 usage: tree [-acdfghilnpqrstuvxACDFJQNSUX] [-L level] [-P pattern] [-I pattern]

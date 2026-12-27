@@ -38,7 +38,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `dos2unix --help` prints in hail `v0.3.2-0.20261226115855-ca5ceff5eadf`.
+This is what `dos2unix --help` prints in hail `v0.4.0`.
 
 ```text
 Usage: dos2unix [OPTION]... [FILE]... [-n INFILE OUTFILE]...
