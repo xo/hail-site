@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/echo@latest
 
 ## Help
 
-This is what `echo --help` prints in hail `v0.4.0`.
+This is what `echo --help` prints in hail `v0.5.0`.
 
 ```text
 echo write the arguments to the standard output, with a newline

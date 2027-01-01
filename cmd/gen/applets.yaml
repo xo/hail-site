@@ -44,6 +44,8 @@
     run-parts: mkdir jobs && printf '#!/bin/sh\necho done\n' > jobs/one && chmod +x jobs/one && run-parts --test jobs
     fallocate: fallocate -l 1M space.bin && stat -c %s space.bin
     mkfifo: mkfifo pipe && stat -c %F pipe
+    hardlink: cp -p fruits.txt copy.txt && hardlink -q . && stat -c %h fruits.txt
+    namei: namei -l src/lib | tail -n 2 | cut -c1-10
   show:
     chown: sudo hail --applet=chown root:root fruits.txt
     chgrp: chgrp staff fruits.txt
@@ -55,6 +57,17 @@
     lsattr: lsattr notes.txt
     getfattr: getfattr -d notes.txt
     setfattr: setfattr -n user.author -v me notes.txt
+    getfacl: getfacl notes.txt
+    setfacl: setfacl -m u:www-data:r notes.txt
+    getcap: getcap /usr/bin/ping
+    setcap: sudo hail --applet=setcap cap_net_raw+ep ./ping
+    whereis: whereis bash
+    vidir: vidir photos
+    entr: ls *.go | entr -c go test ./...
+    inotifywait: inotifywait -m -r -e close_write src
+    nm: nm --defined-only ./program
+    size: size ./program
+    readelf: readelf -h ./program
     sync: sync
     mountpoint: mountpoint /proc
     which: which -a python3
@@ -62,6 +75,11 @@
     chattr: change the attributes of a file on a Linux file system
     lsattr: list the attributes of a file on a Linux file system
     tree: draw a folder and what is in it as a tree
+    entr: run a command again when a file changes
+    inotifywait: wait for changes of files and folders, and print them
+    getcap: show the capabilities of a file on Linux
+    setcap: set the capabilities of a file on Linux
+    vidir: edit the names of the files in a folder as text
 - title: Text
   slug: text
   run:
@@ -103,16 +121,28 @@
     sponge: sort fruits.txt | sponge fruits.txt && head -n 1 fruits.txt
     ts: echo start | ts 'log:'
     strings: printf '\001\002hello\003' | strings
+    iconv: printf 'caf\351\n' | iconv -f ISO-8859-1 -t UTF-8
+    col: printf 'a\bab\n' | col -b
+    ul: printf 'plain\n' | ul
+    combine: combine old.txt and new.txt
+    isutf8: isutf8 fruits.txt && echo yes
+    gettext: gettext 'Hello'; echo
+    ngettext: ngettext '%d file' '%d files' 3; echo
+    pee: echo hail | pee 'hail -c "tr a-z A-Z"' 'hail -c "wc -c"' | sort
   show:
     less: less -R build.log
     more: more build.log
     nano: nano +10,4 notes.txt
+    pv: pv disk.img | gzip > disk.img.gz
+    vipe: ls | vipe | xargs wc -l
   about:
     nano: edit a file on the whole screen, with the keys of GNU nano
     egrep: print the lines that match an extended regular expression
     fgrep: print the lines that hold a fixed string
     dos2unix: turn the line ends of Windows into those of Unix
     unix2dos: turn the line ends of Unix into those of Windows
+    pv: show how fast data goes through a pipe
+    vipe: edit the data of a pipe in an editor
   note:
     awk: |
       It runs GoAWK and follows GNU Awk. A few answers differ from those of GNU Awk.
@@ -148,6 +178,7 @@
     cmp: cmp old.txt new.txt
     patch: diff -u old.txt new.txt > change.diff; patch old.txt change.diff && cmp old.txt new.txt && echo same
     sdiff: sdiff -w 30 old.txt new.txt
+    diff3: diff3 -m old.txt old.txt new.txt
     icdiff: icdiff --cols=40 --no-headers old.txt new.txt | sed 's/\x1b\[[0-9;]*m//g'
   show:
     git-icdiff: git icdiff HEAD~1
@@ -187,10 +218,12 @@
     tar: tar -czf src.tar.gz src && tar -tzf src.tar.gz
     cpio: find src -type f | sort | cpio -o --quiet | cpio -t --quiet
     ar: ar rc lib.a fruits.txt && ar t lib.a
+    ranlib: ar rcS lib.a fruits.txt && ranlib lib.a && ar t lib.a
     zip: zip -qr src.zip src && unzip -Z1 src.zip
     unzip: zip -q f.zip fruits.txt && unzip -p f.zip | head -n 1
     funzip: zip -q f.zip fruits.txt && funzip < f.zip | head -n 1
     zipinfo: zip -q f.zip fruits.txt && zipinfo -1 f.zip
+    zipgrep: zip -q f.zip fruits.txt && zipgrep cherry f.zip
     7z: 7z a -bso0 -bsp0 f.7z fruits.txt && 7z e -so f.7z | head -n 1
     rar: rar a -inul f.rar fruits.txt && unrar p -inul f.rar | head -n 1
     unrar: rar a -inul f.rar fruits.txt && unrar lb f.rar
@@ -239,6 +272,7 @@
     zless: zless build.log.gz
     zmore: zmore build.log.gz
     bzless: bzless build.log.bz2
+    zrun: zrun diff old.log.gz new.log.gz
     bzmore: bzmore build.log.bz2
     xzless: xzless build.log.xz
     xzmore: xzmore build.log.xz
@@ -292,6 +326,7 @@
     ssh-agent: eval "$(ssh-agent -s)"
     ssh-add: ssh-add ~/.ssh/id_ed25519
     scp: scp notes.txt user@example.com:/tmp/
+    rsync: rsync -av --delete site/ user@example.com:/srv/site/
     sftp: sftp user@example.com
     sftp-server: "echo 'Subsystem sftp /usr/bin/sftp-server' >> sshd_config"
     dig: dig +short example.com MX
@@ -301,6 +336,7 @@
     ping: ping -c 3 example.com
     ping6: ping6 -c 3 example.com
     mtr: mtr --report example.com
+    tracepath: tracepath example.com
     nmap: nmap -p 22,80,443 localhost
     nc: nc -zv localhost 22
     netcat: netcat -l 8080
@@ -331,6 +367,7 @@
     nmap: scan hosts for open ports
     ss: show the sockets of the system
     scp: copy files between hosts over SSH
+    rsync: copy folders between hosts, and send only what changed
     sftp: move files between hosts over SSH, at a prompt
     sftp-server: serve files to sftp and scp, for sshd
     ssh: open a shell or run a command on another host
@@ -347,8 +384,10 @@
       It takes options of Nmap by the same names, and writes the same forms of output, because scripts read them. It scans with connections of TCP, as the option `-sT` of Nmap does. Each other option of Nmap fails with a message that gives the reason. Scan only hosts that you have the permission to scan.
     ssh: |
       It reads `ssh_config` and `known_hosts`, uses the agent, and does forwardings and jumps.
+    rsync: |
+      It works with rsync 3 and with the openrsync of macOS and OpenBSD, over SSH or on one computer. It is also the client of an rsync daemon, but it is not a daemon itself.
     sshd: |
-      It serves one user, the user that runs it. Only a key of `authorized_keys` lets the user in. It refuses a request for a terminal, so use `ssh -T HOST` or `ssh HOST COMMAND`. It does not run on Windows.
+      It serves one user, the user that runs it. Only a key of `authorized_keys` lets the user in. It refuses a request for a terminal, so use `ssh -T HOST` or `ssh HOST COMMAND`. On Windows it does not check who can change `authorized_keys`, so make sure that no other user can.
     curl: |
       It has the flags that scripts use most, over HTTP and HTTPS. In a browser it uses the fetch of the browser.
     wget: |
@@ -364,6 +403,10 @@
     getopt: getopt -o ab:c -- -b value -a file
     flock: flock run.lock echo locked
     setsid: setsid -w hail -c 'echo hi'
+    parallel: "parallel -k echo 'fruit {}' ::: apple banana cherry"
+    chronic: chronic ls fruits.txt; echo "status $?"
+    ifne: cat fruits.txt | ifne head -n 1
+    mispipe: mispipe false true; echo "status $?"
   show:
     btop: btop
     top: top -b -n 1
@@ -372,6 +415,15 @@
     pgrep: pgrep -l ssh
     pkill: pkill -HUP nginx
     pidof: pidof sshd
+    pidwait: pidwait make
+    waitpid: waitpid -t 60 1234
+    sem: sem -j 4 --id=build make -C lib && sem --wait --id=build
+    prlimit: prlimit --nofile=1024 make
+    choom: choom -p 1234 -n 500
+    lsfd: lsfd -p $$
+    lslocks: lslocks
+    lsipc: lsipc
+    ipcmk: ipcmk -M 4096
     kill: kill -TERM 1234
     killall: killall -v sleep
     fuser: fuser -v 8080/tcp
@@ -400,9 +452,15 @@
   about:
     fuser: find the processes that use a file or a port
     lsof: list the files and the ports that processes have open
+    parallel: run commands at the same time, one for each argument or line
+    sem: run a command when fewer than N others run
   note:
     btop: |
       It follows btop 1.4.8, and reads its options and its themes from `~/.config/btop`. It shows the processors, the memory, the disks, the network and the processes. It does not show GPUs.
+    parallel: |
+      It follows GNU parallel. It starts jobs on this computer only, and has no option for other hosts.
+    sem: |
+      It is `parallel --semaphore`. It does not work on Windows yet.
 - title: System
   slug: system
   show:
@@ -431,6 +489,11 @@
     dmesg: dmesg --level=err,warn
     logger: logger -t backup 'the backup ended'
     hostid: hostid
+    getconf: getconf _NPROCESSORS_ONLN
+    locale: locale
+    errno: errno ENOENT
+    mcookie: mcookie
+    slabtop: sudo hail --applet=slabtop -o
     cygpath: cygpath -w /c/Users
   about:
     cygpath: convert a path between the form of Windows and the form of the shell
@@ -448,6 +511,7 @@
     pinky: pinky -s
     last: last -n 5
     lastb: sudo hail --applet=lastb -n 5
+    utmpdump: utmpdump /var/log/wtmp
     mesg: mesg n
     nologin: sudo usermod -s /usr/sbin/nologin guest
 - title: Terminal
@@ -458,6 +522,12 @@
     reset: reset
     stty: stty -echo
     tty: tty
+    tput: tput cols
+    tset: tset -s
+    tabs: tabs -4
+    infocmp: infocmp xterm-256color
+    tic: tic -x -o ~/.terminfo xterm-kitty.info
+    toe: toe -a
   about:
     tmux: keep shells running in windows and panes that you can leave and join again
   note:

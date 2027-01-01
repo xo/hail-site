@@ -42,7 +42,7 @@ The build of hail for a browser does not have it.
 
 ## Help
 
-This is what `perl --help` prints in hail `v0.4.0`.
+This is what `perl --help` prints in hail `v0.5.0`.
 
 ```text
 

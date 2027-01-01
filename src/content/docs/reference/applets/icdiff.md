@@ -37,7 +37,7 @@ go install github.com/xo/hail/cmd/icdiff@latest
 
 ## Help
 
-This is what `icdiff --help` prints in hail `v0.4.0`.
+This is what `icdiff --help` prints in hail `v0.5.0`.
 
 ```text
 Usage: icdiff [options] left_file right_file
@@ -88,6 +88,6 @@ Options:
 
 ## Related applets
 
-Compare and patch: [`cmp`](/reference/applets/cmp/), [`diff`](/reference/applets/diff/), [`git-icdiff`](/reference/applets/git-icdiff/), [`patch`](/reference/applets/patch/), [`sdiff`](/reference/applets/sdiff/).
+Compare and patch: [`cmp`](/reference/applets/cmp/), [`diff`](/reference/applets/diff/), [`diff3`](/reference/applets/diff3/), [`git-icdiff`](/reference/applets/git-icdiff/), [`patch`](/reference/applets/patch/), [`sdiff`](/reference/applets/sdiff/).
 
 [Every applet](/reference/applets/) is on one page.

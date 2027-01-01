@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/mesg@latest
 
 ## Help
 
-This is what `mesg --help` prints in hail `v0.4.0`.
+This is what `mesg --help` prints in hail `v0.5.0`.
 
 ```text
 mesg show or change whether other users can write to your terminal
@@ -45,6 +45,6 @@ Flags:
 
 ## Related applets
 
-Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
+Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`utmpdump`](/reference/applets/utmpdump/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
 
 [Every applet](/reference/applets/) is on one page.

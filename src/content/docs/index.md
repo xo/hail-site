@@ -1,6 +1,6 @@
 ---
 title: hail
-description: hail is a modern bash shell in pure Go, with syntax highlighting, completion, history and job control, and 284 commands such as sed, awk, Perl, Python, tmux and ssh in one binary.
+description: hail is a modern bash shell in pure Go, with syntax highlighting, completion, history and job control, and 356 commands such as sed, awk, Perl, Python, tmux and ssh in one binary.
 tableOfContents: false
 prev: false
 next:
@@ -30,7 +30,7 @@ hero:
 - **bash 5.3.** hail runs bash scripts with the output, the errors and the exit status of GNU bash 5.3. On 84 of the 86 test files of GNU bash, it gives the answers of bash. Read [Compatibility](/project/compatibility/).
 - **A shell for the terminal.** Colors as you type in 168 [styles](/guides/styles/), Tab completion that works with bash-completion, history search, emacs and vi keys, your inputrc, and [job control](/guides/job-control/).
 - **One binary.** hail uses no cgo and no C library. It runs natively on [Windows](/guides/windows/), without MSYS or Cygwin.
-- **284 commands inside.** A script can use `ls`, `tar`, `curl` or `python3` on a machine that has none of them.
+- **356 commands inside.** A script can use `ls`, `tar`, `curl` or `python3` on a machine that has none of them.
 - **Jump to a directory.** [`z foo`](/guides/z/) goes to the directory that matches `foo` and that you use most. It is off by default.
 - **One configuration file.** [config.yaml](/guides/configuration/) sets the prompt, aliases, colors and keys of the interactive shell. A script does not read it, so it behaves the same on every machine.
 
@@ -45,7 +45,7 @@ hail --applet=tmux new-session        # tmux, from the same binary
 
 These are some of the commands inside hail. [All applets](/reference/applets/) has every one, with an example, its flags and how to run it. The [comparison](/project/comparison/) shows them beside BusyBox, toybox, brush, uutils, turtle and u-root.
 
-::applets{names="tmux git python3 perl ssh sshd curl awk sed grep find jq tar zip 7z rar zstd nano less btop top nmap dig mtr"}
+::applets{names="tmux git python3 perl ssh sshd rsync curl parallel awk sed grep find jq tar zip 7z rar zstd nano less btop top nmap dig mtr"}
 
 ## Learn hail
 

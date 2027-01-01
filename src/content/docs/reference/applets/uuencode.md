@@ -37,7 +37,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `uuencode --help` prints in hail `v0.4.0`.
+This is what `uuencode --help` prints in hail `v0.5.0`.
 
 ```text
 uuencode encode a file as text, after a header with the name and the mode of the file

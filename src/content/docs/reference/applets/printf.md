@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/printf@latest
 
 ## Help
 
-This is what `printf --help` prints in hail `v0.4.0`.
+This is what `printf --help` prints in hail `v0.5.0`.
 
 ```text
 printf write the arguments under the control of the format

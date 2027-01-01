@@ -9,7 +9,7 @@ Several projects put a shell, or a set of Unix commands, into one program. This 
 
 | Project | Language | License | What it is |
 | --- | --- | --- | --- |
-| hail | Go | MIT | A bash shell with 284 commands inside |
+| hail | Go | MIT | A bash shell with 356 commands inside |
 | [bash](https://www.gnu.org/software/bash/) + [coreutils](https://www.gnu.org/software/coreutils/) | C | GPL-3.0 or later | The shell and the basic commands of most Linux systems, as separate programs |
 | [BusyBox](https://busybox.net/) | C | GPL-2.0 | Small versions of many commands, with the shell `ash`, for small systems |
 | [toybox](https://landley.net/toybox/) | C | 0BSD | The commands of Android |
@@ -74,21 +74,21 @@ A build of hail with its applets gives a shell and the standard commands in one 
 
 <!-- measure:sizes. Made by scripts/measure.sh. Do not edit. -->
 
-Measured on 2026-12-28 with hail `v0.4.0`, on Linux on amd64. Sizes are in MB of 10^6 bytes.
+Measured on 2027-01-01 with hail `v0.5.0`, on Linux on amd64. Sizes are in MB of 10^6 bytes.
 
 | What | Commands | Files | Size | Without symbols |
 | --- | ---: | ---: | ---: | ---: |
-| bash, the programs of the system that the applets of hail follow, and their shared libraries | 270 | 352 | 120.8 | 120.8 |
+| bash, the programs of the system that the applets of hail follow, and their shared libraries | 323 | 407 | 125.2 | 125.2 |
 | BusyBox | 404 | 1 | 1.1 | 1.1 |
 | toybox | 237 | 1 | 0.5 | 0.5 |
 | brush with the commands of uutils | 85 | 1 | 17.4 | 17.4 |
 | uutils, one program for every command | 107 | 1 | 19.0 | 19.0 |
 | turtle, as `turtlebox` | 106 | 1 | 10.2 | 6.7 |
 | u-root, the commands of `cmds/core` in one program | 114 | 1 | 16.2 | 16.2 |
-| hail, every applet | 301 | 1 | 153.5 | 106.3 |
-| hail, without Perl and Python | 298 | 1 | 73.6 | 50.4 |
-| hail, no applets, the shell alone | 0 | 1 | 19.4 | 13.2 |
-| hail, built with TinyGo | 291 | 1 | 109.7 | 21.3 |
+| hail, every applet | 355 | 1 | 154.6 | 110.6 |
+| hail, without Perl and Python | 352 | 1 | 77.9 | 54.7 |
+| hail, no applets, the shell alone | 0 | 1 | 19.2 | 13.3 |
+| hail, built with TinyGo | 345 | 1 | 123.5 | 23.4 |
 
 <!-- /measure -->
 
@@ -102,16 +102,16 @@ The time to run the command `true`, the shortest of 1000 runs, in milliseconds. 
 
 | What | Time |
 | --- | ---: |
-| GNU coreutils | 0.8 |
+| GNU coreutils | 1.0 |
 | BusyBox | 1.0 |
-| toybox | 1.0 |
-| brush with the commands of uutils | 2.9 |
-| uutils, one program for every command | 2.7 |
-| turtle, as `turtlebox` | 3.1 |
-| u-root, the commands of `cmds/core` in one program | 6.6 |
-| hail, every applet | 8.7 |
-| hail, without Perl and Python | 8.8 |
-| hail, built with TinyGo | 3.6 |
+| toybox | 1.1 |
+| brush with the commands of uutils | 3.0 |
+| uutils, one program for every command | 2.9 |
+| turtle, as `turtlebox` | 3.4 |
+| u-root, the commands of `cmds/core` in one program | 6.8 |
+| hail, every applet | 10.5 |
+| hail, without Perl and Python | 10.0 |
+| hail, built with TinyGo | 3.2 |
 
 <!-- /measure -->
 

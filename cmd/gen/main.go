@@ -429,9 +429,10 @@ func (h *hail) applets(ctx context.Context, rows []row) ([]applet, error) {
 		}
 		seen[slug] = true
 		out = append(out, applet{
-			Name:    r.Name,
-			Slug:    slug,
-			Usage:   usage,
+			Name: r.Name,
+			Slug: slug,
+			// The page puts the text in a sentence of its own.
+			Usage:   strings.TrimSuffix(usage, "."),
 			Help:    help,
 			Follows: strings.TrimSpace(follows),
 			Job:     r.Job,

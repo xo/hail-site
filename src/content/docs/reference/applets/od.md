@@ -37,7 +37,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `od --help` prints in hail `v0.4.0`.
+This is what `od --help` prints in hail `v0.5.0`.
 
 ```text
 od write the bytes of FILE in octal and other formats

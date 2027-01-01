@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/clear@latest
 
 ## Help
 
-This is what `clear --help` prints in hail `v0.4.0`.
+This is what `clear --help` prints in hail `v0.5.0`.
 
 ```text
 clear clear the screen of the terminal
@@ -46,6 +46,6 @@ Flags:
 
 ## Related applets
 
-Terminal: [`reset`](/reference/applets/reset/), [`stty`](/reference/applets/stty/), [`tmux`](/reference/applets/tmux/), [`tty`](/reference/applets/tty/).
+Terminal: [`infocmp`](/reference/applets/infocmp/), [`reset`](/reference/applets/reset/), [`stty`](/reference/applets/stty/), [`tabs`](/reference/applets/tabs/), [`tic`](/reference/applets/tic/), [`tmux`](/reference/applets/tmux/), [`toe`](/reference/applets/toe/), [`tput`](/reference/applets/tput/), [`tset`](/reference/applets/tset/), [`tty`](/reference/applets/tty/).
 
 [Every applet](/reference/applets/) is on one page.

@@ -39,7 +39,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `sdiff --help` prints in hail `v0.4.0`.
+This is what `sdiff --help` prints in hail `v0.5.0`.
 
 ```text
 sdiff show two files side by side, or merge them with -o
@@ -73,6 +73,6 @@ Flags:
 
 ## Related applets
 
-Compare and patch: [`cmp`](/reference/applets/cmp/), [`diff`](/reference/applets/diff/), [`git-icdiff`](/reference/applets/git-icdiff/), [`icdiff`](/reference/applets/icdiff/), [`patch`](/reference/applets/patch/).
+Compare and patch: [`cmp`](/reference/applets/cmp/), [`diff`](/reference/applets/diff/), [`diff3`](/reference/applets/diff3/), [`git-icdiff`](/reference/applets/git-icdiff/), [`icdiff`](/reference/applets/icdiff/), [`patch`](/reference/applets/patch/).
 
 [Every applet](/reference/applets/) is on one page.

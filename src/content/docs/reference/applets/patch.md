@@ -36,7 +36,7 @@ go install github.com/xo/hail/cmd/patch@latest
 
 ## Help
 
-This is what `patch --help` prints in hail `v0.4.0`.
+This is what `patch --help` prints in hail `v0.5.0`.
 
 ```text
 patch apply a diff to files
@@ -78,6 +78,6 @@ Flags:
 
 ## Related applets
 
-Compare and patch: [`cmp`](/reference/applets/cmp/), [`diff`](/reference/applets/diff/), [`git-icdiff`](/reference/applets/git-icdiff/), [`icdiff`](/reference/applets/icdiff/), [`sdiff`](/reference/applets/sdiff/).
+Compare and patch: [`cmp`](/reference/applets/cmp/), [`diff`](/reference/applets/diff/), [`diff3`](/reference/applets/diff3/), [`git-icdiff`](/reference/applets/git-icdiff/), [`icdiff`](/reference/applets/icdiff/), [`sdiff`](/reference/applets/sdiff/).
 
 [Every applet](/reference/applets/) is on one page.

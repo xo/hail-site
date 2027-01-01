@@ -7,7 +7,7 @@ description: "sshd in hail, a bash shell in pure Go: accept logins over SSH. Wit
 
 `sshd` is an applet of hail, a command inside the hail binary: accept logins over SSH.
 
-It serves one user, the user that runs it. Only a key of `authorized_keys` lets the user in. It refuses a request for a terminal, so use `ssh -T HOST` or `ssh HOST COMMAND`. It does not run on Windows.
+It serves one user, the user that runs it. Only a key of `authorized_keys` lets the user in. It refuses a request for a terminal, so use `ssh -T HOST` or `ssh HOST COMMAND`. On Windows it does not check who can change `authorized_keys`, so make sure that no other user can.
 
 ## Example
 
@@ -39,6 +39,6 @@ The build of hail for a browser does not have it.
 
 ## Related applets
 
-Network: [`curl`](/reference/applets/curl/), [`dig`](/reference/applets/dig/), [`dnsdomainname`](/reference/applets/dnsdomainname/), [`drill`](/reference/applets/drill/), [`git`](/reference/applets/git/), [`hostname`](/reference/applets/hostname/), [`ip`](/reference/applets/ip/), [`ipaddr`](/reference/applets/ipaddr/), [`iplink`](/reference/applets/iplink/), [`ipneigh`](/reference/applets/ipneigh/), [`iproute`](/reference/applets/iproute/), [`iprule`](/reference/applets/iprule/), [`mtr`](/reference/applets/mtr/), [`nc`](/reference/applets/nc/), [`netcat`](/reference/applets/netcat/), [`netstat`](/reference/applets/netstat/), [`nmap`](/reference/applets/nmap/), [`nslookup`](/reference/applets/nslookup/), [`ping`](/reference/applets/ping/), [`ping6`](/reference/applets/ping6/), [`scp`](/reference/applets/scp/), [`sftp`](/reference/applets/sftp/), [`sftp-server`](/reference/applets/sftp-server/), [`ss`](/reference/applets/ss/), [`ssh`](/reference/applets/ssh/), [`ssh-add`](/reference/applets/ssh-add/), [`ssh-agent`](/reference/applets/ssh-agent/), [`ssh-keygen`](/reference/applets/ssh-keygen/), [`wget`](/reference/applets/wget/), [`whois`](/reference/applets/whois/).
+Network: [`curl`](/reference/applets/curl/), [`dig`](/reference/applets/dig/), [`dnsdomainname`](/reference/applets/dnsdomainname/), [`drill`](/reference/applets/drill/), [`git`](/reference/applets/git/), [`hostname`](/reference/applets/hostname/), [`ip`](/reference/applets/ip/), [`ipaddr`](/reference/applets/ipaddr/), [`iplink`](/reference/applets/iplink/), [`ipneigh`](/reference/applets/ipneigh/), [`iproute`](/reference/applets/iproute/), [`iprule`](/reference/applets/iprule/), [`mtr`](/reference/applets/mtr/), [`nc`](/reference/applets/nc/), [`netcat`](/reference/applets/netcat/), [`netstat`](/reference/applets/netstat/), [`nmap`](/reference/applets/nmap/), [`nslookup`](/reference/applets/nslookup/), [`ping`](/reference/applets/ping/), [`ping6`](/reference/applets/ping6/), [`rsync`](/reference/applets/rsync/), [`scp`](/reference/applets/scp/), [`sftp`](/reference/applets/sftp/), [`sftp-server`](/reference/applets/sftp-server/), [`ss`](/reference/applets/ss/), [`ssh`](/reference/applets/ssh/), [`ssh-add`](/reference/applets/ssh-add/), [`ssh-agent`](/reference/applets/ssh-agent/), [`ssh-keygen`](/reference/applets/ssh-keygen/), [`tracepath`](/reference/applets/tracepath/), [`wget`](/reference/applets/wget/), [`whois`](/reference/applets/whois/).
 
 [Every applet](/reference/applets/) is on one page.

@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/uuidgen@latest
 
 ## Help
 
-This is what `uuidgen --help` prints in hail `v0.4.0`.
+This is what `uuidgen --help` prints in hail `v0.5.0`.
 
 ```text
 uuidgen write a new UUID

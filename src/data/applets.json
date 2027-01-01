@@ -1,5 +1,5 @@
 {
-  "version": "v0.4.0",
+  "version": "v0.5.0",
   "categories": [
     {
       "title": "Files and folders",
@@ -71,6 +71,11 @@
           "about": "show the disk usage of each FILE, and of each directory under it"
         },
         {
+          "name": "entr",
+          "slug": "entr",
+          "about": "run a command when a file changes, with the names of the files on the standard input"
+        },
+        {
           "name": "fallocate",
           "slug": "fallocate",
           "about": "allocate, free or zero a range of FILE"
@@ -86,9 +91,29 @@
           "about": "search for files in trees of directories"
         },
         {
+          "name": "getcap",
+          "slug": "getcap",
+          "about": "show the capabilities of files"
+        },
+        {
+          "name": "getfacl",
+          "slug": "getfacl",
+          "about": "show the access control lists of files"
+        },
+        {
           "name": "getfattr",
           "slug": "getfattr",
           "about": "show the extended attributes of files"
+        },
+        {
+          "name": "hardlink",
+          "slug": "hardlink",
+          "about": "link files with the same data to one file"
+        },
+        {
+          "name": "inotifywait",
+          "slug": "inotifywait",
+          "about": "wait for changes of files"
         },
         {
           "name": "install",
@@ -146,9 +171,24 @@
           "about": "rename SOURCE to DEST, or move each SOURCE into DIRECTORY"
         },
         {
+          "name": "namei",
+          "slug": "namei",
+          "about": "follow a path one name at a time"
+        },
+        {
+          "name": "nm",
+          "slug": "nm",
+          "about": "list the symbols of object files"
+        },
+        {
           "name": "pathchk",
           "slug": "pathchk",
           "about": "report names of files that are not valid or not portable"
+        },
+        {
+          "name": "readelf",
+          "slug": "readelf",
+          "about": "show the parts of files in the format ELF"
         },
         {
           "name": "readlink",
@@ -181,6 +221,16 @@
           "about": "run the programs in each DIRECTORY, in the order of their names"
         },
         {
+          "name": "setcap",
+          "slug": "setcap",
+          "about": "change the capabilities of files"
+        },
+        {
+          "name": "setfacl",
+          "slug": "setfacl",
+          "about": "change the access control lists of files"
+        },
+        {
           "name": "setfattr",
           "slug": "setfattr",
           "about": "set the extended attributes of files"
@@ -189,6 +239,11 @@
           "name": "shred",
           "slug": "shred",
           "about": "write over each FILE, to make its data hard to get back, and remove it with -u"
+        },
+        {
+          "name": "size",
+          "slug": "size",
+          "about": "show how large the parts of object files are"
         },
         {
           "name": "split",
@@ -231,6 +286,16 @@
           "about": "list information about each FILE, or the working directory"
         },
         {
+          "name": "vidir",
+          "slug": "vidir",
+          "about": "edit the names of files in an editor. A name that changes renames its file, and a line that goes removes its file. The operand - reads names from the standard input"
+        },
+        {
+          "name": "whereis",
+          "slug": "whereis",
+          "about": "find the program, the manual pages and the sources of a command"
+        },
+        {
           "name": "which",
           "slug": "which",
           "about": "write the full path of each COMMAND"
@@ -252,6 +317,11 @@
           "about": "concatenate files to the standard output"
         },
         {
+          "name": "col",
+          "slug": "col",
+          "about": "filter the reverse line feeds out of the standard input"
+        },
+        {
           "name": "colrm",
           "slug": "colrm",
           "about": "remove columns from the standard input"
@@ -260,6 +330,11 @@
           "name": "column",
           "slug": "column",
           "about": "lay out lists in columns or in a table"
+        },
+        {
+          "name": "combine",
+          "slug": "combine",
+          "about": "write the lines of FILE1 that are in FILE2 (and) or not in FILE2 (not), the lines of both files (or), or those that only one of them has (xor)"
         },
         {
           "name": "comm",
@@ -307,6 +382,11 @@
           "about": "break the long lines of each file"
         },
         {
+          "name": "gettext",
+          "slug": "gettext",
+          "about": "write the translation of a message"
+        },
+        {
           "name": "grep",
           "slug": "grep",
           "about": "print the lines of files that match patterns"
@@ -315,6 +395,16 @@
           "name": "head",
           "slug": "head",
           "about": "write the first part of each file to the standard output"
+        },
+        {
+          "name": "iconv",
+          "slug": "iconv",
+          "about": "convert files from one character set to another"
+        },
+        {
+          "name": "isutf8",
+          "slug": "isutf8",
+          "about": "check that files are valid UTF-8, and show the first place where one is not"
         },
         {
           "name": "join",
@@ -342,6 +432,11 @@
           "about": "edit a text file, with the keys of GNU nano"
         },
         {
+          "name": "ngettext",
+          "slug": "ngettext",
+          "about": "write the translation of a message that depends on a number"
+        },
+        {
           "name": "nl",
           "slug": "nl",
           "about": "write each FILE with line numbers"
@@ -357,6 +452,11 @@
           "about": "join the lines of files side by side"
         },
         {
+          "name": "pee",
+          "slug": "pee",
+          "about": "give the standard input to each COMMAND, which the shell runs"
+        },
+        {
           "name": "pr",
           "slug": "pr",
           "about": "split files into pages, or set them in columns, for printing"
@@ -365,6 +465,11 @@
           "name": "ptx",
           "slug": "ptx",
           "about": "write a permuted index of the words of the input, each in its context"
+        },
+        {
+          "name": "pv",
+          "slug": "pv",
+          "about": "copy files to the standard output, and show the progress"
         },
         {
           "name": "rev",
@@ -427,6 +532,11 @@
           "about": "write the tokens of the pairs in FILE in an order that keeps each pair"
         },
         {
+          "name": "ul",
+          "slug": "ul",
+          "about": "write underlined text with the strings of the terminal"
+        },
+        {
           "name": "unexpand",
           "slug": "unexpand",
           "about": "turn the blanks of each file into tabs"
@@ -440,6 +550,11 @@
           "name": "unix2dos",
           "slug": "unix2dos",
           "about": "turn the line ends of Unix into those of Windows"
+        },
+        {
+          "name": "vipe",
+          "slug": "vipe",
+          "about": "edit the standard input in an editor, and write the result to the standard output"
         },
         {
           "name": "wc",
@@ -461,6 +576,11 @@
           "name": "diff",
           "slug": "diff",
           "about": "compare files line by line"
+        },
+        {
+          "name": "diff3",
+          "slug": "diff3",
+          "about": "compare three files line by line, or merge the changes of two of them"
         },
         {
           "name": "git-icdiff",
@@ -552,7 +672,7 @@
         {
           "name": "7z",
           "slug": "7z",
-          "about": "makes, changes, lists and extracts archives."
+          "about": "makes, changes, lists and extracts archives"
         },
         {
           "name": "ar",
@@ -668,6 +788,11 @@
           "name": "lzopcat",
           "slug": "lzopcat",
           "about": "compress each FILE into FILE.lzo, or the standard input into the standard output, in the format of lzop"
+        },
+        {
+          "name": "ranlib",
+          "slug": "ranlib",
+          "about": "write the symbol table of an archive, which a linker reads"
         },
         {
           "name": "rar",
@@ -805,6 +930,11 @@
           "about": "add files to a zip archive, and delete members of it. -0 stores, -1 to -9 compress, and -6 is the default"
         },
         {
+          "name": "zipgrep",
+          "slug": "zipgrep",
+          "about": "search the members of a zip archive with grep -E"
+        },
+        {
           "name": "zipinfo",
           "slug": "zipinfo",
           "about": "list the members of a zip archive and their attributes"
@@ -823,6 +953,11 @@
           "name": "znew",
           "slug": "znew",
           "about": "compress .Z files again as .gz files: -t tests each new file first, -K keeps a .Z file that is smaller, and the other options are those of gzip"
+        },
+        {
+          "name": "zrun",
+          "slug": "zrun",
+          "about": "run COMMAND with a temporary copy of the contents in the place of each argument that ends in .gz, .Z, .bz2, .xz, .lzma, .lzo or .zst"
         },
         {
           "name": "zstd",
@@ -1047,6 +1182,11 @@
           "about": "send echo requests of ICMP to a host, and show the replies"
         },
         {
+          "name": "rsync",
+          "slug": "rsync",
+          "about": "copies files between directories and hosts, and sends only what changed"
+        },
+        {
           "name": "scp",
           "slug": "scp",
           "about": "copy files between hosts over SSH"
@@ -1092,6 +1232,11 @@
           "about": "accept logins over SSH"
         },
         {
+          "name": "tracepath",
+          "slug": "tracepath",
+          "about": "find the routers and the largest packet of the path to a host"
+        },
+        {
           "name": "wget",
           "slug": "wget",
           "about": "fetch files over HTTP and HTTPS"
@@ -1111,6 +1256,16 @@
           "name": "btop",
           "slug": "btop",
           "about": "show the processors, the memory, the disks, the network and the processes"
+        },
+        {
+          "name": "choom",
+          "slug": "choom",
+          "about": "show or change how soon Linux ends a process when it has no memory left"
+        },
+        {
+          "name": "chronic",
+          "slug": "chronic",
+          "about": "run a program, and show its output only when it fails"
         },
         {
           "name": "chroot",
@@ -1143,9 +1298,19 @@
           "about": "read the options of a shell script and write them so that the shell can read them back"
         },
         {
+          "name": "ifne",
+          "slug": "ifne",
+          "about": "run a program when the standard input is not empty"
+        },
+        {
           "name": "ionice",
           "slug": "ionice",
           "about": "run a program with an I/O scheduling class, or show and set the class of processes"
+        },
+        {
+          "name": "ipcmk",
+          "slug": "ipcmk",
+          "about": "make objects of System V IPC and of POSIX"
         },
         {
           "name": "ipcrm",
@@ -1178,6 +1343,21 @@
           "about": "run a program with another architecture and flags of personality"
         },
         {
+          "name": "lsfd",
+          "slug": "lsfd",
+          "about": "list the open files of the processes"
+        },
+        {
+          "name": "lsipc",
+          "slug": "lsipc",
+          "about": "show the objects of System V IPC and of POSIX, and their limits"
+        },
+        {
+          "name": "lslocks",
+          "slug": "lslocks",
+          "about": "list the locks on files of the system"
+        },
+        {
           "name": "lsns",
           "slug": "lsns",
           "about": "list the namespaces of the system"
@@ -1186,6 +1366,11 @@
           "name": "lsof",
           "slug": "lsof",
           "about": "list the files and the ports that processes have open"
+        },
+        {
+          "name": "mispipe",
+          "slug": "mispipe",
+          "about": "pipe COMMAND1 into COMMAND2, and end with the status of COMMAND1. The shell runs both"
         },
         {
           "name": "nice",
@@ -1203,6 +1388,11 @@
           "about": "run a program in the namespaces of another process"
         },
         {
+          "name": "parallel",
+          "slug": "parallel",
+          "about": "run a command line for each argument, several at once"
+        },
+        {
           "name": "pgrep",
           "slug": "pgrep",
           "about": "find processes by name and other criteria"
@@ -1211,6 +1401,11 @@
           "name": "pidof",
           "slug": "pidof",
           "about": "write the IDs of the processes that run each program"
+        },
+        {
+          "name": "pidwait",
+          "slug": "pidwait",
+          "about": "wait until processes end that match a name and other criteria"
         },
         {
           "name": "pkill",
@@ -1226,6 +1421,11 @@
           "name": "printenv",
           "slug": "printenv",
           "about": "print the values of environment variables, or every variable"
+        },
+        {
+          "name": "prlimit",
+          "slug": "prlimit",
+          "about": "show or change the limits of a process, or run a program with limits"
         },
         {
           "name": "ps",
@@ -1245,7 +1445,12 @@
         {
           "name": "renice",
           "slug": "renice",
-          "about": "change the nice values of processes: [-n|--relative] PRIORITY [-p|-g|-u] ID..."
+          "about": "change the nice values of processes: [-n|--relative] PRIORITY [-p|-g|-u] ID.."
+        },
+        {
+          "name": "sem",
+          "slug": "sem",
+          "about": "run a command line when a counter of all runs allows it"
         },
         {
           "name": "setarch",
@@ -1298,6 +1503,11 @@
           "about": "write who is logged in and what they do"
         },
         {
+          "name": "waitpid",
+          "slug": "waitpid",
+          "about": "wait until processes end"
+        },
+        {
           "name": "watch",
           "slug": "watch",
           "about": "run a command again and again, and show its output"
@@ -1334,6 +1544,11 @@
           "about": "write or control the ring buffer of the kernel"
         },
         {
+          "name": "errno",
+          "slug": "errno",
+          "about": "show the name, the number and the text of an error of the system"
+        },
+        {
           "name": "findfs",
           "slug": "findfs",
           "about": "find the device with a label or a UUID"
@@ -1349,6 +1564,11 @@
           "about": "write the use of memory and swap"
         },
         {
+          "name": "getconf",
+          "slug": "getconf",
+          "about": "write the value of a variable of the configuration of the system"
+        },
+        {
           "name": "hostid",
           "slug": "hostid",
           "about": "print the identifier of the host in hexadecimal"
@@ -1357,6 +1577,11 @@
           "name": "iostat",
           "slug": "iostat",
           "about": "show the load of the processors and the disks"
+        },
+        {
+          "name": "locale",
+          "slug": "locale",
+          "about": "write the locale and the values of its keywords"
         },
         {
           "name": "logger",
@@ -1404,6 +1629,11 @@
           "about": "list the devices of USB"
         },
         {
+          "name": "mcookie",
+          "slug": "mcookie",
+          "about": "print a random cookie for xauth"
+        },
+        {
           "name": "mount",
           "slug": "mount",
           "about": "show, make and change mounts"
@@ -1417,6 +1647,11 @@
           "name": "nproc",
           "slug": "nproc",
           "about": "print the number of processors that the process can use"
+        },
+        {
+          "name": "slabtop",
+          "slug": "slabtop",
+          "about": "show the caches of the slab allocator of the kernel"
         },
         {
           "name": "sysctl",
@@ -1495,6 +1730,11 @@
           "about": "write the names of the users who are logged in"
         },
         {
+          "name": "utmpdump",
+          "slug": "utmpdump",
+          "about": "write the records of logins of FILE, or of the standard input, as text"
+        },
+        {
           "name": "who",
           "slug": "who",
           "about": "write who is logged in"
@@ -1516,9 +1756,14 @@
           "about": "clear the screen of the terminal"
         },
         {
+          "name": "infocmp",
+          "slug": "infocmp",
+          "about": "print and compare the terminfo entries of terminals"
+        },
+        {
           "name": "reset",
           "slug": "reset",
-          "about": "reset the terminal"
+          "about": "reset the terminal: set its modes, and write the strings that reset it"
         },
         {
           "name": "stty",
@@ -1526,9 +1771,34 @@
           "about": "print or change the settings of a terminal"
         },
         {
+          "name": "tabs",
+          "slug": "tabs",
+          "about": "set the tab stops of the terminal"
+        },
+        {
+          "name": "tic",
+          "slug": "tic",
+          "about": "compile the terminfo entries of a file, or print them"
+        },
+        {
           "name": "tmux",
           "slug": "tmux",
           "about": "keep shells running in windows and panes that you can leave and join again"
+        },
+        {
+          "name": "toe",
+          "slug": "toe",
+          "about": "list the terminals of the terminfo databases"
+        },
+        {
+          "name": "tput",
+          "slug": "tput",
+          "about": "print a capability of the terminal, or clear, start or reset it"
+        },
+        {
+          "name": "tset",
+          "slug": "tset",
+          "about": "start the terminal: set its modes, and write the strings that start it"
         },
         {
           "name": "tty",

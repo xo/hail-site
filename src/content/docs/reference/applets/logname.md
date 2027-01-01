@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/logname@latest
 
 ## Help
 
-This is what `logname --help` prints in hail `v0.4.0`.
+This is what `logname --help` prints in hail `v0.5.0`.
 
 ```text
 logname print the name of the user who logged in
@@ -44,6 +44,6 @@ Flags:
 
 ## Related applets
 
-Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`mesg`](/reference/applets/mesg/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
+Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`mesg`](/reference/applets/mesg/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`utmpdump`](/reference/applets/utmpdump/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
 
 [Every applet](/reference/applets/) is on one page.

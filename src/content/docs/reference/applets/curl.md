@@ -33,7 +33,7 @@ An interactive shell runs it as a job of its own, so Ctrl-Z stops it.
 
 ## Help
 
-This is what `curl --help` prints in hail `v0.4.0`.
+This is what `curl --help` prints in hail `v0.5.0`.
 
 ```text
 curl send requests of HTTP and HTTPS, and write what the servers answer
@@ -145,6 +145,6 @@ Flags:
 
 ## Related applets
 
-Network: [`dig`](/reference/applets/dig/), [`dnsdomainname`](/reference/applets/dnsdomainname/), [`drill`](/reference/applets/drill/), [`git`](/reference/applets/git/), [`hostname`](/reference/applets/hostname/), [`ip`](/reference/applets/ip/), [`ipaddr`](/reference/applets/ipaddr/), [`iplink`](/reference/applets/iplink/), [`ipneigh`](/reference/applets/ipneigh/), [`iproute`](/reference/applets/iproute/), [`iprule`](/reference/applets/iprule/), [`mtr`](/reference/applets/mtr/), [`nc`](/reference/applets/nc/), [`netcat`](/reference/applets/netcat/), [`netstat`](/reference/applets/netstat/), [`nmap`](/reference/applets/nmap/), [`nslookup`](/reference/applets/nslookup/), [`ping`](/reference/applets/ping/), [`ping6`](/reference/applets/ping6/), [`scp`](/reference/applets/scp/), [`sftp`](/reference/applets/sftp/), [`sftp-server`](/reference/applets/sftp-server/), [`ss`](/reference/applets/ss/), [`ssh`](/reference/applets/ssh/), [`ssh-add`](/reference/applets/ssh-add/), [`ssh-agent`](/reference/applets/ssh-agent/), [`ssh-keygen`](/reference/applets/ssh-keygen/), [`sshd`](/reference/applets/sshd/), [`wget`](/reference/applets/wget/), [`whois`](/reference/applets/whois/).
+Network: [`dig`](/reference/applets/dig/), [`dnsdomainname`](/reference/applets/dnsdomainname/), [`drill`](/reference/applets/drill/), [`git`](/reference/applets/git/), [`hostname`](/reference/applets/hostname/), [`ip`](/reference/applets/ip/), [`ipaddr`](/reference/applets/ipaddr/), [`iplink`](/reference/applets/iplink/), [`ipneigh`](/reference/applets/ipneigh/), [`iproute`](/reference/applets/iproute/), [`iprule`](/reference/applets/iprule/), [`mtr`](/reference/applets/mtr/), [`nc`](/reference/applets/nc/), [`netcat`](/reference/applets/netcat/), [`netstat`](/reference/applets/netstat/), [`nmap`](/reference/applets/nmap/), [`nslookup`](/reference/applets/nslookup/), [`ping`](/reference/applets/ping/), [`ping6`](/reference/applets/ping6/), [`rsync`](/reference/applets/rsync/), [`scp`](/reference/applets/scp/), [`sftp`](/reference/applets/sftp/), [`sftp-server`](/reference/applets/sftp-server/), [`ss`](/reference/applets/ss/), [`ssh`](/reference/applets/ssh/), [`ssh-add`](/reference/applets/ssh-add/), [`ssh-agent`](/reference/applets/ssh-agent/), [`ssh-keygen`](/reference/applets/ssh-keygen/), [`sshd`](/reference/applets/sshd/), [`tracepath`](/reference/applets/tracepath/), [`wget`](/reference/applets/wget/), [`whois`](/reference/applets/whois/).
 
 [Every applet](/reference/applets/) is on one page.

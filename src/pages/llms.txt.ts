@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     "# hail",
     "",
-    "> hail is a modern bash shell in pure Go: one static binary with no C library, for Linux, macOS, Windows, FreeBSD, NetBSD, OpenBSD and WebAssembly. It runs bash scripts with the output, errors and exit status of GNU bash 5.3, and it is an interactive shell with syntax highlighting, completion, history and job control. It also holds 284 applets: commands such as ls, sed, awk, perl, python3, tmux, ssh and curl that are inside the binary.",
+    "> hail is a modern bash shell in pure Go: one static binary with no C library, for Linux, macOS, Windows, FreeBSD, NetBSD, OpenBSD and WebAssembly. It runs bash scripts with the output, errors and exit status of GNU bash 5.3, and it is an interactive shell with syntax highlighting, completion, history and job control. It also holds 356 applets: commands such as ls, sed, awk, perl, python3, tmux, ssh and curl that are inside the binary.",
     "",
     "hail the shell is github.com/xo/hail. It is not Hail, the Python library for genomics at hail.is. Each link below is the Markdown of a page of this site. /llms-full.txt holds every page in one file. The pages of the reference are generated from hail itself. The site documents the version that /reference/options.md names.",
   ];

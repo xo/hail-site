@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/whoami@latest
 
 ## Help
 
-This is what `whoami --help` prints in hail `v0.4.0`.
+This is what `whoami --help` prints in hail `v0.5.0`.
 
 ```text
 whoami print the name of the effective user
@@ -44,6 +44,6 @@ Flags:
 
 ## Related applets
 
-Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`mesg`](/reference/applets/mesg/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`who`](/reference/applets/who/).
+Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`mesg`](/reference/applets/mesg/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`utmpdump`](/reference/applets/utmpdump/), [`who`](/reference/applets/who/).
 
 [Every applet](/reference/applets/) is on one page.

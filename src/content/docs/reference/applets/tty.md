@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/tty@latest
 
 ## Help
 
-This is what `tty --help` prints in hail `v0.4.0`.
+This is what `tty --help` prints in hail `v0.5.0`.
 
 ```text
 tty print the name of the terminal on the standard input
@@ -45,6 +45,6 @@ Flags:
 
 ## Related applets
 
-Terminal: [`clear`](/reference/applets/clear/), [`reset`](/reference/applets/reset/), [`stty`](/reference/applets/stty/), [`tmux`](/reference/applets/tmux/).
+Terminal: [`clear`](/reference/applets/clear/), [`infocmp`](/reference/applets/infocmp/), [`reset`](/reference/applets/reset/), [`stty`](/reference/applets/stty/), [`tabs`](/reference/applets/tabs/), [`tic`](/reference/applets/tic/), [`tmux`](/reference/applets/tmux/), [`toe`](/reference/applets/toe/), [`tput`](/reference/applets/tput/), [`tset`](/reference/applets/tset/).
 
 [Every applet](/reference/applets/) is on one page.

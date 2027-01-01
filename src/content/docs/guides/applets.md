@@ -1,11 +1,11 @@
 ---
 title: Applets
-description: How to run, link, install and choose the 284 commands inside hail, such as ls, ssh, tmux and python3.
+description: How to run, link, install and choose the 356 commands inside hail, such as ls, ssh, tmux and python3.
 sidebar:
   order: 7
 ---
 
-An applet is a command that is inside the hail binary, such as `ls`, `tar`, `ssh`, `tmux` or `python3`. hail has 284 of them. [All applets](/reference/applets/) has a page for each one, with an example and its flags.
+An applet is a command that is inside the hail binary, such as `ls`, `tar`, `ssh`, `tmux` or `python3`. hail has 356 of them. [All applets](/reference/applets/) has a page for each one, with an example and its flags.
 
 ::cast[Links named ls, wc, sort and seq to hail run the applets. hail --applet=wc runs an applet with no link.]{name="applets"}
 
@@ -97,6 +97,10 @@ Some applets are large programs, or have a language of their own:
 - [`less`](/reference/applets/less/) follows less 710. It never runs a program and never writes a file.
 - [`btop`](/reference/applets/btop/) follows btop 1.4.8, and reads its options and its themes.
 - [`ssh`](/reference/applets/ssh/), [`sshd`](/reference/applets/sshd/), [`scp`](/reference/applets/scp/), [`sftp`](/reference/applets/sftp/), [`ssh-agent`](/reference/applets/ssh-agent/) and [`ssh-keygen`](/reference/applets/ssh-keygen/) follow OpenSSH.
+- [`rsync`](/reference/applets/rsync/) copies folders between hosts and sends only what changed. It follows rsync 3.5.3, and works with the openrsync of macOS and OpenBSD.
+- [`parallel`](/reference/applets/parallel/) runs commands at the same time on this computer, as GNU parallel does.
+- [`entr`](/reference/applets/entr/) and [`inotifywait`](/reference/applets/inotifywait/) act when a file changes. They also work on macOS, Windows and the BSD systems.
+- [`tput`](/reference/applets/tput/), [`infocmp`](/reference/applets/infocmp/) and [`tic`](/reference/applets/tic/) follow ncurses 6.6. hail holds the entries of 39 common terminals, so they also work on a system without a database of terminals.
 - [`curl`](/reference/applets/curl/) and [`wget`](/reference/applets/wget/) send requests over HTTP and HTTPS, with the flags that scripts use most.
 - [`tar`](/reference/applets/tar/), [`zip`](/reference/applets/zip/) with [`unzip`](/reference/applets/unzip/), [`7z`](/reference/applets/7z/) and [`rar`](/reference/applets/rar/) make and extract archives that GNU tar, Info-ZIP, 7-Zip and RAR read.
 - [`dig`](/reference/applets/dig/), [`drill`](/reference/applets/drill/) and [`nslookup`](/reference/applets/nslookup/) ask DNS servers, and [`mtr`](/reference/applets/mtr/) shows the way to a host.
@@ -105,7 +109,7 @@ Some applets are large programs, or have a language of their own:
 Some builds leave applets out:
 
 - A build by TinyGo has no Perl, Python, `tmux`, `curl`, `wget`, `dig`, `drill` or `nslookup`.
-- The build for a browser has no Perl, Python, `tmux`, `btop`, `dig`, `drill`, `nslookup`, `mtr` or `nmap`, and none of the applets of SSH.
+- The build for a browser has no Perl, Python, `tmux`, `btop`, `dig`, `drill`, `nslookup`, `mtr`, `nmap`, `rsync`, `parallel`, `entr` or `inotifywait`, and none of the applets of SSH.
 - A build for a 32-bit processor has no Perl.
 
 ## Choose the applets of a build
@@ -123,4 +127,4 @@ A build holds every applet. Build tags leave some out:
 CGO_ENABLED=0 go install -tags no_applets github.com/xo/hail@latest
 ```
 
-On Linux on amd64, a build without symbols is 90 MB with every applet, 34 MB without Python and Perl, and 12 MB with none. These sizes come from the README of hail of 2026-12-26.
+On Linux on amd64, a build without symbols is 111 MB with every applet, 55 MB without Python and Perl, and 13 MB with none. [Comparison](/project/comparison/#size) has the exact sizes, for hail v0.5.0.

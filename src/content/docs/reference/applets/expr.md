@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/expr@latest
 
 ## Help
 
-This is what `expr --help` prints in hail `v0.4.0`.
+This is what `expr --help` prints in hail `v0.5.0`.
 
 ```text
 expr write the value of an expression

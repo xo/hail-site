@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/numfmt@latest
 
 ## Help
 
-This is what `numfmt --help` prints in hail `v0.4.0`.
+This is what `numfmt --help` prints in hail `v0.5.0`.
 
 ```text
 numfmt write numbers again, scaled to or from units such as K and Mi
@@ -50,7 +50,7 @@ Flags:
       --format FORMAT       write each number with the printf FORMAT of one %f
       --from UNIT           read the units UNIT in the input: none, auto, si, iec or iec-i
       --from-unit N         count each number of the input in units of N
-      --grouping            group the digits as the locale does, which the C locale does not
+      --grouping            put the sign of the locale between the thousands
       --header[=N]          copy the first N lines, 1 by default, without a change
       --invalid MODE        on a number that numfmt cannot convert: abort, fail, warn or ignore
       --padding N           pad each number to N characters, on the left when N is negative
@@ -66,6 +66,6 @@ Flags:
 
 ## Related applets
 
-Text: [`awk`](/reference/applets/awk/), [`cat`](/reference/applets/cat/), [`colrm`](/reference/applets/colrm/), [`column`](/reference/applets/column/), [`comm`](/reference/applets/comm/), [`cut`](/reference/applets/cut/), [`dos2unix`](/reference/applets/dos2unix/), [`egrep`](/reference/applets/egrep/), [`envsubst`](/reference/applets/envsubst/), [`expand`](/reference/applets/expand/), [`fgrep`](/reference/applets/fgrep/), [`fmt`](/reference/applets/fmt/), [`fold`](/reference/applets/fold/), [`grep`](/reference/applets/grep/), [`head`](/reference/applets/head/), [`join`](/reference/applets/join/), [`less`](/reference/applets/less/), [`look`](/reference/applets/look/), [`more`](/reference/applets/more/), [`nano`](/reference/applets/nano/), [`nl`](/reference/applets/nl/), [`paste`](/reference/applets/paste/), [`pr`](/reference/applets/pr/), [`ptx`](/reference/applets/ptx/), [`rev`](/reference/applets/rev/), [`sed`](/reference/applets/sed/), [`shuf`](/reference/applets/shuf/), [`sort`](/reference/applets/sort/), [`sponge`](/reference/applets/sponge/), [`strings`](/reference/applets/strings/), [`tac`](/reference/applets/tac/), [`tail`](/reference/applets/tail/), [`tee`](/reference/applets/tee/), [`tr`](/reference/applets/tr/), [`ts`](/reference/applets/ts/), [`tsort`](/reference/applets/tsort/), [`unexpand`](/reference/applets/unexpand/), [`uniq`](/reference/applets/uniq/), [`unix2dos`](/reference/applets/unix2dos/), [`wc`](/reference/applets/wc/).
+Text: [`awk`](/reference/applets/awk/), [`cat`](/reference/applets/cat/), [`col`](/reference/applets/col/), [`colrm`](/reference/applets/colrm/), [`column`](/reference/applets/column/), [`combine`](/reference/applets/combine/), [`comm`](/reference/applets/comm/), [`cut`](/reference/applets/cut/), [`dos2unix`](/reference/applets/dos2unix/), [`egrep`](/reference/applets/egrep/), [`envsubst`](/reference/applets/envsubst/), [`expand`](/reference/applets/expand/), [`fgrep`](/reference/applets/fgrep/), [`fmt`](/reference/applets/fmt/), [`fold`](/reference/applets/fold/), [`gettext`](/reference/applets/gettext/), [`grep`](/reference/applets/grep/), [`head`](/reference/applets/head/), [`iconv`](/reference/applets/iconv/), [`isutf8`](/reference/applets/isutf8/), [`join`](/reference/applets/join/), [`less`](/reference/applets/less/), [`look`](/reference/applets/look/), [`more`](/reference/applets/more/), [`nano`](/reference/applets/nano/), [`ngettext`](/reference/applets/ngettext/), [`nl`](/reference/applets/nl/), [`paste`](/reference/applets/paste/), [`pee`](/reference/applets/pee/), [`pr`](/reference/applets/pr/), [`ptx`](/reference/applets/ptx/), [`pv`](/reference/applets/pv/), [`rev`](/reference/applets/rev/), [`sed`](/reference/applets/sed/), [`shuf`](/reference/applets/shuf/), [`sort`](/reference/applets/sort/), [`sponge`](/reference/applets/sponge/), [`strings`](/reference/applets/strings/), [`tac`](/reference/applets/tac/), [`tail`](/reference/applets/tail/), [`tee`](/reference/applets/tee/), [`tr`](/reference/applets/tr/), [`ts`](/reference/applets/ts/), [`tsort`](/reference/applets/tsort/), [`ul`](/reference/applets/ul/), [`unexpand`](/reference/applets/unexpand/), [`uniq`](/reference/applets/uniq/), [`unix2dos`](/reference/applets/unix2dos/), [`vipe`](/reference/applets/vipe/), [`wc`](/reference/applets/wc/).
 
 [Every applet](/reference/applets/) is on one page.

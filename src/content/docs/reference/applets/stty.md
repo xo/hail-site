@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/stty@latest
 
 ## Help
 
-This is what `stty --help` prints in hail `v0.4.0`.
+This is what `stty --help` prints in hail `v0.5.0`.
 
 ```text
 stty print or change the settings of a terminal
@@ -47,6 +47,6 @@ Flags:
 
 ## Related applets
 
-Terminal: [`clear`](/reference/applets/clear/), [`reset`](/reference/applets/reset/), [`tmux`](/reference/applets/tmux/), [`tty`](/reference/applets/tty/).
+Terminal: [`clear`](/reference/applets/clear/), [`infocmp`](/reference/applets/infocmp/), [`reset`](/reference/applets/reset/), [`tabs`](/reference/applets/tabs/), [`tic`](/reference/applets/tic/), [`tmux`](/reference/applets/tmux/), [`toe`](/reference/applets/toe/), [`tput`](/reference/applets/tput/), [`tset`](/reference/applets/tset/), [`tty`](/reference/applets/tty/).
 
 [Every applet](/reference/applets/) is on one page.

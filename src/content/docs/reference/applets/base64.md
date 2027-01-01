@@ -37,7 +37,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `base64 --help` prints in hail `v0.4.0`.
+This is what `base64 --help` prints in hail `v0.5.0`.
 
 ```text
 base64 Base64 encode or decode FILE, or the standard input, to the standard output

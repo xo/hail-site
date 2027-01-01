@@ -298,3 +298,9 @@ On 2026-12-27 the maintainer asked to take `git-icdiff` out of the applets that 
 page shows, and to put `git` there when hail has the applet. hail v0.4.0 has it. On
 2026-12-28 `recordings/hail-version` moved to `v0.4.0`. Every recording, the reference with
 its 302 applets, the browser build and the sizes and start times come from that release.
+
+## W25. The site for hail v0.5.0: Done
+
+On 2027-01-01 `recordings/hail-version` moved to `v0.5.0`. Every recording, the reference with its 356 applets,
+the browser build and the sizes and start times come from that release. The home page shows `rsync` and
+`parallel`.

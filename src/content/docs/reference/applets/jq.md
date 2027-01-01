@@ -40,7 +40,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `jq --help` prints in hail `v0.4.0`.
+This is what `jq --help` prints in hail `v0.5.0`.
 
 ```text
 jq run the jq program FILTER on JSON texts, from each FILE or the standard input

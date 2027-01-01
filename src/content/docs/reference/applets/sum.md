@@ -37,7 +37,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `sum --help` prints in hail `v0.4.0`.
+This is what `sum --help` prints in hail `v0.5.0`.
 
 ```text
 sum print the 16 bit checksum of BSD or of System V

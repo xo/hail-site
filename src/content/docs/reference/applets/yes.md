@@ -38,7 +38,7 @@ An interactive shell runs it as a job of its own, so Ctrl-Z stops it.
 
 ## Help
 
-This is what `yes --help` prints in hail `v0.4.0`.
+This is what `yes --help` prints in hail `v0.5.0`.
 
 ```text
 yes write a line with the strings, or y, again and again

@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/factor@latest
 
 ## Help
 
-This is what `factor --help` prints in hail `v0.4.0`.
+This is what `factor --help` prints in hail `v0.5.0`.
 
 ```text
 factor write the prime factors of each NUMBER, or of each word of the standard input

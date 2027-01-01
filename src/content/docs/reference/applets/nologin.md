@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/nologin@latest
 
 ## Help
 
-This is what `nologin --help` prints in hail `v0.4.0`.
+This is what `nologin --help` prints in hail `v0.5.0`.
 
 ```text
 nologin refuse a login politely
@@ -53,6 +53,6 @@ Flags:
 
 ## Related applets
 
-Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`mesg`](/reference/applets/mesg/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
+Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`mesg`](/reference/applets/mesg/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`utmpdump`](/reference/applets/utmpdump/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
 
 [Every applet](/reference/applets/) is on one page.

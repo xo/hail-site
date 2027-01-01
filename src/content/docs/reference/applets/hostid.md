@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/hostid@latest
 
 ## Help
 
-This is what `hostid --help` prints in hail `v0.4.0`.
+This is what `hostid --help` prints in hail `v0.5.0`.
 
 ```text
 hostid print the identifier of the host in hexadecimal
@@ -44,6 +44,6 @@ Flags:
 
 ## Related applets
 
-System: [`arch`](/reference/applets/arch/), [`blkid`](/reference/applets/blkid/), [`cygpath`](/reference/applets/cygpath/), [`dmesg`](/reference/applets/dmesg/), [`findfs`](/reference/applets/findfs/), [`findmnt`](/reference/applets/findmnt/), [`free`](/reference/applets/free/), [`iostat`](/reference/applets/iostat/), [`logger`](/reference/applets/logger/), [`losetup`](/reference/applets/losetup/), [`lsblk`](/reference/applets/lsblk/), [`lscpu`](/reference/applets/lscpu/), [`lsmem`](/reference/applets/lsmem/), [`lsmod`](/reference/applets/lsmod/), [`lspci`](/reference/applets/lspci/), [`lsscsi`](/reference/applets/lsscsi/), [`lsusb`](/reference/applets/lsusb/), [`mount`](/reference/applets/mount/), [`mpstat`](/reference/applets/mpstat/), [`nproc`](/reference/applets/nproc/), [`sysctl`](/reference/applets/sysctl/), [`umount`](/reference/applets/umount/), [`uname`](/reference/applets/uname/), [`uptime`](/reference/applets/uptime/), [`vmstat`](/reference/applets/vmstat/).
+System: [`arch`](/reference/applets/arch/), [`blkid`](/reference/applets/blkid/), [`cygpath`](/reference/applets/cygpath/), [`dmesg`](/reference/applets/dmesg/), [`errno`](/reference/applets/errno/), [`findfs`](/reference/applets/findfs/), [`findmnt`](/reference/applets/findmnt/), [`free`](/reference/applets/free/), [`getconf`](/reference/applets/getconf/), [`iostat`](/reference/applets/iostat/), [`locale`](/reference/applets/locale/), [`logger`](/reference/applets/logger/), [`losetup`](/reference/applets/losetup/), [`lsblk`](/reference/applets/lsblk/), [`lscpu`](/reference/applets/lscpu/), [`lsmem`](/reference/applets/lsmem/), [`lsmod`](/reference/applets/lsmod/), [`lspci`](/reference/applets/lspci/), [`lsscsi`](/reference/applets/lsscsi/), [`lsusb`](/reference/applets/lsusb/), [`mcookie`](/reference/applets/mcookie/), [`mount`](/reference/applets/mount/), [`mpstat`](/reference/applets/mpstat/), [`nproc`](/reference/applets/nproc/), [`slabtop`](/reference/applets/slabtop/), [`sysctl`](/reference/applets/sysctl/), [`umount`](/reference/applets/umount/), [`uname`](/reference/applets/uname/), [`uptime`](/reference/applets/uptime/), [`vmstat`](/reference/applets/vmstat/).
 
 [Every applet](/reference/applets/) is on one page.

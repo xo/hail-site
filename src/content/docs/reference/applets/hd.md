@@ -38,7 +38,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `hd --help` prints in hail `v0.4.0`.
+This is what `hd --help` prints in hail `v0.5.0`.
 
 ```text
 hd show the bytes of files in hexadecimal, decimal, octal or characters

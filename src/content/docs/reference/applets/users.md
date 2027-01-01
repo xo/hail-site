@@ -31,7 +31,7 @@ The build of hail for a browser does not have it.
 
 ## Help
 
-This is what `users --help` prints in hail `v0.4.0`.
+This is what `users --help` prints in hail `v0.5.0`.
 
 ```text
 users write the names of the users who are logged in
@@ -46,6 +46,6 @@ Flags:
 
 ## Related applets
 
-Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`mesg`](/reference/applets/mesg/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
+Users: [`groups`](/reference/applets/groups/), [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`mesg`](/reference/applets/mesg/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`utmpdump`](/reference/applets/utmpdump/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
 
 [Every applet](/reference/applets/) is on one page.

@@ -39,7 +39,7 @@ An interactive shell runs it as a job when it reads the terminal, so Ctrl-Z stop
 
 ## Help
 
-This is what `awk --help` prints in hail `v0.4.0`.
+This is what `awk --help` prints in hail `v0.5.0`.
 
 ```text
 awk scan files for patterns and run the actions of an AWK program on them
@@ -52,6 +52,8 @@ Flags:
   -F, --field-separator FS   split the fields of each record with FS
   -v, --assign VAR=VALUE     set the variable VAR to VALUE before the program runs
   -e, --source PROGRAM-TEXT  use PROGRAM-TEXT as a part of the program
+  -S, --sandbox              keep the program from running commands, and from every file but
+                             the operands
   -k, --csv                  read the input as comma-separated values
   -h, --help                 show this help and exit
   -V, --version              show the version and exit
@@ -59,6 +61,6 @@ Flags:
 
 ## Related applets
 
-Text: [`cat`](/reference/applets/cat/), [`colrm`](/reference/applets/colrm/), [`column`](/reference/applets/column/), [`comm`](/reference/applets/comm/), [`cut`](/reference/applets/cut/), [`dos2unix`](/reference/applets/dos2unix/), [`egrep`](/reference/applets/egrep/), [`envsubst`](/reference/applets/envsubst/), [`expand`](/reference/applets/expand/), [`fgrep`](/reference/applets/fgrep/), [`fmt`](/reference/applets/fmt/), [`fold`](/reference/applets/fold/), [`grep`](/reference/applets/grep/), [`head`](/reference/applets/head/), [`join`](/reference/applets/join/), [`less`](/reference/applets/less/), [`look`](/reference/applets/look/), [`more`](/reference/applets/more/), [`nano`](/reference/applets/nano/), [`nl`](/reference/applets/nl/), [`numfmt`](/reference/applets/numfmt/), [`paste`](/reference/applets/paste/), [`pr`](/reference/applets/pr/), [`ptx`](/reference/applets/ptx/), [`rev`](/reference/applets/rev/), [`sed`](/reference/applets/sed/), [`shuf`](/reference/applets/shuf/), [`sort`](/reference/applets/sort/), [`sponge`](/reference/applets/sponge/), [`strings`](/reference/applets/strings/), [`tac`](/reference/applets/tac/), [`tail`](/reference/applets/tail/), [`tee`](/reference/applets/tee/), [`tr`](/reference/applets/tr/), [`ts`](/reference/applets/ts/), [`tsort`](/reference/applets/tsort/), [`unexpand`](/reference/applets/unexpand/), [`uniq`](/reference/applets/uniq/), [`unix2dos`](/reference/applets/unix2dos/), [`wc`](/reference/applets/wc/).
+Text: [`cat`](/reference/applets/cat/), [`col`](/reference/applets/col/), [`colrm`](/reference/applets/colrm/), [`column`](/reference/applets/column/), [`combine`](/reference/applets/combine/), [`comm`](/reference/applets/comm/), [`cut`](/reference/applets/cut/), [`dos2unix`](/reference/applets/dos2unix/), [`egrep`](/reference/applets/egrep/), [`envsubst`](/reference/applets/envsubst/), [`expand`](/reference/applets/expand/), [`fgrep`](/reference/applets/fgrep/), [`fmt`](/reference/applets/fmt/), [`fold`](/reference/applets/fold/), [`gettext`](/reference/applets/gettext/), [`grep`](/reference/applets/grep/), [`head`](/reference/applets/head/), [`iconv`](/reference/applets/iconv/), [`isutf8`](/reference/applets/isutf8/), [`join`](/reference/applets/join/), [`less`](/reference/applets/less/), [`look`](/reference/applets/look/), [`more`](/reference/applets/more/), [`nano`](/reference/applets/nano/), [`ngettext`](/reference/applets/ngettext/), [`nl`](/reference/applets/nl/), [`numfmt`](/reference/applets/numfmt/), [`paste`](/reference/applets/paste/), [`pee`](/reference/applets/pee/), [`pr`](/reference/applets/pr/), [`ptx`](/reference/applets/ptx/), [`pv`](/reference/applets/pv/), [`rev`](/reference/applets/rev/), [`sed`](/reference/applets/sed/), [`shuf`](/reference/applets/shuf/), [`sort`](/reference/applets/sort/), [`sponge`](/reference/applets/sponge/), [`strings`](/reference/applets/strings/), [`tac`](/reference/applets/tac/), [`tail`](/reference/applets/tail/), [`tee`](/reference/applets/tee/), [`tr`](/reference/applets/tr/), [`ts`](/reference/applets/ts/), [`tsort`](/reference/applets/tsort/), [`ul`](/reference/applets/ul/), [`unexpand`](/reference/applets/unexpand/), [`uniq`](/reference/applets/uniq/), [`unix2dos`](/reference/applets/unix2dos/), [`vipe`](/reference/applets/vipe/), [`wc`](/reference/applets/wc/).
 
 [Every applet](/reference/applets/) is on one page.

@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/true@latest
 
 ## Help
 
-This is what `true --help` prints in hail `v0.4.0`.
+This is what `true --help` prints in hail `v0.5.0`.
 
 ```text
 true do nothing, and end with the status 0

@@ -49,6 +49,6 @@ The build of hail for a browser does not have it.
 
 ## Related applets
 
-Terminal: [`clear`](/reference/applets/clear/), [`reset`](/reference/applets/reset/), [`stty`](/reference/applets/stty/), [`tty`](/reference/applets/tty/).
+Terminal: [`clear`](/reference/applets/clear/), [`infocmp`](/reference/applets/infocmp/), [`reset`](/reference/applets/reset/), [`stty`](/reference/applets/stty/), [`tabs`](/reference/applets/tabs/), [`tic`](/reference/applets/tic/), [`toe`](/reference/applets/toe/), [`tput`](/reference/applets/tput/), [`tset`](/reference/applets/tset/), [`tty`](/reference/applets/tty/).
 
 [Every applet](/reference/applets/) is on one page.

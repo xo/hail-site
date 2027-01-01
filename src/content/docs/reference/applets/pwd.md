@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/pwd@latest
 
 ## Help
 
-This is what `pwd --help` prints in hail `v0.4.0`.
+This is what `pwd --help` prints in hail `v0.5.0`.
 
 ```text
 pwd print the name of the working directory

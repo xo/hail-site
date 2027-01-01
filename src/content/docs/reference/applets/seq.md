@@ -35,7 +35,7 @@ go install github.com/xo/hail/cmd/seq@latest
 
 ## Help
 
-This is what `seq --help` prints in hail `v0.4.0`.
+This is what `seq --help` prints in hail `v0.5.0`.
 
 ```text
 seq write the numbers from FIRST to LAST, INCREMENT apart

@@ -29,7 +29,7 @@ go install github.com/xo/hail/cmd/groups@latest
 
 ## Help
 
-This is what `groups --help` prints in hail `v0.4.0`.
+This is what `groups --help` prints in hail `v0.5.0`.
 
 ```text
 groups print the groups of each USERNAME, or of the process
@@ -44,6 +44,6 @@ Flags:
 
 ## Related applets
 
-Users: [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`mesg`](/reference/applets/mesg/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
+Users: [`id`](/reference/applets/id/), [`last`](/reference/applets/last/), [`lastb`](/reference/applets/lastb/), [`logname`](/reference/applets/logname/), [`mesg`](/reference/applets/mesg/), [`nologin`](/reference/applets/nologin/), [`pinky`](/reference/applets/pinky/), [`users`](/reference/applets/users/), [`utmpdump`](/reference/applets/utmpdump/), [`who`](/reference/applets/who/), [`whoami`](/reference/applets/whoami/).
 
 [Every applet](/reference/applets/) is on one page.
